@@ -893,6 +893,53 @@ h1,h2,h3,.h1,.h2,.h3{font-family:var(--font-display);letter-spacing:-.015em}
 .tier b{font-weight:700}
 .tier span{grid-column:1;font-size:13px;color:var(--text-2)}
 .tier strong{grid-column:2;grid-row:1/span 2;align-self:center;font:700 17px var(--font-display);color:var(--mint)}
+/* product covers: full-width artwork with pattern, glass icon tile and label */
+.prod{align-items:stretch;padding:0}
+.prod .prod-body{align-items:center}
+.pcover{position:relative;align-self:stretch;width:100%;aspect-ratio:16/10;display:grid;place-items:center;align-content:center;gap:10px;overflow:hidden;isolation:isolate;
+  background:radial-gradient(90% 80% at 15% 0%,color-mix(in srgb,var(--c) 95%,#fff 5%),transparent 60%),linear-gradient(160deg,color-mix(in srgb,var(--c) 70%,#000),#0b0b0e 85%)}
+.pcover::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.18;background-image:linear-gradient(rgba(255,255,255,.6) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.6) 1px,transparent 1px);background-size:22px 22px;-webkit-mask-image:linear-gradient(180deg,#000,transparent 85%);mask-image:linear-gradient(180deg,#000,transparent 85%)}
+.pcover::after{content:"";position:absolute;width:70%;aspect-ratio:1;border-radius:50%;right:-20%;bottom:-35%;z-index:-1;background:radial-gradient(closest-side,color-mix(in srgb,var(--c) 60%,transparent),transparent)}
+.ptile{width:62px;height:62px;border-radius:18px;display:grid;place-items:center;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(6px);box-shadow:0 10px 24px -8px rgba(0,0,0,.6);color:#fff}
+.ptile svg.i{width:30px;height:30px}
+.plabel{font:800 15px var(--font-logo);letter-spacing:.14em;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.5)}
+.pflag{position:absolute;top:10px;left:10px;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:999px;background:rgba(0,0,0,.45);color:#fff;border:1px solid rgba(255,255,255,.25)}
+.pcover.big{aspect-ratio:16/8;border-radius:16px}
+.prod .prod-body{padding:16px 16px 18px}
+.prod .foot{justify-content:space-between}
+/* PHONES: top bar + slide-in menu with labels + bottom tab bar; content uses the full width */
+.tabbar{display:none}
+@media (max-width:760px){
+  .main{margin-left:0!important}
+  .topbar{display:flex!important;height:60px}
+  .topbar .logo{font-size:22px}
+  .topbar .logo svg{width:34px;height:34px}
+  .burger{display:grid!important}
+  .side{width:min(300px,86vw)!important;transform:translateX(-105%)!important;box-shadow:20px 0 60px rgba(0,0,0,.55)}
+  body.menu .side{transform:none!important}
+  .overlay{display:block!important}
+  body.menu .overlay{opacity:1;pointer-events:auto}
+  .side-close{display:grid!important}
+  .side-top{padding:18px 16px 8px!important;justify-content:space-between!important}
+  .side-top .logo{font-size:24px!important;gap:10px!important}
+  .side-beta,.nav-label,.conn{display:flex!important}
+  .nav-item .pill{display:inline-block!important}
+  .me div{display:block!important}
+  .side nav{padding:8px 12px!important}
+  .nav-item{font-size:15px!important;gap:12px!important;justify-content:flex-start!important;padding:9px 12px!important}
+  .nav-sub{display:block!important}
+  .side-bottom .btn{font-size:15px!important;gap:9px!important;padding:0 18px!important;height:46px!important}
+  .tabbar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;z-index:44;left:0;right:0;bottom:0;
+    padding:6px max(6px,env(safe-area-inset-left,0px)) calc(6px + env(safe-area-inset-bottom,0px));
+    background:color-mix(in srgb,var(--surface-1) 92%,transparent);backdrop-filter:blur(14px);border-top:1px solid var(--border-strong)}
+  .tabbar a{display:grid;justify-items:center;gap:3px;padding:4px 0;font-size:10.5px;font-weight:600;color:var(--text-3)}
+  .tabbar svg.i{width:24px;height:24px}
+  .tabbar a.active{color:var(--mint)}
+  .tabbar .tb-main svg.i{width:42px;height:42px;padding:9px;margin-top:-16px;border-radius:14px;background:var(--mint);color:var(--on-mint);box-shadow:0 8px 18px -6px var(--mint)}
+  .tabbar .tb-main{color:var(--text-2)}
+  .wrap{padding-bottom:84px!important;padding-left:14px!important;padding-right:14px!important}
+  .toast{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
@@ -980,6 +1027,13 @@ h1,h2,h3,.h1,.h2,.h3{font-family:var(--font-display);letter-spacing:-.015em}
   <a href="#home" class="logo"><svg aria-hidden="true"><use href="#logo"/></svg>CLIPME</a>
   <button class="burger" id="burger" aria-label="Открыть меню" aria-controls="side" aria-expanded="false"><svg class="i"><use href="#i-menu"/></svg></button>
 </header>
+<nav class="tabbar" aria-label="Основные разделы">
+  <a href="#home" data-nav="home"><svg class="i"><use href="#i-home"/></svg><span>Главная</span></a>
+  <a href="#campaigns" data-nav="campaigns"><svg class="i"><use href="#i-gift"/></svg><span>Награды</span></a>
+  <a href="#brands" data-nav="brands" data-scroll="brief" class="tb-main"><svg class="i"><use href="#i-pluscircle"/></svg><span>Кампания</span></a>
+  <a href="#market" data-nav="market"><svg class="i"><use href="#i-store"/></svg><span>Маркет</span></a>
+  <a href="#cabinet" data-nav="cabinet"><svg class="i"><use href="#i-case"/></svg><span>Кабинет</span></a>
+</nav>
 
 <div class="main">
 <main class="wrap" id="main">
@@ -1667,14 +1721,14 @@ $("faqList").innerHTML = FAQ.map(([q,a],i)=>`<details class="q"${i===0?" open":"
 const MCATS=["Все",...new Set(PRODUCTS.map(p=>p.cat))]; let mcat="Все";
 function renderMarket(){
   $("mFilters").innerHTML=MCATS.map(c=>`<button class="${c===mcat?"on":""}" data-cat="${esc(c)}" aria-pressed="${c===mcat}">${esc(c)}</button>`).join("");
-  $("prodGrid").innerHTML=PRODUCTS.map((p,n)=>({p,n})).filter(x=>mcat==="Все"||x.p.cat===mcat).map(({p,n})=>`<article class="panel card prod example" data-prod="${n}" tabindex="0" role="button" aria-label="${esc(p.name)}"><span class="example-flag">Пример</span>
-    <div class="cover" style="background:radial-gradient(120% 90% at 20% 10%,${p.color},${p.color}33 70%)"><svg class="i cover-ic"><use href="#${p.ic}"/></svg><span>${p.cover}</span></div>
+  $("prodGrid").innerHTML=PRODUCTS.map((p,n)=>({p,n})).filter(x=>mcat==="Все"||x.p.cat===mcat).map(({p,n})=>`<article class="panel card prod" data-prod="${n}" tabindex="0" role="button" aria-label="${esc(p.name)}">
+    <div class="pcover" style="--c:${p.color}"><span class="pflag">Пример</span><span class="ptile"><svg class="i"><use href="#${p.ic}"/></svg></span><span class="plabel">${p.cover}</span></div>
     <div class="prod-body"><span class="tags"><span>${esc(p.cat)}</span><span>${p.tiers.length} ${plural(p.tiers.length,["тариф","тарифа","тарифов"])}</span></span><h3>${esc(p.name)}</h3><p>${esc(p.desc)}</p>
-    <div class="seller"><i>${esc(p.cover[0])}</i>Пример продавца · отзывов пока нет</div>
+    <div class="seller">Пример продавца · без отзывов</div>
     <div class="foot"><span class="price">от ${rub(p.price)}</span><span class="btn secondary sm">Подробнее</span></div></div></article>`).join("");
 }
 function openProduct(n){ const p=PRODUCTS[n]; const d=$("prodSheet");
-  $("psBody").innerHTML=`<div class="cover" style="background:radial-gradient(120% 90% at 20% 10%,${p.color},${p.color}33 70%);height:170px;border-radius:16px"><svg class="i cover-ic"><use href="#${p.ic}"/></svg><span>${p.cover}</span></div>
+  $("psBody").innerHTML=`<div class="pcover big" style="--c:${p.color}"><span class="ptile"><svg class="i"><use href="#${p.ic}"/></svg></span><span class="plabel">${p.cover}</span></div>
     <span class="example-flag" style="position:static;justify-self:center">Пример товара</span><h2 class="h3">${esc(p.name)}</h2><p class="muted">${esc(p.desc)}</p>
     <div class="tiers">${p.tiers.map(([t,pr,d2])=>`<div class="tier"><b>${esc(t)}</b><span>${esc(d2)}</span><strong>${rub(pr)}</strong></div>`).join("")}</div>
     <p class="dim" style="font-size:13px">Отзывов пока нет. Покупки откроются после беты, файлы будут выдаваться по защищённой ссылке.</p>
@@ -1798,8 +1852,7 @@ document.addEventListener("click",e=>{
 /* menu */
 function setMenu(open){ document.body.classList.toggle("menu",open); $("burger").setAttribute("aria-expanded",open); }
 /* на телефоне панель открыта по умолчанию — до первого действия пользователя */
-var menuAuto = matchMedia("(max-width:760px)").matches;
-if(menuAuto) setMenu(true);
+var menuAuto = false; /* phones use the top bar + drawer + bottom tab bar */
 ["pointerdown","keydown"].forEach(t=>addEventListener(t,()=>{ menuAuto=false; },{capture:true,once:true}));
 $("burger").onclick=()=>setMenu(true); $("sideClose").onclick=()=>setMenu(false); $("overlay").onclick=()=>setMenu(false);
 addEventListener("keydown",e=>{ if(e.key==="Escape") setMenu(false); });
