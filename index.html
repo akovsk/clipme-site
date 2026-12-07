@@ -1020,6 +1020,13 @@ h1,h2,h3,.h1,.h2,.h3{font-family:var(--font-display);letter-spacing:-.015em}
 .notify{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
 .notify .inp{flex:1 1 180px;min-height:46px}
 .notify-ok{font-weight:700;color:var(--pos)}
+/* fixes: H1 not uppercase; scheme stacks on phones (desktop rule came later) */
+.hero h1.hero-h1{text-transform:none;font:800 clamp(30px,4.4vw,54px)/1.08 var(--font-display);letter-spacing:-.02em;margin-top:14px}
+@media (max-width:760px){
+  .hero h1.hero-h1{font-size:27px;margin-top:6px}
+  .flow3d{grid-template-columns:minmax(0,1fr)!important;max-width:440px}
+  .flink{height:30px}
+}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
