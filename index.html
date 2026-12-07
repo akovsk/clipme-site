@@ -14,7 +14,7 @@
 <meta name="description" content="Оплата за проверенные просмотры коротких видео и маркетплейс цифровых продуктов.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@800&family=Montserrat:wght@700;800;900&family=Onest:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap">
 <style>
 /* Layout: app shell — fixed sidebar (desktop) / sticky top bar (phone), hash-routed views in a 1180px column.
    Tokens follow the CLIPME brandbook «Ночной эфир»: dark-first, mint = money/action, violet = verification. */
@@ -32,11 +32,11 @@
   --shadow:0 24px 50px -24px rgba(0,0,0,.8);
   --card-a:#2a1d5c; --card-b:#3d2f0f; --card-c:#16264a; --card-end:#0b0b10;
   --scrim:rgba(0,0,0,.6);
-  --font-display:"Montserrat","Onest",system-ui,sans-serif;
-  --font-body:"Onest",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-display:"Unbounded","Inter",system-ui,sans-serif;
+  --font-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
   --font-logo:"Unbounded","Montserrat",system-ui,sans-serif;
   --logo-face:#fff8e1; --title-a:#ffffff; --title-b:#b8b2a0;--ex-1:#f5b800; --ex-2:#d39d00; --ex-3:#a67b00; --ex-4:#6e5100;
-  --font-mono:"JetBrains Mono",ui-monospace,"Cascadia Mono",Consolas,monospace;
+  --font-mono:"Inter",system-ui,sans-serif;
   --r-sm:8px; --r-md:14px; --r-lg:20px; --r-xl:28px;
   --ease:cubic-bezier(.2,.8,.2,1);
   --side-w:264px;
@@ -679,6 +679,31 @@ footer a:hover{color:var(--text)}
   .hc-grid div{padding:8px 4px}
   .hc-grid div+div{border-left:0;border-top:1px solid var(--border)}
 }
+/* type scale: Unbounded for headings and figures, Inter for text; numbers tabular; centred blocks */
+body{font-size:16px;line-height:1.6}
+.num,.big,.stat b,.stats b,.price,td.v,.kv b,.rate,.tchip b,.hero-float b,.prog .row b,.range label span{font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.h1{font-size:clamp(30px,4.2vw,50px);font-weight:700;line-height:1.08}
+.h2{font-size:clamp(26px,3vw,38px);font-weight:700;line-height:1.12}
+.h3{font-size:clamp(19px,2vw,22px);font-weight:700}
+.lead{font-size:17px;line-height:1.6}
+.caption{font-size:12px;letter-spacing:.1em}
+.step h3,.feat h3,.card h3{font-family:var(--font-body);font-size:17px;font-weight:700}
+.step .n{font:600 32px/1 var(--font-display);color:var(--mint)}
+.big{font-family:var(--font-display);font-weight:700;letter-spacing:-.03em}
+.hc-out .big{font-family:var(--font-display);font-weight:700;font-size:clamp(40px,6vw,64px)}
+.hc-grid b,.stats b,.stat b{font-family:var(--font-display);font-weight:600;font-size:18px}
+.stat b{font-size:clamp(20px,2.4vw,26px)}
+.rate,.tchip b,.hero-float b,.price,td.v{font-family:var(--font-body);font-weight:700}
+.range label span{font-family:var(--font-display);font-weight:600}
+.hero .lead{font-size:18px;max-width:640px}
+.who2 b{font-size:13px;letter-spacing:.1em}
+.who2 li{font-size:15px}
+.stats li{flex-direction:column;align-items:center;text-align:center;gap:10px}
+.calc .in,.calc .out{text-align:center;justify-items:center}
+.calc .range{width:100%}
+.calc .range label{justify-content:center;gap:10px}
+.calc .kv{width:100%}
+.faq-side p,.page-head p{margin-inline:auto}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
