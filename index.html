@@ -1030,6 +1030,85 @@ h1,h2,h3,.h1,.h2,.h3{font-family:var(--font-display);letter-spacing:-.015em}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
+
+/* ===== live covers: campaigns, learn, community ===== */
+.side-tg{margin:2px 18px 6px;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:#7cc7ff;text-decoration:none}
+.side-tg .i{width:16px;height:16px}
+.side-tg:hover{color:#a9dcff}
+.top-tg{display:none}
+@media (max-width:760px){.top-tg{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:#2aa1e01f;color:#5fb8ff;margin-left:auto;margin-right:6px}.top-tg .i{width:20px;height:20px}}
+.pcover{background-size:170% 170%,170% 170%,auto!important;animation:cvGlow 11s ease-in-out infinite}
+@keyframes cvGlow{0%,100%{background-position:50% 100%,85% 0%,0 0}50%{background-position:30% 80%,60% 25%,0 0}}
+.prod .pcover>*{transition:transform .45s var(--ease)}
+.prod:hover .pcover>*:not(.pflag):not(.cv-live){transform:translateY(-4px) scale(1.03)}
+.prod:hover{border-color:color-mix(in srgb,var(--warning) 45%,var(--border))}
+.cv-num,.cv-rate b{background-size:100% 220%!important;animation:cvShine 5s ease-in-out infinite}
+@keyframes cvShine{0%,100%{background-position:0 0}50%{background-position:0 100%}}
+.pcover.camp{grid-template-columns:auto auto;grid-auto-flow:column;justify-content:center;align-items:center;gap:clamp(18px,4vw,34px);aspect-ratio:16/10}
+.cv-phone.vc{width:auto;height:80%;aspect-ratio:9/16;padding:0;display:block;overflow:hidden;animation:vcFloat 6s ease-in-out infinite}
+@keyframes vcFloat{0%,100%{transform:rotate(-6deg) translateY(0)}50%{transform:rotate(-4deg) translateY(-6px)}}
+.vc-scr{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:8px;padding:12% 10% 22%}
+.vc-side{position:absolute;right:5px;bottom:24%;display:grid;gap:6px}
+.vc-side i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.85)}
+.vc-side i:first-child{background:#ff4d6d;animation:vcLike 2.4s ease-in-out infinite}
+@keyframes vcLike{0%,70%,100%{transform:scale(1)}80%{transform:scale(1.5)}}
+.vc-views{position:absolute;left:6px;bottom:6px;font:800 9px var(--font-body);color:#fff;background:rgba(0,0,0,.55);padding:2px 6px;border-radius:6px}
+.vc-notes{display:grid;gap:5px;width:100%}
+.vc-notes i{height:7px;border-radius:4px;background:rgba(255,255,255,.35);position:relative;padding-left:0}
+.vc-notes i.on{background:linear-gradient(90deg,var(--c) 0 14%,rgba(255,255,255,.7) 14% 100%)}
+.vc-notes i:nth-child(3){animation:vcType 3s steps(6) infinite;transform-origin:left}
+@keyframes vcType{0%{transform:scaleX(.1)}80%,100%{transform:scaleX(1)}}
+.vc-wave{display:flex;align-items:center;gap:2px;height:38px;width:100%}
+.vc-wave i{flex:1;height:var(--h);border-radius:2px;background:var(--c);animation:vcWave 1.4s ease-in-out infinite;animation-delay:var(--d)}
+@keyframes vcWave{0%,100%{transform:scaleY(.45)}50%{transform:scaleY(1)}}
+.vc-game{position:relative;display:grid;place-items:center;width:46px;height:46px}
+.vc-game b{font:800 20px var(--font-logo);color:var(--c);text-shadow:0 0 12px var(--c)}
+.vc-game i{position:absolute;inset:0;border:2px solid rgba(255,255,255,.6);border-radius:50%;animation:vcPing 2s ease-out infinite}
+@keyframes vcPing{0%{transform:scale(.6);opacity:1}100%{transform:scale(1.4);opacity:0}}
+.vc-play{width:0;height:0;border-left:18px solid #f5b800;border-top:11px solid transparent;border-bottom:11px solid transparent}
+.cv-rate{display:grid;justify-items:start;gap:6px;text-align:left}
+.cv-rate b{font:800 clamp(30px,4.2vw,42px)/.9 var(--font-logo);letter-spacing:-.03em;background:linear-gradient(180deg,#fff3c2 10%,#f5b800 55%,#9a6b00);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 #4a3400) drop-shadow(0 8px 16px rgba(245,184,0,.3))}
+.cv-rate small{font:600 12px/1.25 var(--font-body);color:#e9e2c8}
+.cv-live{position:absolute;top:10px;right:10px;display:flex;align-items:center;gap:6px;font:800 10px var(--font-body);letter-spacing:.06em;text-transform:uppercase;color:#d8ffe9;background:rgba(0,0,0,.45);border:1px solid rgba(52,211,153,.45);padding:3px 9px;border-radius:999px}
+.cv-live i{width:7px;height:7px;border-radius:50%;background:#34d399;box-shadow:0 0 0 0 rgba(52,211,153,.7);animation:vcPulse 1.8s ease-out infinite}
+.cv-live.off{color:#ccc;border-color:rgba(255,255,255,.25)}.cv-live.off i{background:#888;animation:none}
+@keyframes vcPulse{0%{box-shadow:0 0 0 0 rgba(52,211,153,.7)}100%{box-shadow:0 0 0 9px rgba(52,211,153,0)}}
+.camp-card .prod-body .prog{width:100%}
+.camp-card .tags span:empty{display:none}
+/* learn & community covers */
+.lcard .pcover{aspect-ratio:16/9}
+.cv-phone.lc{width:auto;height:78%;aspect-ratio:9/16;padding:0;display:grid;place-items:center;align-content:center;animation:vcFloat 6.5s ease-in-out infinite}
+.lc-split{display:grid;grid-template-columns:1fr 1fr;width:86%;height:70%;gap:3px}
+.lc-split i{display:grid;place-items:center;border-radius:6px;font:800 9px var(--font-body);font-style:normal;color:#fff;background:#3a3a40}
+.lc-split i+i{background:var(--c);color:#141414;animation:lcReveal 3.2s ease-in-out infinite}
+@keyframes lcReveal{0%,100%{filter:saturate(.3) brightness(.8)}50%{filter:none}}
+.lc-box{position:relative;width:62%;height:40%;margin-top:30%}
+.lc-box i{position:absolute;inset:0;border-radius:4px;background:#26262b;border:1px solid rgba(255,255,255,.18)}
+.lc-box b{position:absolute;left:18%;right:18%;bottom:60%;height:90%;border-radius:4px;background:var(--c);animation:lcPop 2.6s ease-in-out infinite}
+@keyframes lcPop{0%,100%{transform:translateY(30%)}50%{transform:translateY(-10%)}}
+.lc-list{display:grid;gap:6px;width:76%}
+.lc-list i{display:flex;align-items:center;gap:6px;font:800 10px var(--font-body);font-style:normal;color:#fff;padding:4px 6px;border-radius:6px;background:rgba(255,255,255,.1)}
+.lc-list i::after{content:"";flex:1;height:4px;border-radius:2px;background:rgba(255,255,255,.35)}
+.lc-list i.ok{background:var(--c);color:#141414;animation:lcReveal 3s ease-in-out infinite}
+.lc-pov{font:800 20px var(--font-logo);color:#fff;text-shadow:0 0 14px var(--c)}
+.lc-duet{display:grid;grid-template-rows:1fr 1fr;gap:3px;width:86%;height:80%}
+.lc-duet i{border-radius:6px;background:linear-gradient(135deg,var(--c),#202024)}
+.lc-duet i+i{background:linear-gradient(135deg,#2c2c31,var(--c));animation:lcReveal 2.8s ease-in-out infinite}
+.lc-tag{font:800 15px var(--font-logo);color:#141414;background:var(--c);padding:6px 9px;border-radius:8px;transform:rotate(-8deg);box-shadow:0 8px 18px -6px var(--c);animation:lcSwing 3s ease-in-out infinite}
+@keyframes lcSwing{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(4deg)}}
+.cm-chat{display:grid;gap:7px;width:70%}
+.cm-chat i{justify-self:start;font:600 11px var(--font-body);font-style:normal;color:#fff;background:#25252b;padding:6px 10px;border-radius:12px 12px 12px 4px;animation:cmIn 6s ease-in-out infinite both}
+.cm-chat i.me{justify-self:end;background:var(--c);color:#141414;border-radius:12px 12px 4px 12px;animation-delay:.6s}
+.cm-chat i:nth-child(3){animation-delay:1.2s}
+@keyframes cmIn{0%{opacity:0;transform:translateY(8px)}10%,85%{opacity:1;transform:none}100%{opacity:0}}
+.cm-score{position:absolute;right:16%;top:20%;font:800 24px var(--font-logo);color:var(--c);text-shadow:0 0 16px var(--c);animation:lcSwing 4s ease-in-out infinite}
+.cm-news{display:grid;gap:4px;justify-items:center;background:#18181c;border:1px solid color-mix(in srgb,var(--c) 50%,transparent);border-radius:14px;padding:12px 18px;box-shadow:0 12px 26px -12px var(--c);animation:vcFloat 5s ease-in-out infinite}
+.cm-news b{font:800 13px var(--font-body);color:#fff}
+.cm-news span{font:800 22px var(--font-logo);color:var(--c)}
+/* reveal on scroll */
+.rv{opacity:0;transform:translateY(16px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.pcover,.pcover *,.cv-num,.cv-rate b{animation:none!important}.rv{opacity:1;transform:none}}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -1087,6 +1166,7 @@ h1,h2,h3,.h1,.h2,.h3{font-family:var(--font-display);letter-spacing:-.015em}
     <button class="side-close" id="sideClose" aria-label="Закрыть меню"><svg class="i"><use href="#i-x"/></svg></button>
   </div>
   <p class="side-beta"><span class="dot"></span>Закрытая бета</p>
+  <a class="side-tg" href="https://t.me/ClipMe3" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.4 3.6 2.9 10.7c-1 .4-1 1.7 0 2l4.6 1.5 1.8 5.5c.3.8 1.3 1 1.9.4l2.6-2.5 4.6 3.4c.7.5 1.7.1 1.9-.7l3-15.1c.2-1-.8-1.9-1.9-1.6zm-11.8 10.3 8.5-6-6.8 7.2-.3 3z" fill="currentColor" stroke="none"/></svg><span>Telegram-канал CLIPME</span></a>
   <nav>
     <a class="nav-item" href="#home" data-nav="home"><svg class="i"><use href="#i-home"/></svg>Главная страница</a>
     <a class="nav-item" href="#campaigns" data-nav="campaigns"><svg class="i"><use href="#i-gift"/></svg>Награды за контент<span class="pill" id="navCampCount" hidden></span></a>
@@ -1112,6 +1192,7 @@ h1,h2,h3,.h1,.h2,.h3{font-family:var(--font-display);letter-spacing:-.015em}
 
 <header class="topbar">
   <a href="#home" class="logo"><svg aria-hidden="true"><use href="#logo"/></svg>CLIPME</a>
+  <a class="top-tg" href="https://t.me/ClipMe3" target="_blank" rel="noopener" aria-label="Telegram-канал CLIPME"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.4 3.6 2.9 10.7c-1 .4-1 1.7 0 2l4.6 1.5 1.8 5.5c.3.8 1.3 1 1.9.4l2.6-2.5 4.6 3.4c.7.5 1.7.1 1.9-.7l3-15.1c.2-1-.8-1.9-1.9-1.6zm-11.8 10.3 8.5-6-6.8 7.2-.3 3z" fill="currentColor" stroke="none"/></svg></a>
   <button class="burger" id="burger" aria-label="Открыть меню" aria-controls="side" aria-expanded="false"><svg class="i"><use href="#i-menu"/></svg></button>
 </header>
 <nav class="tabbar" aria-label="Основные разделы">
@@ -1617,11 +1698,11 @@ h1,h2,h3,.h1,.h2,.h3{font-family:var(--font-display);letter-spacing:-.015em}
 <div class="view" id="v-community">
   <div class="page-head"><p class="caption eyebrow">Сообщества</p><h1 class="h1">Креаторы вместе</h1><p class="lead">Чаты по нишам и платформам: идеи для роликов, разборы, новости кампаний. Откроются вместе с запуском беты.</p></div>
   <div class="grid g3" style="margin-top:24px">
-    <div class="panel feat"><span class="ic"><svg class="i"><use href="#i-users"/></svg></span><h3>Чат креаторов</h3><p>Общий чат участников беты: вопросы, советы, первые выплаты.</p></div>
-    <div class="panel feat"><span class="ic"><svg class="i"><use href="#i-play"/></svg></span><h3>Разборы роликов</h3><p>Раз в неделю разбираем ролики участников: что сработало и почему.</p></div>
-    <div class="panel feat"><span class="ic"><svg class="i"><use href="#i-mail"/></svg></span><h3>Новости кампаний</h3><p>Первыми узнавайте о новых заданиях и повышенных ставках.</p></div>
+    <article class="panel card prod lcard"><div class="pcover" style="--c:#f5b800"><span class="cm-chat"><i>Как снять хук?</i><i class="me">Покажи результат сразу</i><i>Спасибо! 🔥</i></span></div><div class="prod-body"><h3>Чат креаторов</h3><p>Общий чат участников беты: вопросы, советы, первые выплаты.</p></div></article>
+    <article class="panel card prod lcard"><div class="pcover" style="--c:#a891ff"><span class="cv-phone lc"><span class="lc-pov" style="font-size:15px">РАЗБОР</span></span><span class="cm-score">9/10</span></div><div class="prod-body"><h3>Разборы роликов</h3><p>Раз в неделю разбираем ролики участников: что сработало и почему.</p></div></article>
+    <article class="panel card prod lcard"><div class="pcover" style="--c:#3ddc84"><span class="cm-news"><b>Новое задание</b><span>150 ₽ / 1K</span></span></div><div class="prod-body"><h3>Новости кампаний</h3><p>Первыми узнавайте о новых заданиях и повышенных ставках.</p></div></article>
   </div>
-  <div class="empty" style="margin-top:20px"><span class="ic"><svg class="i"><use href="#i-clock"/></svg></span>Сообщества пока закрыты. Оставьте заявку, и мы пригласим вас в числе первых.<a class="btn primary sm" href="#join">Начать зарабатывать</a></div>
+  <div class="empty" style="margin-top:20px"><span class="ic"><svg class="i"><use href="#i-clock"/></svg></span>Сообщества пока закрыты. Новости, идеи роликов и первые задания — в нашем Telegram-канале.<span class="cta" style="margin:0"><a class="btn primary sm" href="https://t.me/ClipMe3" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.4 3.6 2.9 10.7c-1 .4-1 1.7 0 2l4.6 1.5 1.8 5.5c.3.8 1.3 1 1.9.4l2.6-2.5 4.6 3.4c.7.5 1.7.1 1.9-.7l3-15.1c.2-1-.8-1.9-1.9-1.6zm-11.8 10.3 8.5-6-6.8 7.2-.3 3z" fill="currentColor" stroke="none"/></svg>Telegram-канал</a><a class="btn secondary sm" href="#join">Начать зарабатывать</a></span></div>
 </div>
 
 <!-- ================= LEARN ================= -->
@@ -1638,12 +1719,12 @@ h1,h2,h3,.h1,.h2,.h3{font-family:var(--font-display);letter-spacing:-.015em}
   <section>
     <div class="sec-head"><h2 class="h2">Форматы, которые работают</h2></div>
     <div class="grid g3" style="margin-top:24px">
-      <div class="panel feat"><h3>До и после</h3><p>Результат за 3 секунды: кожа, ремонт, кадр, интерьер.</p></div>
-      <div class="panel feat"><h3>Распаковка</h3><p>Первые впечатления в реальном времени, крупные планы.</p></div>
-      <div class="panel feat"><h3>«3 ошибки, которые…»</h3><p>Польза, а продукт решает третью ошибку.</p></div>
-      <div class="panel feat"><h3>POV-сценка</h3><p>Узнаваемая ситуация, продукт выручает в конце.</p></div>
-      <div class="panel feat"><h3>Реакция и дуэт</h3><p>Ответ на чужой ролик или вопрос зрителя.</p></div>
-      <div class="panel feat"><h3>«Стоит ли брать за X ₽»</h3><p>Честный мини-обзор с ценой на экране.</p></div>
+      <article class="panel card prod lcard"><div class="pcover" style="--c:#ff8fb1"><span class="cv-phone lc"><span class="lc-split"><i>до</i><i>после</i></span></span></div><div class="prod-body"><h3>До и после</h3><p>Результат за 3 секунды: кожа, ремонт, кадр, интерьер.</p></div></article>
+      <article class="panel card prod lcard"><div class="pcover" style="--c:#ffb020"><span class="cv-phone lc"><span class="lc-box"><i></i><b></b></span></span></div><div class="prod-body"><h3>Распаковка</h3><p>Первые впечатления в реальном времени, крупные планы.</p></div></article>
+      <article class="panel card prod lcard"><div class="pcover" style="--c:#ff6b6b"><span class="cv-phone lc"><span class="lc-list"><i>1</i><i>2</i><i class="ok">3</i></span></span></div><div class="prod-body"><h3>«3 ошибки, которые…»</h3><p>Польза, а продукт решает третью ошибку.</p></div></article>
+      <article class="panel card prod lcard"><div class="pcover" style="--c:#a891ff"><span class="cv-phone lc"><span class="lc-pov">POV</span></span></div><div class="prod-body"><h3>POV-сценка</h3><p>Узнаваемая ситуация, продукт выручает в конце.</p></div></article>
+      <article class="panel card prod lcard"><div class="pcover" style="--c:#4da3ff"><span class="cv-phone lc"><span class="lc-duet"><i></i><i></i></span></span></div><div class="prod-body"><h3>Реакция и дуэт</h3><p>Ответ на чужой ролик или вопрос зрителя.</p></div></article>
+      <article class="panel card prod lcard"><div class="pcover" style="--c:#3ddc84"><span class="cv-phone lc"><span class="lc-tag">990 ₽</span></span></div><div class="prod-body"><h3>«Стоит ли брать за X ₽»</h3><p>Честный мини-обзор с ценой на экране.</p></div></article>
     </div>
   </section>
   <section>
@@ -1689,7 +1770,7 @@ h1,h2,h3,.h1,.h2,.h3{font-family:var(--font-display);letter-spacing:-.015em}
   </div>
   <div><h4>Продукт</h4><ul><li><a href="#campaigns">Задания</a></li><li><a href="#market">Маркетплейс</a></li><li><a href="#brands">Брендам</a></li><li><a href="#pricing">Тарифы и комиссии</a></li><li><a href="#report">Пример отчёта</a></li></ul></div>
   <div><h4>Аккаунт</h4><ul><li><a href="#join">Регистрация</a></li><li><a href="#cabinet">Личный кабинет</a></li><li><a href="#faq">Вопросы и ответы</a></li><li><a href="#docs">Документы</a></li></ul></div>
-  <div><h4>Поддержка</h4><ul><li><span style="user-select:all">support@clipme.ru</span></li><li class="dim">Telegram-канал появится к запуску</li></ul></div>
+  <div><h4>Поддержка</h4><ul><li><span style="user-select:all">support@clipme.ru</span></li><li><a href="https://t.me/ClipMe3" target="_blank" rel="noopener">Telegram-канал CLIPME</a></li></ul></div>
   <div class="copy"><span>© 2026 CLIPME</span><span>Закрытая бета. Регистрация по заявкам.</span></div>
 </footer>
 </main>
@@ -1718,9 +1799,9 @@ const PF = {
 };
 const PALETTE = ["#f5b800","#a891ff","#4da3ff","#ffb020","#ff8fb1","#7ee0ff"];
 const EXAMPLE_CAMPAIGNS = [
-  {id:"ex1",title:"Обзор приложения для заметок",brand:"Пример бренда",niche:"Технологии",platforms:["tiktok","reels"],rate:150,budget:50000,spent:18500,deadline:"2026-12-20",desc:"Покажите, как вы ведёте заметки в приложении. 20–45 секунд, ссылка в описании."},
-  {id:"ex2",title:"Нарезки из подкаста",brand:"Пример бренда",niche:"Личный бренд",platforms:["shorts","vk"],rate:80,budget:20000,spent:17400,deadline:"2026-12-05",desc:"Короткие нарезки лучших моментов выпуска с субтитрами."},
-  {id:"ex3",title:"Игровой клип с интеграцией",brand:"Пример бренда",niche:"Гейминг",platforms:["tiktok","shorts","reels"],rate:60,budget:30000,spent:0,deadline:"2027-01-15",desc:"Игровой момент и упоминание бренда в первые 5 секунд."}
+  {id:"ex1",title:"Обзор приложения для заметок",brand:"Пример бренда",niche:"Технологии",platforms:["tiktok","reels"],rate:150,budget:50000,spent:18500,deadline:"2026-12-20",art:"notes",color:"#4da3ff",desc:"Покажите, как вы ведёте заметки в приложении. 20–45 секунд, ссылка в описании."},
+  {id:"ex2",title:"Нарезки из подкаста",brand:"Пример бренда",niche:"Личный бренд",platforms:["shorts","vk"],rate:80,budget:20000,spent:17400,deadline:"2026-12-05",art:"pod",color:"#a891ff",desc:"Короткие нарезки лучших моментов выпуска с субтитрами."},
+  {id:"ex3",title:"Игровой клип с интеграцией",brand:"Пример бренда",niche:"Гейминг",platforms:["tiktok","shorts","reels"],rate:60,budget:30000,spent:0,deadline:"2027-01-15",art:"game",color:"#3ddc84",desc:"Игровой момент и упоминание бренда в первые 5 секунд."}
 ];
 const PRODUCTS = [
   /* example catalogue written for CLIPME; every item is marked as an example in the UI */
@@ -1891,19 +1972,44 @@ function renderTicker(){
   $("mqTasks").innerHTML=row1+row1; $("mqEarn").innerHTML=row2+row2;
 }
 renderTicker();
+if("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion:reduce)").matches){
+  const rvIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");rvIO.unobserve(e.target);}}),{rootMargin:"0px 0px -6% 0px"});
+  const rvScan=()=>document.querySelectorAll(".view.on .card:not(.rv),.view.on .panel.feat:not(.rv),.view.on .step:not(.rv)").forEach((el,i)=>{el.classList.add("rv");el.style.transitionDelay=Math.min(i%6,5)*60+"ms";rvIO.observe(el);});
+  window.addEventListener("hashchange",()=>setTimeout(rvScan,60)); setTimeout(rvScan,300);
+  new MutationObserver(()=>rvScan()).observe(document.getElementById("main"),{childList:true,subtree:true});
+}
 
 /* ================= campaigns view ================= */
+const PF_BADGE = {tiktok:["TT","#111","#fff"],shorts:["YT","#ff2d2d","#fff"],reels:["IG","#e1306c","#fff"],vk:["VK","#0077ff","#fff"]};
+const kfmt = n => n>=1e6 ? (n/1e6).toFixed(1).replace(".",",")+"M" : n>=1e3 ? Math.round(n/1e3)+"K" : String(Math.round(n));
+function campCover(c, example, pct){
+  const color = c.color || PALETTE[[...(c.title||"x")].reduce((a,ch)=>a+ch.charCodeAt(0),0)%PALETTE.length];
+  const views = c.rate ? (c.spent||0)/c.rate*1000 : 0;
+  const wave = Array.from({length:14},(_,k)=>`<i style="--h:${30+Math.round(Math.abs(Math.sin(k*1.3))*65)}%;--d:${(k%5)*.12}s"></i>`).join("");
+  const scene = {
+    notes:`<span class="vc-notes"><i class="on"></i><i class="on"></i><i></i><i></i></span><i class="cv-cap">ЗАМЕТКИ <em>ЗА 20 СЕКУНД</em></i>`,
+    pod:`<span class="vc-wave">${wave}</span><i class="cv-cap">ЛУЧШИЙ <em>МОМЕНТ</em></i>`,
+    game:`<span class="vc-game"><b>GG</b><i></i></span><i class="cv-cap">ИГРОВОЙ <em>МОМЕНТ</em></i>`
+  }[c.art] || `<span class="vc-play"></span><i class="cv-cap">${esc((c.title||"").split(" ").slice(0,2).join(" ").toUpperCase())}</i>`;
+  const pf = (c.platforms||[]).map(p=>PF_BADGE[p]).filter(Boolean).map(([t,bg,fg])=>`<b style="background:${bg};color:${fg}">${t}</b>`).join("");
+  return `<div class="pcover camp" style="--c:${color}">${example?'<span class="pflag">Пример</span>':""}
+    <span class="cv-live${pct>=100?" off":""}"><i></i>${pct>=100?"Бюджет набран":"Набор открыт"}</span>
+    <span class="cv-phone vc"><span class="vc-scr">${scene}</span><span class="vc-side"><i></i><i></i><i></i></span><span class="vc-views">${kfmt(views)} просм.</span></span>
+    <span class="cv-rate"><b>${rub(c.rate)}</b><small>за 1 000<br>просмотров</small><span class="pfrow">${pf}</span></span>
+  </div>`;
+}
 function campCard(c, example){
   const pct = c.budget ? Math.min(100, Math.round((c.spent||0)/c.budget*100)) : 0;
   const left = Math.max(0,(c.budget||0)-(c.spent||0));
-  const color = PALETTE[[...(c.title||"x")].reduce((a,ch)=>a+ch.charCodeAt(0),0)%PALETTE.length];
   const canSubmit = !example && S.member && S.review?.status==="approved" && S.member.role==="creator";
-  return `<article class="panel card${example?" example":""}">${example?'<span class="example-flag">Пример</span>':""}
-    <div class="card-head"><span class="ava" style="background:${color}">${esc((c.title||"?")[0])}</span><div style="flex:1;min-width:0;display:grid;gap:2px"><h3>${esc(c.title)}</h3><span class="brand">${esc(c.brand||"")}</span></div><span class="rate">${rub(c.rate)} / 1K</span></div>
-    <p class="muted" style="font-size:14px">${esc(c.desc||"")}</p>
+  return `<article class="panel card prod camp-card${example?" example":""}">
+    ${campCover(c, example, pct)}
+    <div class="prod-body"><span class="tags">${c.niche?`<span>${esc(c.niche)}</span>`:""}<span>${esc(c.brand||"")}</span></span>
+    <h3>${esc(c.title)}</h3>
+    <p>${esc(c.desc||"")}</p>
     <div class="prog"><div class="row"><span>Израсходовано <b>${rub(c.spent||0)}</b> из ${rub(c.budget||0)}</span><span>${pct}%</span></div><div class="bar"><i style="width:${pct}%"></i></div><div class="row"><span>Остаток <b>${rub(left)}</b></span>${c.deadline?`<span>до ${esc(fmtDate(c.deadline))}</span>`:""}</div></div>
-    <div class="foot"><span class="tags">${c.niche?`<span>${esc(c.niche)}</span>`:""}</span>${pfBadges(c.platforms)}</div>
     ${example?"":`<a class="btn ${canSubmit?"primary":"secondary"} sm" href="#cabinet" data-camp="${esc(c.id)}">${canSubmit?"Отправить ролик":"Участвовать"}</a>`}
+    </div>
   </article>`;
 }
 function renderCampaigns(){
