@@ -1145,25 +1145,7 @@ h1,h2,h3,.h1,.h2,.h3{font-family:var(--font-display);letter-spacing:-.015em}
       <a class="btn primary" href="#join" data-role="creator">Начать зарабатывать<svg class="i"><use href="#i-arrow"/></svg></a>
       <a class="btn secondary" href="#join" data-role="brand">Запустить кампанию</a>
     </div>
-    <div class="hcalc" id="hcalc">
-      <div style="display:grid;gap:6px;justify-items:center"><p class="caption eyebrow">Калькулятор дохода</p><h2 class="h3">Сколько вы заработаете</h2></div>
-      <div class="seg" id="hcNiche" role="radiogroup" aria-label="Ниша роликов"></div>
-      <div class="range">
-        <label for="hcViews">Проверенных просмотров <span id="hcViewsV">100 000</span></label>
-        <input type="range" id="hcViews" min="0" max="1000" step="1" value="500" aria-describedby="hcViewsV">
-        <div class="ticks" aria-hidden="true"><span>1K</span><span>10K</span><span>100K</span><span>1M</span><span>10M</span></div>
-      </div>
-      <div class="hc-out" aria-live="polite">
-        <span class="muted" style="font-weight:700">Ваш доход</span>
-        <span class="big" id="hcOut">9 000 ₽</span>
-        <span class="muted" id="hcRate" style="font-size:14px">Ставка 90 ₽ за 1 000 просмотров</span>
-      </div>
-      <div class="hc-grid">
-        <div><span>Бренд платит всего</span><b id="hcBrand">10 350 ₽</b></div>
-        <div><span>Комиссия платформы <span class="js-fee">15 %</span></span><b id="hcFee">1 350 ₽</b></div>
-      </div>
-      <p class="calc-note" id="hcNote" style="max-width:640px"></p>
-    </div>
+    
       
     <div class="flow3d" role="img" aria-label="Как работает CLIPME: рекламодатель платит бюджет, CLIPME проверяет просмотры, креатор получает выплаты">
         <div class="fnode brand"><span class="fic"><svg class="i"><use href="#i-brief"/></svg></span><b>Рекламодатель</b><span>Запускает кампанию и задаёт бюджет</span></div>
@@ -1206,8 +1188,25 @@ h1,h2,h3,.h1,.h2,.h3{font-family:var(--font-display);letter-spacing:-.015em}
         <span class="prog"><i style="width:80%"></i></span>
       </div>
     </div>
-  
-    </section>
+    <div class="hcalc" id="hcalc">
+      <div style="display:grid;gap:6px;justify-items:center"><p class="caption eyebrow">Калькулятор дохода</p><h2 class="h3">Сколько вы заработаете</h2></div>
+      <div class="range">
+        <label for="hcViews">Проверенных просмотров <span id="hcViewsV">100 000</span></label>
+        <input type="range" id="hcViews" min="0" max="1000" step="1" value="333" aria-describedby="hcViewsV">
+        <div class="ticks" aria-hidden="true"><span>10K</span><span>100K</span><span>1M</span><span>10M</span></div>
+      </div>
+      <div class="hc-out" aria-live="polite">
+        <span class="muted" style="font-weight:700">Ваш доход</span>
+        <span class="big" id="hcOut">9 000 ₽</span>
+        <span class="muted" id="hcRate" style="font-size:14px">Ставка 120 ₽ за 1 000 просмотров</span>
+      </div>
+      <div class="hc-grid">
+        <div><span>Бренд платит всего</span><b id="hcBrand">10 350 ₽</b></div>
+        <div><span>Комиссия платформы <span class="js-fee">15 %</span></span><b id="hcFee">1 350 ₽</b></div>
+      </div>
+      <p class="calc-note" id="hcNote" style="max-width:640px"></p>
+    </div>
+  </section>
 
   <ul class="stats" aria-label="Условия беты">
     <li><span class="ic"><svg class="i"><use href="#i-play"/></svg></span><div><b>до 10 роликов</b><span>в сутки на креатора</span></div></li>
@@ -1853,11 +1852,8 @@ renderMarket();
    Rates per niche are the beta reference rates, ₽ per 1 000 verified views.
    Slider is logarithmic: 0…1000 → 1 000…10 000 000 views, rounded to 2 significant digits. */
 const NICHES = [["Развлечения",50],["Гейминг",70],["Лайфстайл",90],["Бизнес и финансы",140]];
-let hcRate = 90;
-$("hcNiche").innerHTML = NICHES.map(([n,r])=>`<button type="button" role="radio" data-rate="${r}" aria-checked="${r===hcRate}" class="${r===hcRate?"on":""}">${n}</button>`).join("");
-$("hcNiche").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;hcRate=+b.dataset.rate;
-  $("hcNiche").querySelectorAll("button").forEach(x=>{const on=x===b;x.classList.toggle("on",on);x.setAttribute("aria-checked",on);});calcCreator();});
-function viewsFromSlider(t){ const v=1000*Math.pow(10,4*t/1000); const p=Math.pow(10,Math.max(0,Math.floor(Math.log10(v))-1)); return Math.round(v/p)*p; }
+let hcRate = 120; /* single calculator rate, ₽ per 1 000 views */
+function viewsFromSlider(t){ const v=10000*Math.pow(10,3*t/1000); const p=Math.pow(10,Math.max(0,Math.floor(Math.log10(v))-1)); return Math.round(v/p)*p; }
 function calcCreator(){
   const views=viewsFromSlider(+$("hcViews").value), earn=views/1000*hcRate, fee=earn*SETTINGS.feeBps/10000;
   $("hcViewsV").textContent=views.toLocaleString("ru-RU");
