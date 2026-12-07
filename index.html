@@ -24,7 +24,7 @@
 <meta name="description" content="Оплата за проверенные просмотры коротких видео и маркетплейс цифровых продуктов.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;600;700;800&family=Golos+Text:wght@400;500;600;700;800&family=Unbounded:wght@800&display=swap">
 <style>
 /* Layout: app shell — fixed sidebar (desktop) / sticky top bar (phone), hash-routed views in a 1180px column.
    Tokens follow the CLIPME brandbook «Ночной эфир»: dark-first, mint = money/action, violet = verification. */
@@ -42,11 +42,11 @@
   --shadow:0 24px 50px -24px rgba(0,0,0,.8);
   --card-a:#2a1d5c; --card-b:#3d2f0f; --card-c:#16264a; --card-end:#0b0b10;
   --scrim:rgba(0,0,0,.6);
-  --font-display:"Unbounded","Inter",system-ui,sans-serif;
-  --font-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-display:"Rubik","Golos Text",system-ui,sans-serif;
+  --font-body:"Golos Text",system-ui,-apple-system,"Segoe UI",sans-serif;
   --font-logo:"Unbounded","Montserrat",system-ui,sans-serif;
   --logo-face:#fff8e1; --title-a:#ffffff; --title-b:#b8b2a0;--ex-1:#f5b800; --ex-2:#d39d00; --ex-3:#a67b00; --ex-4:#6e5100;
-  --font-mono:"Inter",system-ui,sans-serif;
+  --font-mono:"Golos Text",system-ui,sans-serif;
   --r-sm:8px; --r-md:14px; --r-lg:20px; --r-xl:28px;
   --ease:cubic-bezier(.2,.8,.2,1);
   --side-w:264px;
@@ -745,6 +745,13 @@ body{font-size:16px;line-height:1.6}
 .side-top .logo svg{animation:sideSpin 6s var(--ease) infinite;transform-style:preserve-3d}
 @keyframes sideSpin{0%,100%{transform:rotateY(-24deg) rotateX(8deg) translateY(0)}25%{transform:rotateY(0) rotateX(0) translateY(-3px)}50%{transform:rotateY(24deg) rotateX(-6deg) translateY(0)}75%{transform:rotateY(0) rotateX(0) translateY(-3px)}}
 @keyframes sideSway{0%,100%{transform:rotateX(10deg) rotateY(-6deg)}50%{transform:rotateX(4deg) rotateY(6deg)}}
+/* Rubik for headings and figures, Golos Text for reading */
+h1,h2,h3,.h1,.h2,.h3{font-family:var(--font-display);letter-spacing:-.015em}
+.h1{font-weight:800}.h2,.h3{font-weight:700}
+.big,.hc-out .big{font-family:var(--font-display);font-weight:700;letter-spacing:-.02em}
+.hc-grid b,.stats b,.stat b,.range label span{font-family:var(--font-display);font-weight:600}
+.step .n{font-family:var(--font-display);font-weight:700}
+.btn{font-family:var(--font-body);font-weight:700}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
