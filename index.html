@@ -864,6 +864,18 @@ h1,h2,h3,.h1,.h2,.h3{font-family:var(--font-display);letter-spacing:-.015em}
   .flink small{top:50%;left:calc(50% + 16px);right:auto;transform:translateY(-50%);text-align:left}
 }
 @keyframes flowDown{to{background-position:0 36px}}
+/* menu like a workspace: separator, sub-item, tints for the new sections */
+.nav-sep{height:1px;background:var(--border-strong);margin:10px 8px}
+.nav-sub{display:block;padding:6px 12px 8px 60px;font-size:14px;color:var(--text-3);border-radius:10px}
+.nav-sub:hover{color:var(--text);background:var(--surface-2)}
+.nav-item[data-nav=community] svg.i{color:#ff8fb1}
+.nav-item[data-nav=learn] svg.i{color:var(--pos)}
+.nav-item[data-nav=messages] svg.i{color:var(--info)}
+.nav-item[data-nav=about] svg.i,.nav-item[data-nav=faq] svg.i{color:var(--text-2)}
+.nav-item[data-nav=purchases] svg.i{color:var(--warning)}
+.nav-item[data-nav=brands] svg.i{color:var(--mint)}
+.side nav{display:grid;gap:2px}
+@media (max-width:760px){.nav-sub{display:none}.nav-sep{margin:8px 6px}}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
@@ -882,6 +894,13 @@ h1,h2,h3,.h1,.h2,.h3{font-family:var(--font-display);letter-spacing:-.015em}
     <path d="M8 6.6c0-.8.9-1.3 1.6-.9l11.6 7c-4.4.4-9.2 2.6-13.2 6.2z" fill="#fff" opacity=".38"/>
     <path d="M9.5 23l5-5 3 3 5.5-5.5M19 15h4.5v4.5" fill="none" stroke="#171200" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
   </symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.6" fill="currentColor" fill-opacity=".22"/><circle cx="9" cy="8" r="3.6"/><path d="M2.5 20c.6-3.4 3.2-5.6 6.5-5.6s5.9 2.2 6.5 5.6z" fill="currentColor" fill-opacity=".22"/><path d="M2.5 20c.6-3.4 3.2-5.6 6.5-5.6s5.9 2.2 6.5 5.6"/><path d="M15.5 4.6a3.4 3.4 0 0 1 0 6.8M17.8 14.8c2 .7 3.3 2.6 3.7 5.2"/></symbol>
+  <symbol id="i-cap" viewBox="0 0 24 24"><path d="M12 4 2 9l10 5 10-5z" fill="currentColor" fill-opacity=".22"/><path d="M12 4 2 9l10 5 10-5z"/><path d="M6 11v4.6c0 1.6 2.7 3 6 3s6-1.4 6-3V11M22 9v5.5"/></symbol>
+  <symbol id="i-headset" viewBox="0 0 24 24"><rect x="3" y="12.5" width="4.5" height="6.5" rx="1.6" fill="currentColor" fill-opacity=".22"/><rect x="16.5" y="12.5" width="4.5" height="6.5" rx="1.6" fill="currentColor" fill-opacity=".22"/><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="12.5" width="4.5" height="6.5" rx="1.6"/><rect x="16.5" y="12.5" width="4.5" height="6.5" rx="1.6"/><path d="M19 19a3 3 0 0 1-3 2.4h-3"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M2.5 5a1 1 0 0 1 1-1H9a3 3 0 0 1 3 3v13.5a2 2 0 0 0-2-2H3.5a1 1 0 0 1-1-1z" fill="currentColor" fill-opacity=".22"/><path d="M2.5 5a1 1 0 0 1 1-1H9a3 3 0 0 1 3 3v13.5a2 2 0 0 0-2-2H3.5a1 1 0 0 1-1-1zM21.5 5a1 1 0 0 0-1-1H15a3 3 0 0 0-3 3v13.5a2 2 0 0 1 2-2h6.5a1 1 0 0 0 1-1z"/></symbol>
+  <symbol id="i-case" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13.5" rx="2.4" fill="currentColor" fill-opacity=".22"/><rect x="3" y="7" width="18" height="13.5" rx="2.4"/><path d="M8.5 7V5.4A1.4 1.4 0 0 1 9.9 4h4.2a1.4 1.4 0 0 1 1.4 1.4V7M8.5 7v13.5M15.5 7v13.5"/></symbol>
+  <symbol id="i-cart" viewBox="0 0 24 24"><path d="M6.2 7h14.6l-2 8H7.8z" fill="currentColor" fill-opacity=".22"/><path d="M2 3.5h3l2.8 11.5h11l2-8H6.2"/><circle cx="9" cy="19.5" r="1.4"/><circle cx="18" cy="19.5" r="1.4"/></symbol>
+  <symbol id="i-pluscircle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="currentColor" fill-opacity=".22"/><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></symbol>
   <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 10.2 12 3.6l8 6.6V20a1 1 0 0 1-1 1h-4.5v-5.5h-5V21H5a1 1 0 0 1-1-1z" fill="currentColor" fill-opacity=".22"/><path d="M4 10.2 12 3.6l8 6.6V20a1 1 0 0 1-1 1h-4.5v-5.5h-5V21H5a1 1 0 0 1-1-1z"/></symbol>
   <symbol id="i-clap" viewBox="0 0 24 24"><rect x="3.5" y="10" width="17" height="10.5" rx="2" fill="currentColor" fill-opacity=".22"/><rect x="3.5" y="10" width="17" height="10.5" rx="2"/><path d="M3.5 10 3 7.2a1.2 1.2 0 0 1 1-1.4l13.4-2.3a1.2 1.2 0 0 1 1.4 1l.4 2.3z"/><path d="M8 5.2l2.6 3.6M13 4.4l2.6 3.6"/><path d="M10.5 13.2v4.4l3.8-2.2z" fill="currentColor" stroke="none"/></symbol>
   <symbol id="i-store" viewBox="0 0 24 24"><path d="M4 10v9.5a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V10" fill="currentColor" fill-opacity=".22"/><path d="M4 10v9.5a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V10"/><path d="M3 9.5 4.6 4h14.8L21 9.5a2.6 2.6 0 0 1-4.5 1.6 2.6 2.6 0 0 1-4.5 0 2.6 2.6 0 0 1-4.5 0A2.6 2.6 0 0 1 3 9.5z"/><path d="M9.5 20.5V15h5v5.5"/></symbol>
@@ -918,15 +937,19 @@ h1,h2,h3,.h1,.h2,.h3{font-family:var(--font-display);letter-spacing:-.015em}
   </div>
   <p class="side-beta"><span class="dot"></span>Закрытая бета</p>
   <nav>
-    <a class="nav-item" href="#home" data-nav="home"><svg class="i"><use href="#i-home"/></svg>Главная</a>
-    <a class="nav-item" href="#campaigns" data-nav="campaigns"><svg class="i"><use href="#i-clap"/></svg>Задания<span class="pill" id="navCampCount" hidden></span></a>
+    <a class="nav-item" href="#home" data-nav="home"><svg class="i"><use href="#i-home"/></svg>Главная страница</a>
+    <a class="nav-item" href="#campaigns" data-nav="campaigns"><svg class="i"><use href="#i-gift"/></svg>Награды за контент<span class="pill" id="navCampCount" hidden></span></a>
     <a class="nav-item" href="#market" data-nav="market"><svg class="i"><use href="#i-store"/></svg>Маркетплейс<span class="pill">скоро</span></a>
-    <a class="nav-item" href="#brands" data-nav="brands"><svg class="i"><use href="#i-brief"/></svg>Брендам</a>
-    <a class="nav-item" href="#pricing" data-nav="pricing"><svg class="i"><use href="#i-receipt"/></svg>Тарифы</a>
-    <a class="nav-item" href="#faq" data-nav="faq"><svg class="i"><use href="#i-help"/></svg>Вопросы</a>
-    <p class="nav-label">Аккаунт</p>
-    <a class="nav-item" href="#join" data-nav="join" id="navJoin"><svg class="i"><use href="#i-userplus"/></svg>Регистрация</a>
-    <a class="nav-item" href="#cabinet" data-nav="cabinet" id="navCab" hidden><svg class="i"><use href="#i-user"/></svg>Кабинет</a>
+    <a class="nav-item" href="#community" data-nav="community"><svg class="i"><use href="#i-users"/></svg>Сообщества</a>
+    <a class="nav-item" href="#learn" data-nav="learn"><svg class="i"><use href="#i-cap"/></svg>Обучение</a>
+    <a class="nav-item" href="#messages" data-nav="messages"><svg class="i"><use href="#i-mail"/></svg>Сообщения</a>
+    <a class="nav-item" href="#faq" data-nav="faq"><svg class="i"><use href="#i-headset"/></svg>Поддержка</a>
+    <a class="nav-item" href="#about" data-nav="about"><svg class="i"><use href="#i-book"/></svg>О нас</a>
+    <div class="nav-sep" role="separator"></div>
+    <a class="nav-item" href="#cabinet" data-nav="cabinet"><svg class="i"><use href="#i-case"/></svg>Рабочее пространство</a>
+    <a class="nav-sub" href="#cabinet">Награда за контент</a>
+    <a class="nav-item" href="#purchases" data-nav="purchases"><svg class="i"><use href="#i-cart"/></svg>Мои покупки</a>
+    <a class="nav-item" href="#brands" data-nav="brands" data-scroll="brief"><svg class="i"><use href="#i-pluscircle"/></svg>Создать кампанию</a>
     <a class="nav-item" href="#admin" data-nav="admin" id="navAdmin" hidden><svg class="i"><use href="#i-gear"/></svg>Модерация<span class="pill mint" id="navAdminCount" hidden></span></a>
   </nav>
   <div class="side-bottom">
@@ -1439,6 +1462,74 @@ h1,h2,h3,.h1,.h2,.h3{font-family:var(--font-display);letter-spacing:-.015em}
   </article>
 </div>
 
+<!-- ================= COMMUNITY ================= -->
+<div class="view" id="v-community">
+  <div class="page-head"><p class="caption eyebrow">Сообщества</p><h1 class="h1">Креаторы вместе</h1><p class="lead">Чаты по нишам и платформам: идеи для роликов, разборы, новости кампаний. Откроются вместе с запуском беты.</p></div>
+  <div class="grid g3" style="margin-top:24px">
+    <div class="panel feat"><span class="ic"><svg class="i"><use href="#i-users"/></svg></span><h3>Чат креаторов</h3><p>Общий чат участников беты: вопросы, советы, первые выплаты.</p></div>
+    <div class="panel feat"><span class="ic"><svg class="i"><use href="#i-play"/></svg></span><h3>Разборы роликов</h3><p>Раз в неделю разбираем ролики участников: что сработало и почему.</p></div>
+    <div class="panel feat"><span class="ic"><svg class="i"><use href="#i-mail"/></svg></span><h3>Новости кампаний</h3><p>Первыми узнавайте о новых заданиях и повышенных ставках.</p></div>
+  </div>
+  <div class="empty" style="margin-top:20px"><span class="ic"><svg class="i"><use href="#i-clock"/></svg></span>Сообщества пока закрыты. Оставьте заявку, и мы пригласим вас в числе первых.<a class="btn primary sm" href="#join">Оставить заявку</a></div>
+</div>
+
+<!-- ================= LEARN ================= -->
+<div class="view" id="v-learn">
+  <div class="page-head"><p class="caption eyebrow">Обучение</p><h1 class="h1">Как снимать ролики, которые оплачиваются</h1><p class="lead">Короткий курс для креаторов: от выбора задания до выплаты.</p></div>
+  <section style="margin-top:28px">
+    <div class="sec-head"><h2 class="h2">Первые шаги</h2></div>
+    <ol class="steps">
+      <li class="panel step"><span class="n" aria-hidden="true">01</span><h3>Выберите задание</h3><p>Смотрите на ставку за 1&nbsp;000 просмотров, остаток бюджета и требования к ролику.</p></li>
+      <li class="panel step"><span class="n" aria-hidden="true">02</span><h3>Снимите по требованиям</h3><p>Продукт в кадре до 10-й секунды, пометка «Реклама» и erid в описании.</p></li>
+      <li class="panel step"><span class="n" aria-hidden="true">03</span><h3>Отправьте ссылку</h3><p>После проверки просмотры начинают учитываться, выплата — через 7 дней холда.</p></li>
+    </ol>
+  </section>
+  <section>
+    <div class="sec-head"><h2 class="h2">Форматы, которые работают</h2></div>
+    <div class="grid g3" style="margin-top:24px">
+      <div class="panel feat"><h3>До и после</h3><p>Результат за 3 секунды: кожа, ремонт, кадр, интерьер.</p></div>
+      <div class="panel feat"><h3>Распаковка</h3><p>Первые впечатления в реальном времени, крупные планы.</p></div>
+      <div class="panel feat"><h3>«3 ошибки, которые…»</h3><p>Польза, а продукт решает третью ошибку.</p></div>
+      <div class="panel feat"><h3>POV-сценка</h3><p>Узнаваемая ситуация, продукт выручает в конце.</p></div>
+      <div class="panel feat"><h3>Реакция и дуэт</h3><p>Ответ на чужой ролик или вопрос зрителя.</p></div>
+      <div class="panel feat"><h3>«Стоит ли брать за X ₽»</h3><p>Честный мини-обзор с ценой на экране.</p></div>
+    </div>
+  </section>
+  <section>
+    <div class="sec-head"><h2 class="h2">Формула ролика на 20 секунд</h2></div>
+    <div class="grid g3" style="margin-top:24px">
+      <div class="panel step"><span class="n">0–3 с</span><h3>Хук</h3><p>Ответ на вопрос зрителя «зачем смотреть дальше». Фраза или кадр, который цепляет.</p></div>
+      <div class="panel step"><span class="n">3–15 с</span><h3>Показ</h3><p>Продукт в деле, крупные планы, цена или выгода текстом на экране.</p></div>
+      <div class="panel step"><span class="n">15–20 с</span><h3>Призыв</h3><p>Что сделать зрителю: ссылка, промокод, подписка.</p></div>
+    </div>
+  </section>
+  <div class="cta" style="margin-top:28px"><a class="btn primary" href="#campaigns">Выбрать задание<svg class="i"><use href="#i-arrow"/></svg></a><a class="btn secondary" href="#brands">Требования к роликам</a></div>
+</div>
+
+<!-- ================= MESSAGES ================= -->
+<div class="view" id="v-messages">
+  <div class="page-head"><p class="caption eyebrow">Сообщения</p><h1 class="h1">Сообщения</h1><p class="lead">Переписка с брендами и поддержкой по вашим роликам и кампаниям.</p></div>
+  <div class="empty" style="margin-top:24px"><span class="ic"><svg class="i"><use href="#i-mail"/></svg></span>Сообщения появятся в рабочем пространстве после запуска. Пока пишите нам на&nbsp;<b style="color:var(--text);user-select:all">support@clipme.ru</b></div>
+</div>
+
+<!-- ================= ABOUT ================= -->
+<div class="view" id="v-about">
+  <div class="page-head"><p class="caption eyebrow">О нас</p><h1 class="h1">CLIPME — оплата за просмотры коротких видео</h1><p class="lead">Мы соединяем креаторов и рекламодателей: бренды платят только за проверенные просмотры, креаторы получают деньги за свои ролики.</p></div>
+  <div class="grid g3" style="margin-top:24px">
+    <div class="panel feat"><span class="ic"><svg class="i"><use href="#i-shield"/></svg></span><h3>Честные цифры</h3><p>Никаких выдуманных выплат и счётчиков. Показываем только реальные данные.</p></div>
+    <div class="panel feat"><span class="ic"><svg class="i"><use href="#i-badge"/></svg></span><h3>Проверка просмотров</h3><p>Через официальные API платформ и ручную модерацию в бете.</p></div>
+    <div class="panel feat"><span class="ic"><svg class="i"><use href="#i-receipt"/></svg></span><h3>По закону</h3><p>Маркировка рекламы, договор-оферта и закрывающие документы.</p></div>
+  </div>
+  <div class="cta" style="margin-top:24px"><a class="btn secondary" href="#pricing">Тарифы и комиссии</a><a class="btn secondary" href="#brands">Брендам</a><a class="btn secondary" href="#docs">Документы</a></div>
+  <p class="muted" style="margin-top:18px">Связь: <b style="color:var(--text);user-select:all">support@clipme.ru</b></p>
+</div>
+
+<!-- ================= PURCHASES ================= -->
+<div class="view" id="v-purchases">
+  <div class="page-head"><p class="caption eyebrow">Рабочее пространство</p><h1 class="h1">Мои покупки</h1><p class="lead">Здесь будут курсы, шаблоны и файлы, купленные в маркетплейсе.</p></div>
+  <div class="empty" style="margin-top:24px"><span class="ic"><svg class="i"><use href="#i-cart"/></svg></span>Покупок пока нет: маркетплейс откроется после беты.<a class="btn secondary sm" href="#market">Посмотреть маркетплейс</a></div>
+</div>
+
 <footer>
   <div style="display:grid;gap:12px;align-content:start">
     <a href="#home" class="logo"><svg aria-hidden="true"><use href="#logo"/></svg>CLIPME</a>
@@ -1633,7 +1724,7 @@ $("pfFilters").addEventListener("click",e=>{const b=e.target.closest("button");i
 $("campGrid").addEventListener("click",e=>{const a=e.target.closest("[data-camp]");if(a) S.preCamp=a.dataset.camp;});
 
 /* ================= router ================= */
-const VIEWS = ["home","campaigns","market","brands","pricing","faq","join","cabinet","admin","report","docs"];
+const VIEWS = ["home","campaigns","market","brands","pricing","faq","join","cabinet","admin","report","docs","community","learn","messages","about","purchases"];
 function route(){
   let v = (location.hash||"#home").slice(1);
   if(!VIEWS.includes(v)) v="home";
@@ -1666,7 +1757,7 @@ addEventListener("keydown",e=>{ if(e.key==="Escape") setMenu(false); });
 /* ================= shell (sidebar identity) ================= */
 function renderShell(){
   const m=S.member;
-  $("navJoin").hidden = !!m; $("navCab").hidden = !m; $("sideJoin").hidden = !!m; $("sideMe").hidden = !m;
+  $("sideJoin").hidden = !!m; $("sideMe").hidden = !m;
   $("navAdmin").hidden = !S.admin;
   if(m){
     $("meAv").textContent=(m.name||"C")[0].toUpperCase(); $("meName").textContent=m.name||"Без имени";
