@@ -757,6 +757,20 @@ h1,h2,h3,.h1,.h2,.h3{font-family:var(--font-display);letter-spacing:-.015em}
 .hero .hcalc{margin-top:8px}
 @media (max-width:1180px){.hero .collage{max-width:620px}}
 @media (max-width:640px){.hero .collage{max-width:100%}}
+/* phones look like phones: bezel, metal rim, camera island, status bar, home bar, action icons */
+.clip{border:7px solid #0b0b0d;border-radius:36px;box-shadow:0 0 0 1.5px #45454d,0 0 0 3.5px #18181c,0 30px 60px -20px rgba(0,0,0,.8)}
+.clip .island{position:absolute;z-index:3;left:50%;top:2.6cqw;transform:translateX(-50%);width:28cqw;height:7.5cqw;border-radius:99px;background:#000}
+.clip .sbar{position:absolute;z-index:3;left:7cqw;right:6cqw;top:2.8cqw;display:flex;justify-content:space-between;align-items:center;font:700 5.6cqw/1 var(--font-body);color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.5)}
+.clip .sbar svg{width:15cqw;height:4.6cqw}
+.clip .homebar{position:absolute;z-index:3;left:50%;bottom:1.8cqw;transform:translateX(-50%);width:34cqw;height:1.3cqw;border-radius:99px;background:rgba(255,255,255,.85)}
+.clip .pf{top:13cqw}
+.clip .live{top:13cqw}
+.clip .acts{right:3cqw;bottom:36cqw;gap:5.5cqw}
+.clip .acts span{width:auto;height:auto;background:none;border-radius:0}
+.clip .acts svg{width:10cqw;height:10cqw;fill:#fff;filter:drop-shadow(0 1px 3px rgba(0,0,0,.55))}
+.clip .acts span:first-child svg{fill:#ff3b5c}
+.clip .ad{bottom:6.5cqw}
+.clip .prog{display:none}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
@@ -868,10 +882,10 @@ h1,h2,h3,.h1,.h2,.h3{font-family:var(--font-display);letter-spacing:-.015em}
       
       <div class="clip a">
         <img class="scene photo" src="img/creator-3.jpg" alt="" loading="lazy">
-        <span class="shade"></span>
+        <span class="shade"></span><span class="island"></span><span class="sbar"><b>9:41</b><svg viewBox="0 0 40 12" aria-hidden="true"><rect x="0" y="8" width="3" height="4" rx="1" fill="#fff"/><rect x="5" y="5.5" width="3" height="6.5" rx="1" fill="#fff"/><rect x="10" y="3" width="3" height="9" rx="1" fill="#fff"/><rect x="15" y="0.5" width="3" height="11.5" rx="1" fill="#fff"/><rect x="22.5" y="1" width="14" height="10" rx="3" fill="none" stroke="#fff" stroke-width="1.4"/><rect x="24.5" y="3" width="9.5" height="6" rx="1.5" fill="#fff"/><rect x="37.6" y="4" width="1.6" height="4" rx=".8" fill="#fff"/></svg></span><span class="homebar"></span>
         <span class="pf">Reels</span><span class="live">LIVE</span>
         <span class="tag violet">Проверено</span>
-        <span class="acts"><span><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.5-9.3C1 8 3.4 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.6 0 6 3.5 4.5 7.2C19.5 16.4 12 21 12 21z"/></svg></span><span><svg viewBox="0 0 24 24"><path d="M4 4h16v12H8l-4 4z"/></svg></span></span>
+        <span class="acts"><span><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.5-9.3C1 8 3.4 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.6 0 6 3.5 4.5 7.2C19.5 16.4 12 21 12 21z"/></svg></span><span><svg viewBox="0 0 24 24"><path d="M12 3.5c5 0 9 3.4 9 7.6s-4 7.6-9 7.6c-1 0-2-.1-2.9-.4L4.5 20l1.2-3.7C4 14.9 3 13.1 3 11.1 3 6.9 7 3.5 12 3.5z"/></svg></span><span><svg viewBox="0 0 24 24"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"/></svg></span><span><svg viewBox="0 0 24 24"><path d="M14 4l7 7-7 7v-4.2c-5 0-8.2 1.6-10.5 5.2.6-5.8 3.8-10.3 10.5-11.2z"/></svg></span></span>
         
         <span class="ad"><span class="lg" style="background:#f5b800;color:#171200">₽</span><span class="t"><b>CLIPME</b><small>Оплата за просмотры</small></span></span>
         <span class="prog"><i style="width:62%"></i></span>
@@ -879,10 +893,10 @@ h1,h2,h3,.h1,.h2,.h3{font-family:var(--font-display);letter-spacing:-.015em}
       
       <div class="clip b">
         <img class="scene photo" src="img/creator-1.jpg" alt="" loading="lazy">
-        <span class="shade"></span>
+        <span class="shade"></span><span class="island"></span><span class="sbar"><b>9:41</b><svg viewBox="0 0 40 12" aria-hidden="true"><rect x="0" y="8" width="3" height="4" rx="1" fill="#fff"/><rect x="5" y="5.5" width="3" height="6.5" rx="1" fill="#fff"/><rect x="10" y="3" width="3" height="9" rx="1" fill="#fff"/><rect x="15" y="0.5" width="3" height="11.5" rx="1" fill="#fff"/><rect x="22.5" y="1" width="14" height="10" rx="3" fill="none" stroke="#fff" stroke-width="1.4"/><rect x="24.5" y="3" width="9.5" height="6" rx="1.5" fill="#fff"/><rect x="37.6" y="4" width="1.6" height="4" rx=".8" fill="#fff"/></svg></span><span class="homebar"></span>
         <span class="pf">TikTok</span>
         <span class="tag mint">₽ за 1K</span>
-        <span class="acts"><span><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.5-9.3C1 8 3.4 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.6 0 6 3.5 4.5 7.2C19.5 16.4 12 21 12 21z"/></svg></span><span><svg viewBox="0 0 24 24"><path d="M4 4h16v12H8l-4 4z"/></svg></span><span><svg viewBox="0 0 24 24"><path d="M14 4l7 7-7 7v-4c-5 0-8 1.5-10 5 .5-5.5 3.5-10 10-11z"/></svg></span></span>
+        <span class="acts"><span><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.5-9.3C1 8 3.4 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.6 0 6 3.5 4.5 7.2C19.5 16.4 12 21 12 21z"/></svg></span><span><svg viewBox="0 0 24 24"><path d="M12 3.5c5 0 9 3.4 9 7.6s-4 7.6-9 7.6c-1 0-2-.1-2.9-.4L4.5 20l1.2-3.7C4 14.9 3 13.1 3 11.1 3 6.9 7 3.5 12 3.5z"/></svg></span><span><svg viewBox="0 0 24 24"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"/></svg></span><span><svg viewBox="0 0 24 24"><path d="M14 4l7 7-7 7v-4.2c-5 0-8.2 1.6-10.5 5.2.6-5.8 3.8-10.3 10.5-11.2z"/></svg></span></span>
         
         <span class="ad"><span class="lg" style="background:#f5b800;color:#171200">₽</span><span class="t"><b>CLIPME</b><small>Оплата за просмотры</small></span></span>
         <span class="prog"><i style="width:38%"></i></span>
@@ -890,9 +904,9 @@ h1,h2,h3,.h1,.h2,.h3{font-family:var(--font-display);letter-spacing:-.015em}
       
       <div class="clip c">
         <img class="scene photo" src="img/creator-2.jpg?v=2" alt="" loading="lazy">
-        <span class="shade"></span>
+        <span class="shade"></span><span class="island"></span><span class="sbar"><b>9:41</b><svg viewBox="0 0 40 12" aria-hidden="true"><rect x="0" y="8" width="3" height="4" rx="1" fill="#fff"/><rect x="5" y="5.5" width="3" height="6.5" rx="1" fill="#fff"/><rect x="10" y="3" width="3" height="9" rx="1" fill="#fff"/><rect x="15" y="0.5" width="3" height="11.5" rx="1" fill="#fff"/><rect x="22.5" y="1" width="14" height="10" rx="3" fill="none" stroke="#fff" stroke-width="1.4"/><rect x="24.5" y="3" width="9.5" height="6" rx="1.5" fill="#fff"/><rect x="37.6" y="4" width="1.6" height="4" rx=".8" fill="#fff"/></svg></span><span class="homebar"></span>
         <span class="pf">VK Клипы</span>
-        <span class="acts"><span><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.5-9.3C1 8 3.4 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.6 0 6 3.5 4.5 7.2C19.5 16.4 12 21 12 21z"/></svg></span><span><svg viewBox="0 0 24 24"><path d="M4 4h16v12H8l-4 4z"/></svg></span></span>
+        <span class="acts"><span><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.5-9.3C1 8 3.4 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.6 0 6 3.5 4.5 7.2C19.5 16.4 12 21 12 21z"/></svg></span><span><svg viewBox="0 0 24 24"><path d="M12 3.5c5 0 9 3.4 9 7.6s-4 7.6-9 7.6c-1 0-2-.1-2.9-.4L4.5 20l1.2-3.7C4 14.9 3 13.1 3 11.1 3 6.9 7 3.5 12 3.5z"/></svg></span><span><svg viewBox="0 0 24 24"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"/></svg></span><span><svg viewBox="0 0 24 24"><path d="M14 4l7 7-7 7v-4.2c-5 0-8.2 1.6-10.5 5.2.6-5.8 3.8-10.3 10.5-11.2z"/></svg></span></span>
         
         <span class="ad"><span class="lg" style="background:#f5b800;color:#171200">₽</span><span class="t"><b>CLIPME</b><small>Оплата за просмотры</small></span></span>
         <span class="prog"><i style="width:80%"></i></span>
