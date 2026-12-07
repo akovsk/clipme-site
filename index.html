@@ -704,6 +704,29 @@ body{font-size:16px;line-height:1.6}
 .calc .range label{justify-content:center;gap:10px}
 .calc .kv{width:100%}
 .faq-side p,.page-head p{margin-inline:auto}
+/* two marquee rows tilted in 3D, moving in opposite directions */
+:root{--pos:#3ddc84}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--pos:#1a8a4a}}
+:root[data-theme="light"]{--pos:#1a8a4a}
+.mq{margin-top:22px;padding-block:20px;border-block:1px solid var(--border);overflow:hidden;perspective:1000px}
+.mq-row{display:grid;gap:10px}
+.mq-row+.mq-row{margin-top:16px}
+.mq-label{font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--mint);text-align:center}
+.mq-label.pos{color:var(--pos)}
+.mq-view{overflow:hidden;padding-block:8px 12px;transform:rotateX(16deg) rotateZ(-.6deg);transform-origin:50% 0;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
+.mq-view.b{transform:rotateX(-16deg) rotateZ(.6deg);transform-origin:50% 100%}
+.mq-track{display:flex;gap:12px;width:max-content;animation:mq 70s linear infinite}
+.mq-track.rev{animation-direction:reverse;animation-duration:85s}
+.mq-view:hover .mq-track{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(-50%)}}
+.mq-chip{display:inline-flex;align-items:center;gap:9px;padding:9px 16px;border-radius:999px;white-space:nowrap;font-size:14px;font-weight:600;
+  background:linear-gradient(180deg,var(--surface-2),var(--surface-1));border:1px solid var(--border-strong);
+  box-shadow:0 5px 0 var(--surface-3),0 14px 22px -12px rgba(0,0,0,.7)}
+.mq-chip small{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text-3)}
+.mq-chip b{color:var(--mint);font-weight:800;font-variant-numeric:tabular-nums}
+.mq-chip b.pos{color:var(--pos)}
+.mq-chip .av{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font:800 11px var(--font-body);font-style:normal;color:#111}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
@@ -918,7 +941,10 @@ body{font-size:16px;line-height:1.6}
     <li><span class="ic"><svg class="i"><use href="#i-clap"/></svg></span><div><b>4 платформы</b><span>TikTok, Shorts, Reels, VK</span></div></li>
   </ul>
 
-  <div class="ticker" aria-label="Условия и открытые задания"><span class="ticker-label"><span class="dot"></span>УСЛОВИЯ</span><div class="ticker-track" id="ticker"></div></div>
+  <section class="mq" aria-label="Задания и примеры заработка">
+    <div class="mq-row"><p class="mq-label">Задания и товары</p><div class="mq-view"><div class="mq-track" id="mqTasks"></div></div></div>
+    <div class="mq-row"><p class="mq-label pos">Сколько приносят просмотры</p><div class="mq-view b"><div class="mq-track rev" id="mqEarn"></div></div></div>
+  </section>
 
   <section aria-labelledby="ways">
     <div class="sec-head"><p class="caption eyebrow">Два способа заработать</p><h2 class="h2" id="ways">Одно рабочее пространство, два источника дохода</h2></div>
@@ -1302,11 +1328,20 @@ calcCreator(); calcBrand();
 
 /* ticker */
 function renderTicker(){
-  const rules = [["Комиссия",SETTINGS.feeBps/100+" %"],["Холд",holdText],["Вывод от",rub(SETTINGS.minPayout)],["Бюджет кампании до",rub(SETTINGS.maxBudget)],["Роликов в сутки","до "+SETTINGS.maxSubsPerDay],["Платформы","4"]]
-    .map(([k,v])=>`<span class="tchip"><span class="k">${k}</span><b>${v}</b></span>`);
-  const live = S.campaigns.filter(c=>c.status!=="closed").map(c=>`<span class="tchip"><span class="k">задание</span>${esc(c.title)} <b>${rub(c.rate)} / 1K</b></span>`);
-  const one = [...live, ...rules].join("");
-  $("ticker").innerHTML = one + one;
+  /* row 1: open campaigns from the database; until there are any, marked examples of campaigns and products */
+  const live=S.campaigns.filter(c=>c.status!=="closed");
+  const camps=(live.length?live.map(c=>({t:c.title,k:"задание",v:rub(c.rate)+" / 1K"})):EXAMPLE_CAMPAIGNS.map(c=>({t:c.title,k:"пример задания",v:rub(c.rate)+" / 1K"})));
+  const prods=PRODUCTS.map(p=>({t:p.name,k:"пример товара",v:"от "+rub(p.price)}));
+  const mixed=[]; for(let n=0;n<Math.max(camps.length,prods.length);n++){ if(camps[n])mixed.push(camps[n]); if(prods[n])mixed.push(prods[n]); }
+  let row1=mixed.map(x=>`<span class="mq-chip"><small>${esc(x.k)}</small>${esc(x.t)}<b>${esc(x.v)}</b></span>`).join("");
+  /* row 2: payouts calculated from the beta niche rates — a formula, not anyone's earnings */
+  const VIEWS=[20000,50000,120000,300000,800000,35000,200000];
+  let row2=[]; VIEWS.forEach((v,n)=>{ const [name,rate]=NICHES[n%NICHES.length];
+    row2.push(`<span class="mq-chip"><i class="av" style="background:${PALETTE[n%PALETTE.length]}">${esc(name[0])}</i>${esc(name)} · ${v.toLocaleString("ru-RU")} просм.<b class="pos">+${rub(v/1000*rate)}</b></span>`); });
+  row2=row2.join("");
+  while(row1.length<4000) row1+=row1;
+  while(row2.length<4000) row2+=row2;
+  $("mqTasks").innerHTML=row1+row1; $("mqEarn").innerHTML=row2+row2;
 }
 renderTicker();
 
