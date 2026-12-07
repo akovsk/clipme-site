@@ -833,6 +833,37 @@ h1,h2,h3,.h1,.h2,.h3{font-family:var(--font-display);letter-spacing:-.015em}
   .h2{font-size:23px}
   footer{padding-block:28px 32px;gap:22px}
 }
+/* hero scheme: three tilted 3D blocks joined by moving arrows */
+.flow3d{display:grid;grid-template-columns:minmax(0,1fr) 86px minmax(0,1.1fr) 86px minmax(0,1fr);align-items:center;width:100%;max-width:980px;margin-top:26px;perspective:1100px}
+.fnode{position:relative;display:grid;justify-items:center;align-content:start;gap:8px;padding:20px 16px 18px;border-radius:20px;text-align:center;
+  background:linear-gradient(180deg,var(--surface-2),var(--surface-1));border:1px solid var(--border-strong);transform:rotateX(14deg);transform-style:preserve-3d;
+  box-shadow:0 8px 0 var(--surface-3),0 9px 0 var(--border-strong),0 28px 40px -18px rgba(0,0,0,.8)}
+.fnode.core{border-color:rgba(245,184,0,.6);background:linear-gradient(180deg,#2a2208,var(--surface-1));box-shadow:0 8px 0 #6e5100,0 9px 0 rgba(245,184,0,.5),0 30px 46px -16px rgba(245,184,0,.45)}
+.fnode b{font:700 17px var(--font-display);color:var(--text)}
+.fnode.brand b{color:var(--violet-text)}
+.fnode.core b{font-family:var(--font-logo);font-weight:800;color:#fff8e1;text-shadow:1px 1px 0 #f5b800,2px 2px 0 #a67b00}
+.fnode.creator b{color:var(--pos)}
+.fnode>span:last-child{font-size:13.5px;line-height:1.45;color:var(--text-2)}
+.fic{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;background:var(--violet-soft);color:var(--violet-text);box-shadow:0 5px 0 rgba(0,0,0,.35)}
+.fic svg.i{width:28px;height:28px}
+.creator .fic{background:rgba(61,220,132,.14);color:var(--pos)}
+.fic.core{background:none;box-shadow:none;perspective:300px}
+.fic.core svg{width:60px;height:60px;filter:drop-shadow(0 6px 12px rgba(245,184,0,.5));animation:spin3d 6s var(--ease) infinite}
+.flink{position:relative;height:44px}
+.flink i{position:absolute;left:8px;right:12px;top:50%;height:4px;margin-top:-2px;border-radius:4px;
+  background:repeating-linear-gradient(90deg,var(--mint) 0 10px,transparent 10px 18px);background-size:36px 4px;animation:flowRun 1s linear infinite}
+.flink i::after{content:"";position:absolute;right:-10px;top:50%;transform:translateY(-50%);border-top:7px solid transparent;border-bottom:7px solid transparent;border-left:11px solid var(--mint)}
+.flink small{position:absolute;left:0;right:0;top:-4px;text-align:center;font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--text-3)}
+@keyframes flowRun{to{background-position:36px 0}}
+@media (max-width:760px){
+  .flow3d{grid-template-columns:minmax(0,1fr);max-width:420px;margin-top:18px}
+  .fnode{transform:rotateX(8deg);padding:16px 14px}
+  .flink{height:46px}
+  .flink i{left:50%;right:auto;top:6px;bottom:12px;width:4px;height:auto;margin:0 0 0 -2px;background:repeating-linear-gradient(180deg,var(--mint) 0 10px,transparent 10px 18px);background-size:4px 36px;animation:flowDown 1s linear infinite}
+  .flink i::after{right:auto;left:50%;top:auto;bottom:-10px;transform:translateX(-50%);border-left:7px solid transparent;border-right:7px solid transparent;border-top:11px solid var(--mint);border-bottom:0}
+  .flink small{top:50%;left:calc(50% + 16px);right:auto;transform:translateY(-50%);text-align:left}
+}
+@keyframes flowDown{to{background-position:0 36px}}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
@@ -930,11 +961,13 @@ h1,h2,h3,.h1,.h2,.h3{font-family:var(--font-display);letter-spacing:-.015em}
       </h1>
       <p class="t2-line" aria-hidden="true">ВЫПЛАТЫ</p>
       
-      <p class="lead hero-lead" style="margin-top:18px"><b>Креаторы зарабатывают на коротких видео, бренды платят только за проверенные просмотры.</b><br>Одна платформа: задания, охват и выплаты за каждую 1&nbsp;000 просмотров.</p>
-      <ul class="who2">
-        <li><b>Креаторам</b><span>Снимайте ролики по заданиям брендов и получайте деньги за просмотры</span></li>
-        <li><b class="v">Рекламодателям</b><span>Запускайте кампании и платите только за проверенные просмотры</span></li>
-      </ul>
+      <div class="flow3d" role="img" aria-label="Как работает CLIPME: рекламодатель платит бюджет, CLIPME проверяет просмотры, креатор получает выплаты">
+        <div class="fnode brand"><span class="fic"><svg class="i"><use href="#i-brief"/></svg></span><b>Рекламодатель</b><span>Запускает кампанию и платит только за проверенные просмотры</span></div>
+        <div class="flink"><i></i><small>бюджет</small></div>
+        <div class="fnode core"><span class="fic core"><svg><use href="#logo"/></svg></span><b>CLIPME</b><span>Проверяет просмотры через API и считает выплату за каждую 1&nbsp;000</span></div>
+        <div class="flink"><i></i><small>выплаты</small></div>
+        <div class="fnode creator"><span class="fic"><svg class="i"><use href="#i-clap"/></svg></span><b>Креатор</b><span>Снимает ролик по заданию и получает деньги за просмотры</span></div>
+      </div>
     </div>
     <div class="cta" style="margin-top:-12px">
       <a class="btn primary" href="#join" data-role="creator">Начать зарабатывать<svg class="i"><use href="#i-arrow"/></svg></a>
