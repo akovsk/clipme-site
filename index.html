@@ -976,6 +976,26 @@ h1,h2,h3,.h1,.h2,.h3{font-family:var(--font-display);letter-spacing:-.015em}
 .cv-cap{font:800 10px/1.1 var(--font-body);font-style:normal;color:#fff;text-align:center;text-shadow:0 2px 0 #000}
 .cv-cap em{display:block;font-style:normal;color:#f5b800;font-size:12px}
 .pcover.big .cv-num{font-size:84px}
+/* scheme v2: flat cards, thin rounded frames, slow float up and down */
+.flow3d{grid-template-columns:minmax(0,1fr) 70px minmax(0,1.08fr) 70px minmax(0,1fr);max-width:940px;perspective:none;padding-block:10px}
+.fnode{transform:none;border:1px solid var(--border);border-radius:18px;padding:18px 16px 16px;gap:6px;
+  background:linear-gradient(180deg,var(--surface-2),var(--surface-1));box-shadow:0 18px 34px -22px rgba(0,0,0,.9);animation:fFloat 5.5s ease-in-out infinite}
+.flow3d>.fnode:nth-child(3){animation-delay:-1.8s}
+.flow3d>.fnode:nth-child(5){animation-delay:-3.6s}
+.fnode.core{border-color:rgba(245,184,0,.45);background:linear-gradient(180deg,#221c08,var(--surface-1));box-shadow:0 18px 38px -18px rgba(245,184,0,.45)}
+.fic{width:48px;height:48px;border-radius:14px;box-shadow:none}
+.fic svg.i{width:24px;height:24px}
+.fic.core svg{width:52px;height:52px}
+.fnode b{font-size:16px}
+.fnode>span:last-child{font-size:13px}
+@keyframes fFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@media (max-width:760px){
+  .fnode{padding:12px 14px;border-radius:16px;box-shadow:0 12px 24px -18px rgba(0,0,0,.9);animation-name:fFloatS}
+  .fnode.core{box-shadow:0 12px 26px -16px rgba(245,184,0,.45)}
+  .fnode .fic{width:44px;height:44px}
+  .fic.core svg{width:44px;height:44px}
+}
+@keyframes fFloatS{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
