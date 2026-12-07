@@ -876,6 +876,23 @@ h1,h2,h3,.h1,.h2,.h3{font-family:var(--font-display);letter-spacing:-.015em}
 .nav-item[data-nav=brands] svg.i{color:var(--mint)}
 .side nav{display:grid;gap:2px}
 @media (max-width:760px){.nav-sub{display:none}.nav-sep{margin:8px 6px}}
+/* marketplace cards and product sheet */
+.prod{cursor:pointer;text-align:center}
+.prod .cover{position:relative;height:150px;display:grid;place-items:center;align-content:center;gap:6px;color:#171200;font:800 22px var(--font-logo);letter-spacing:.02em}
+.cover-ic{width:38px;height:38px;color:#171200;opacity:.75}
+.prod-body h3{font-size:16px}
+.seller{display:flex;align-items:center;justify-content:center;gap:8px;font-size:12px;color:var(--text-3)}
+.seller i{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--surface-3);color:var(--text-2);font:800 11px var(--font-body);font-style:normal}
+.prod:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+.sheet{position:fixed;inset:0;z-index:90;background:var(--scrim);backdrop-filter:blur(4px);display:grid;place-items:center;padding:16px}
+.sheet[hidden]{display:none}
+.sheet-box{position:relative;width:min(520px,100%);max-height:92vh;overflow:auto;background:var(--surface-1);border:1px solid var(--border-strong);border-radius:22px;padding:22px;box-shadow:var(--shadow)}
+.sheet-x{position:absolute;top:10px;right:10px;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:var(--text-2);background:var(--surface-2);z-index:2}
+.tiers{display:grid;gap:8px;text-align:left}
+.tier{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:12px 14px;border:1px solid var(--border-strong);border-radius:14px;background:var(--surface-2)}
+.tier b{font-weight:700}
+.tier span{grid-column:1;font-size:13px;color:var(--text-2)}
+.tier strong{grid-column:2;grid-row:1/span 2;align-self:center;font:700 17px var(--font-display);color:var(--mint)}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
@@ -1143,9 +1160,11 @@ h1,h2,h3,.h1,.h2,.h3{font-family:var(--font-display);letter-spacing:-.015em}
 
 <!-- ================= MARKET ================= -->
 <div class="view" id="v-market">
-  <div class="page-head"><p class="caption eyebrow v">Маркетплейс</p><h1 class="h1">Цифровые продукты</h1><p class="lead">Курсы, шаблоны, пресеты и файлы от креаторов. Раздел откроется после беты, ниже показано, как будут выглядеть карточки.</p></div>
+  <div class="page-head"><p class="caption eyebrow v">Маркетплейс</p><h1 class="h1">Цифровые продукты</h1><p class="lead">Курсы, шаблоны, звуки, пресеты и услуги для креаторов коротких видео. Раздел откроется после беты, ниже — примеры карточек.</p></div>
   <div class="note warn" style="margin-top:16px"><svg class="i"><use href="#i-info"/></svg><span>Это примеры карточек, а не реальные товары. Покупки пока недоступны.</span></div>
-  <div class="grid g4" id="prodGrid" style="margin-top:26px"></div>
+  <div class="filters" id="mFilters" role="group" aria-label="Категории" style="margin-top:22px"></div>
+  <div class="grid g4" id="prodGrid" style="margin-top:18px"></div>
+  <div class="sheet" id="prodSheet" hidden><div class="sheet-box" role="dialog" aria-modal="true" aria-label="Товар"><button class="sheet-x" id="psClose" aria-label="Закрыть"><svg class="i"><use href="#i-x"/></svg></button><div id="psBody" style="display:grid;gap:12px;text-align:center"></div></div></div>
   <section style="margin-top:72px">
     <div class="grid g3">
       <div class="panel feat"><span class="ic"><svg class="i"><use href="#i-receipt"/></svg></span><h3>До трёх тарифов на товар</h3><p>Например, «Базовый», «Расширенный» и «С разбором». Покупатель видит разницу до оплаты.</p></div>
@@ -1562,10 +1581,19 @@ const EXAMPLE_CAMPAIGNS = [
   {id:"ex3",title:"Игровой клип с интеграцией",brand:"Пример бренда",niche:"Гейминг",platforms:["tiktok","shorts","reels"],rate:60,budget:30000,spent:0,deadline:"2027-01-15",desc:"Игровой момент и упоминание бренда в первые 5 секунд."}
 ];
 const PRODUCTS = [
-  {name:"Пак переходов для вертикального монтажа",desc:"60 переходов и звуков для Reels и Shorts.",author:"Пример продавца",price:490,tiers:3,color:"#f5b800",cover:"PACK"},
-  {name:"Плагин: удаление пауз",desc:"Убирает тишину из записи за один проход.",author:"Пример продавца",price:990,tiers:2,color:"#a891ff",cover:"CUT"},
-  {name:"Гайд: первые 10 000 подписчиков",desc:"Как выбрать формат и снимать регулярно.",author:"Пример продавца",price:690,tiers:1,color:"#ffb020",cover:"GUIDE"},
-  {name:"Шаблоны субтитров",desc:"12 стилей субтитров для CapCut и Premiere.",author:"Пример продавца",price:350,tiers:2,color:"#4da3ff",cover:"SUBS"}
+  /* example catalogue written for CLIPME; every item is marked as an example in the UI */
+  {cat:"Монтаж",name:"Пак переходов для вертикального видео",desc:"Переходы, глитчи и зумы под формат 9:16 для CapCut и Premiere.",price:490,color:"#f5b800",cover:"PACK",ic:"i-play",tiers:[["Базовый",490,"40 переходов"],["Расширенный",890,"120 переходов и звуки"],["Студия",1490,"Всё + обновления на год"]]},
+  {cat:"Монтаж",name:"Шаблоны субтитров для Reels и Shorts",desc:"Стили субтитров с анимацией слов: читаются без звука.",price:350,color:"#a891ff",cover:"SUBS",ic:"i-receipt",tiers:[["Базовый",350,"12 стилей"],["Расширенный",690,"30 стилей и шрифты"]]},
+  {cat:"Монтаж",name:"Пресеты цветокоррекции «Ночной город»",desc:"Неон, тёплые фонари и чистая кожа в один клик.",price:390,color:"#4da3ff",cover:"LUT",ic:"i-gear",tiers:[["Базовый",390,"10 LUT"],["Полный",790,"25 LUT и мобильная версия"]]},
+  {cat:"Курсы",name:"Курс: первые 10 000 подписчиков",desc:"Ниша, регулярность и разбор 30 роликов на практике.",price:2490,color:"#3ddc84",cover:"10K",ic:"i-cap",tiers:[["Видеоуроки",2490,"8 уроков"],["С разбором",4990,"Уроки и разбор трёх ваших роликов"],["Наставник",9900,"4 созвона с автором"]]},
+  {cat:"Курсы",name:"Мини-курс: хук за 3 секунды",desc:"Как начать ролик, чтобы его досмотрели до конца.",price:990,color:"#ff8fb1",cover:"HOOK",ic:"i-play",tiers:[["Стандарт",990,"5 уроков и 50 формул хуков"]]},
+  {cat:"Курсы",name:"Интенсив: ролики для брендов",desc:"Как снимать рекламу, которую принимают с первого раза.",price:1990,color:"#ff8a3d",cover:"ADS",ic:"i-brief",tiers:[["Стандарт",1990,"6 уроков"],["С проверкой",3490,"Проверка двух роликов"]]},
+  {cat:"Шаблоны",name:"Сценарии: 50 идей для коротких видео",desc:"Готовые структуры роликов по нишам: еда, фитнес, техника.",price:590,color:"#7ee0ff",cover:"IDEA",ic:"i-book",tiers:[["PDF",590,"50 сценариев"],["PDF и таблица",890,"Плюс контент-план на месяц"]]},
+  {cat:"Шаблоны",name:"Контент-план на 30 дней",desc:"Таблица с рубриками, датами и чек-листом публикаций.",price:290,color:"#f5b800",cover:"PLAN",ic:"i-receipt",tiers:[["Таблица",290,"Google Таблицы и Excel"]]},
+  {cat:"Звуки",name:"Пак звуков для монтажа",desc:"Свайпы, щелчки, «вжухи» и фоны без авторских претензий.",price:450,color:"#a891ff",cover:"SFX",ic:"i-play",tiers:[["Базовый",450,"150 звуков"],["Полный",850,"400 звуков и лупы"]]},
+  {cat:"Звуки",name:"Музыкальные лупы для фона",desc:"Короткие треки под 15, 30 и 60 секунд.",price:690,color:"#4da3ff",cover:"LOOP",ic:"i-play",tiers:[["Стандарт",690,"40 лупов"]]},
+  {cat:"Услуги",name:"Монтаж ролика под ключ",desc:"Вы присылаете исходники, получаете готовый вертикальный ролик.",price:1500,color:"#ff8a3d",cover:"EDIT",ic:"i-clap",tiers:[["1 ролик",1500,"До 60 секунд"],["Пакет",6000,"5 роликов"]]},
+  {cat:"Услуги",name:"Разбор аккаунта",desc:"Созвон на 40 минут: что мешает расти и что снимать дальше.",price:2000,color:"#3ddc84",cover:"AUDIT",ic:"i-users",tiers:[["Созвон",2000,"40 минут и чек-лист"]]}
 ];
 const FEATURES = [
   ["i-badge","Только проверенные просмотры","Считаем просмотры через официальные API платформ и подтверждаем, что аккаунт принадлежит креатору."],
@@ -1635,9 +1663,31 @@ $("priceRows").innerHTML = [
   ["Комиссия маркетплейса", "объявим", "до открытия маркетплейса"]
 ].map(([k,v,n])=>`<tr><th scope="row">${k}</th><td class="v">${v}</td><td class="n">${n}</td></tr>`).join("");
 $("faqList").innerHTML = FAQ.map(([q,a],i)=>`<details class="q"${i===0?" open":""}><summary><span class="qn">${String(i+1).padStart(2,"0")}</span><span class="qt">${q}</span><span class="s">${icon("i-plus")}</span></summary><p class="a">${a}</p></details>`).join("");
-$("prodGrid").innerHTML = PRODUCTS.map(p=>`<article class="panel card prod example"><div class="cover" style="background:linear-gradient(135deg,${p.color},${p.color}55)">${p.cover}</div>
-  <div class="prod-body"><h3>${p.name}</h3><p>${p.desc}</p><span class="tags"><span>${p.tiers} ${plural(p.tiers,["тариф","тарифа","тарифов"])}</span><span>${p.author}</span></span>
-  <div class="foot"><span class="price">от ${rub(p.price)}</span><button class="btn secondary sm" disabled>Скоро</button></div></div></article>`).join("");
+/* marketplace: category filter, cards, product sheet with tariffs */
+const MCATS=["Все",...new Set(PRODUCTS.map(p=>p.cat))]; let mcat="Все";
+function renderMarket(){
+  $("mFilters").innerHTML=MCATS.map(c=>`<button class="${c===mcat?"on":""}" data-cat="${esc(c)}" aria-pressed="${c===mcat}">${esc(c)}</button>`).join("");
+  $("prodGrid").innerHTML=PRODUCTS.map((p,n)=>({p,n})).filter(x=>mcat==="Все"||x.p.cat===mcat).map(({p,n})=>`<article class="panel card prod example" data-prod="${n}" tabindex="0" role="button" aria-label="${esc(p.name)}"><span class="example-flag">Пример</span>
+    <div class="cover" style="background:radial-gradient(120% 90% at 20% 10%,${p.color},${p.color}33 70%)"><svg class="i cover-ic"><use href="#${p.ic}"/></svg><span>${p.cover}</span></div>
+    <div class="prod-body"><span class="tags"><span>${esc(p.cat)}</span><span>${p.tiers.length} ${plural(p.tiers.length,["тариф","тарифа","тарифов"])}</span></span><h3>${esc(p.name)}</h3><p>${esc(p.desc)}</p>
+    <div class="seller"><i>${esc(p.cover[0])}</i>Пример продавца · отзывов пока нет</div>
+    <div class="foot"><span class="price">от ${rub(p.price)}</span><span class="btn secondary sm">Подробнее</span></div></div></article>`).join("");
+}
+function openProduct(n){ const p=PRODUCTS[n]; const d=$("prodSheet");
+  $("psBody").innerHTML=`<div class="cover" style="background:radial-gradient(120% 90% at 20% 10%,${p.color},${p.color}33 70%);height:170px;border-radius:16px"><svg class="i cover-ic"><use href="#${p.ic}"/></svg><span>${p.cover}</span></div>
+    <span class="example-flag" style="position:static;justify-self:center">Пример товара</span><h2 class="h3">${esc(p.name)}</h2><p class="muted">${esc(p.desc)}</p>
+    <div class="tiers">${p.tiers.map(([t,pr,d2])=>`<div class="tier"><b>${esc(t)}</b><span>${esc(d2)}</span><strong>${rub(pr)}</strong></div>`).join("")}</div>
+    <p class="dim" style="font-size:13px">Отзывов пока нет. Покупки откроются после беты, файлы будут выдаваться по защищённой ссылке.</p>
+    <button class="btn primary" disabled>Купить — скоро</button>`;
+  d.hidden=false; document.body.style.overflow="hidden"; $("psClose").focus(); }
+function closeProduct(){ $("prodSheet").hidden=true; document.body.style.overflow=""; }
+$("mFilters").addEventListener("click",e=>{const b=e.target.closest("button"); if(!b) return; mcat=b.dataset.cat; renderMarket();});
+$("prodGrid").addEventListener("click",e=>{const c=e.target.closest("[data-prod]"); if(c) openProduct(+c.dataset.prod);});
+$("prodGrid").addEventListener("keydown",e=>{const c=e.target.closest("[data-prod]"); if(c&&(e.key==="Enter"||e.key===" ")){e.preventDefault(); openProduct(+c.dataset.prod);}});
+$("psClose").addEventListener("click",closeProduct);
+$("prodSheet").addEventListener("click",e=>{ if(e.target.id==="prodSheet") closeProduct(); });
+addEventListener("keydown",e=>{ if(e.key==="Escape"&&!$("prodSheet").hidden) closeProduct(); });
+renderMarket();
 
 /* calculators */
 /* Hero earnings model.
