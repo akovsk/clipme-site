@@ -653,6 +653,29 @@ footer a:hover{color:var(--text)}
   .lead{font-size:16px}
   .panel.lg{padding:22px 16px}
 }
+/* hero without a box: no frame, no side lines, softer blocks and calmer spacing */
+.hero{background:none;border:0;border-radius:0;box-shadow:none;overflow:visible;padding-top:56px}
+.hero::before{-webkit-mask-image:radial-gradient(55% 45% at 50% 22%,#000 15%,transparent 72%);mask-image:radial-gradient(55% 45% at 50% 22%,#000 15%,transparent 72%)}
+.hero::after{inset:auto 15% -10% 15%!important;height:60%!important;opacity:.7}
+.who2{gap:0;margin-top:26px;max-width:720px}
+.who2 li{border:0;background:none;padding:4px 22px;gap:6px}
+.who2 li+li{border-left:1px solid var(--border-strong)}
+.hcalc{max-width:780px;border:1px solid var(--border);background:linear-gradient(180deg,var(--surface-1),color-mix(in srgb,var(--surface-1) 40%,transparent));box-shadow:none;padding:30px 32px 22px;gap:18px;border-radius:24px}
+.hcalc .range label span{font-family:var(--font-display);font-weight:800;font-size:16px}
+.hc-out{gap:4px}
+.hc-out .big{font-family:var(--font-display);font-weight:900;letter-spacing:-.03em;font-variant-numeric:tabular-nums;font-size:clamp(44px,6.5vw,68px)}
+.hc-grid{gap:0;border-top:1px solid var(--border);padding-top:14px}
+.hc-grid div{background:none;border:0;border-radius:0;padding:2px 12px}
+.hc-grid div+div{border-left:1px solid var(--border)}
+.hc-grid b{font-family:var(--font-display);font-weight:800;font-size:18px}
+.ticks{font-family:var(--font-body);font-weight:600}
+@media (max-width:640px){
+  .who2 li{padding:10px 4px}
+  .who2 li+li{border-left:0;border-top:1px solid var(--border-strong)}
+  .hcalc{padding:20px 14px 16px}
+  .hc-grid div{padding:8px 4px}
+  .hc-grid div+div{border-left:0;border-top:1px solid var(--border)}
+}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
