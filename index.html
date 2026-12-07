@@ -752,6 +752,11 @@ h1,h2,h3,.h1,.h2,.h3{font-family:var(--font-display);letter-spacing:-.015em}
 .hc-grid b,.stats b,.stat b,.range label span{font-family:var(--font-display);font-weight:600}
 .step .n{font-family:var(--font-display);font-weight:700}
 .btn{font-family:var(--font-body);font-weight:700}
+/* bigger phones under the buttons, calculator after them */
+.hero .collage{max-width:min(780px,100%);margin-top:4px}
+.hero .hcalc{margin-top:8px}
+@media (max-width:1180px){.hero .collage{max-width:620px}}
+@media (max-width:640px){.hero .collage{max-width:100%}}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
@@ -855,26 +860,6 @@ h1,h2,h3,.h1,.h2,.h3{font-family:var(--font-display);letter-spacing:-.015em}
         <li><b class="v">Рекламодателям</b><span>Запускайте кампании и платите только за проверенные просмотры</span></li>
       </ul>
     </div>
-    <div class="hcalc" id="hcalc">
-      <div style="display:grid;gap:6px;justify-items:center"><p class="caption eyebrow">Калькулятор дохода</p><h2 class="h3">Сколько вы заработаете на просмотрах</h2></div>
-      <div class="seg" id="hcNiche" role="radiogroup" aria-label="Ниша роликов"></div>
-      <div class="range">
-        <label for="hcViews">Проверенных просмотров <span id="hcViewsV">100 000</span></label>
-        <input type="range" id="hcViews" min="0" max="1000" step="1" value="500" aria-describedby="hcViewsV">
-        <div class="ticks" aria-hidden="true"><span>1K</span><span>10K</span><span>100K</span><span>1M</span><span>10M</span></div>
-      </div>
-      <div class="hc-out" aria-live="polite">
-        <span class="muted" style="font-weight:700">Ваш доход</span>
-        <span class="big" id="hcOut">9 000 ₽</span>
-        <span class="muted" id="hcRate" style="font-size:14px">Ставка 90 ₽ за 1 000 просмотров</span>
-      </div>
-      <div class="hc-grid">
-        <div><span>Бренд платит всего</span><b id="hcBrand">10 350 ₽</b></div>
-        <div><span>Комиссия платформы <span class="js-fee">15 %</span></span><b id="hcFee">1 350 ₽</b></div>
-        <div><span>Доступно к выводу</span><b id="hcDate">через 7 дней</b></div>
-      </div>
-      <p class="calc-note" id="hcNote" style="max-width:640px"></p>
-    </div>
     <div class="cta" style="margin-top:-12px">
       <a class="btn primary" href="#join" data-role="creator">Начать зарабатывать<svg class="i"><use href="#i-arrow"/></svg></a>
       <a class="btn secondary" href="#join" data-role="brand">Запустить кампанию</a>
@@ -915,7 +900,27 @@ h1,h2,h3,.h1,.h2,.h3{font-family:var(--font-display);letter-spacing:-.015em}
       <div class="chip-float f1"><span class="ic"><svg class="i"><use href="#i-shield"/></svg></span><div><small>Просмотры</small><b>через API платформ</b></div></div>
       <div class="chip-float f2"><span class="ic"><svg class="i"><use href="#i-hour"/></svg></span><div><small>Холд перед выводом</small><b class="js-hold">7 дней</b></div></div>
     </div>
-  </section>
+  <div class="hcalc" id="hcalc">
+      <div style="display:grid;gap:6px;justify-items:center"><p class="caption eyebrow">Калькулятор дохода</p><h2 class="h3">Сколько вы заработаете на просмотрах</h2></div>
+      <div class="seg" id="hcNiche" role="radiogroup" aria-label="Ниша роликов"></div>
+      <div class="range">
+        <label for="hcViews">Проверенных просмотров <span id="hcViewsV">100 000</span></label>
+        <input type="range" id="hcViews" min="0" max="1000" step="1" value="500" aria-describedby="hcViewsV">
+        <div class="ticks" aria-hidden="true"><span>1K</span><span>10K</span><span>100K</span><span>1M</span><span>10M</span></div>
+      </div>
+      <div class="hc-out" aria-live="polite">
+        <span class="muted" style="font-weight:700">Ваш доход</span>
+        <span class="big" id="hcOut">9 000 ₽</span>
+        <span class="muted" id="hcRate" style="font-size:14px">Ставка 90 ₽ за 1 000 просмотров</span>
+      </div>
+      <div class="hc-grid">
+        <div><span>Бренд платит всего</span><b id="hcBrand">10 350 ₽</b></div>
+        <div><span>Комиссия платформы <span class="js-fee">15 %</span></span><b id="hcFee">1 350 ₽</b></div>
+        <div><span>Доступно к выводу</span><b id="hcDate">через 7 дней</b></div>
+      </div>
+      <p class="calc-note" id="hcNote" style="max-width:640px"></p>
+    </div>
+    </section>
 
   <ul class="stats" aria-label="Условия беты">
     <li><span class="ic"><svg class="i"><use href="#i-receipt"/></svg></span><div><b class="js-fee">15 %</b><span>комиссия, её платит бренд</span></div></li>
