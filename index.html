@@ -13,7 +13,11 @@
 <meta name="application-name" content="CLIPME">
 <meta name="theme-color" content="#111114">
 <meta property="og:site_name" content="CLIPME">
-<meta property="og:title" content="CLIPME">
+<meta property="og:title" content="CLIPME — оплата за просмотры коротких видео">
+<meta name="description" content="Бренды платят за каждую 1 000 проверенных просмотров в TikTok, Reels, Shorts и VK Клипах. Креаторы получают деньги за ролики.">
+<meta property="og:description" content="Бренды платят за каждую 1 000 проверенных просмотров в TikTok, Reels, Shorts и VK Клипах. Креаторы получают деньги за ролики.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://akovsk.github.io/clipme-site/">
 <meta property="og:image" content="https://akovsk.github.io/clipme-site/icon-512.png">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 </head>
@@ -771,6 +775,17 @@ h1,h2,h3,.h1,.h2,.h3{font-family:var(--font-display);letter-spacing:-.015em}
 .clip .acts span:first-child svg{fill:#ff3b5c}
 .clip .ad{bottom:6.5cqw}
 .clip .prog{display:none}
+/* report and documents */
+.rbars{display:grid;gap:12px}
+.rbars div{display:grid;grid-template-columns:90px minmax(0,1fr) auto;align-items:center;gap:12px;font-size:14px}
+.rbars i{display:block;height:12px;border-radius:6px;background:var(--mint)}
+.rbars b{font-variant-numeric:tabular-nums}
+.doc-pane{display:none;max-width:820px;margin:20px auto 0;text-align:left;line-height:1.7;color:var(--text-2)}
+.doc-pane.on{display:grid;gap:12px}
+.doc-pane h2{color:var(--text)}
+.doc-pane h3{font-size:17px;color:var(--text);margin-top:10px}
+.doc-pane ol{padding-left:22px;list-style:decimal;display:grid;gap:6px}
+#briefOut[hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
@@ -1040,7 +1055,7 @@ h1,h2,h3,.h1,.h2,.h3{font-family:var(--font-display);letter-spacing:-.015em}
 <!-- ================= BRANDS ================= -->
 <div class="view" id="v-brands">
   <div class="page-head"><p class="caption eyebrow">Брендам</p><h1 class="h1">Охват в коротких видео с оплатой за результат</h1><p class="lead">Задайте ставку за 1&nbsp;000 просмотров и бюджет. Креаторы снимают ролики, а вы платите только за проверенные просмотры.</p>
-    <div class="cta"><a class="btn primary" href="#join" data-role="brand">Оставить заявку бренда<svg class="i"><use href="#i-arrow"/></svg></a></div></div>
+    <div class="cta"><a class="btn primary" href="#brands" data-scroll="brief">Заполнить бриф<svg class="i"><use href="#i-arrow"/></svg></a><a class="btn secondary" href="#report">Пример отчёта</a><a class="btn secondary" href="#join" data-role="brand">Регистрация бренда</a></div></div>
   <section style="margin-top:48px">
     <ul class="grid g4" id="featList2"></ul>
   </section>
@@ -1068,6 +1083,74 @@ h1,h2,h3,.h1,.h2,.h3{font-family:var(--font-display);letter-spacing:-.015em}
       <li class="panel step"><span class="n" aria-hidden="true">02</span><h3>Опишите кампанию в кабинете</h3><p>Название, ставка, бюджет, платформы, дедлайн и требования к ролику.</p></li>
       <li class="panel step"><span class="n" aria-hidden="true">03</span><h3>Мы публикуем задание</h3><p>После оплаты кампания появляется в разделе «Задания», и креаторы начинают отправлять ролики.</p></li>
     </ol>
+  </section>
+  <section aria-labelledby="mark-title">
+    <div class="sec-head"><p class="caption eyebrow">По закону</p><h2 class="h2" id="mark-title">Маркировка рекламы — на нашей стороне</h2><p class="lead">Реклама в интернете в России маркируется по закону «О рекламе». Креативы регистрируются в ЕРИР через оператора рекламных данных, а в ролике есть пометка «Реклама».</p></div>
+    <div class="grid g3" style="margin-top:30px">
+      <div class="panel feat"><span class="ic"><svg class="i"><use href="#i-receipt"/></svg></span><h3>Регистрируем креативы</h3><p>Каждый ролик кампании получает идентификатор erid до публикации.</p></div>
+      <div class="panel feat"><span class="ic"><svg class="i"><use href="#i-check"/></svg></span><h3>Креатор ставит пометку</h3><p>«Реклама», название рекламодателя и erid в описании или на видео. Без пометки ролик не принимаем.</p></div>
+      <div class="panel feat"><span class="ic"><svg class="i"><use href="#i-chart"/></svg></span><h3>Отчитываемся в ЕРИР</h3><p>Передаём статистику показов и акты. Вам остаётся подписать закрывающие документы.</p></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="req-title">
+    <div class="sec-head"><p class="caption eyebrow">Качество</p><h2 class="h2" id="req-title">Какие ролики мы принимаем</h2></div>
+    <div class="grid g2" style="margin-top:30px;align-items:start">
+      <div class="panel" style="text-align:left"><h3 class="h3" style="color:var(--pos)">Засчитываем</h3><ul class="checks" style="margin-top:14px;justify-items:start">
+        <li><svg class="i"><use href="#i-check"/></svg>Ролик опубликован с аккаунта, который креатор подтвердил</li>
+        <li><svg class="i"><use href="#i-check"/></svg>Продукт в кадре или упомянут в первые 10 секунд</li>
+        <li><svg class="i"><use href="#i-check"/></svg>Есть пометка «Реклама» и erid</li>
+        <li><svg class="i"><use href="#i-check"/></svg>Требования кампании выполнены: длительность, ссылка, промокод</li>
+      </ul></div>
+      <div class="panel" style="text-align:left"><h3 class="h3" style="color:var(--danger)">Не засчитываем</h3><ul class="checks" style="margin-top:14px;justify-items:start">
+        <li><svg class="i" style="color:var(--danger)"><use href="#i-x"/></svg>Накрученные просмотры и резкие всплески без причины</li>
+        <li><svg class="i" style="color:var(--danger)"><use href="#i-x"/></svg>Чужой контент, перезалив и нарушение авторских прав</li>
+        <li><svg class="i" style="color:var(--danger)"><use href="#i-x"/></svg>Запрещённые темы: азартные игры, алкоголь, табак, оружие</li>
+        <li><svg class="i" style="color:var(--danger)"><use href="#i-x"/></svg>Ролик удалён или скрыт раньше конца кампании</li>
+      </ul></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="report-cta">
+    <div class="panel lg" style="display:grid;gap:14px;justify-items:center;text-align:center">
+      <p class="caption eyebrow">Отчётность</p>
+      <h2 class="h2" id="report-cta">Отчёт по каждому ролику</h2>
+      <p class="lead">Просмотры, расход, цена за 1&nbsp;000 и причины отклонения. Посмотрите, как выглядит отчёт.</p>
+      <a class="btn secondary" href="#report">Открыть пример отчёта<svg class="i"><use href="#i-arrow"/></svg></a>
+    </div>
+  </section>
+
+  <section aria-labelledby="brief-title" id="brief">
+    <div class="sec-head"><p class="caption eyebrow">Бриф</p><h2 class="h2" id="brief-title">Бриф кампании за 2 минуты</h2><p class="lead">Заполните поля, и сайт соберёт готовый бриф. Отправьте его нам, и мы вернёмся с расчётом и сроками запуска.</p></div>
+    <form class="panel form" id="briefForm" novalidate style="margin:30px auto 0;max-width:820px;text-align:left">
+      <div class="row2">
+        <div class="fld"><label for="bfCompany">Компания или бренд</label><input class="inp" id="bfCompany" maxlength="80" placeholder="ООО «Пример» или название бренда"><p class="err"></p></div>
+        <div class="fld"><label for="bfContact">Контакт для связи <span class="hint">Telegram или почта</span></label><input class="inp" id="bfContact" maxlength="80" placeholder="@nickname или name@company.ru"><p class="err"></p></div>
+      </div>
+      <div class="row2">
+        <div class="fld"><label for="bfProduct">Что продвигаем <span class="hint">ссылка</span></label><input class="inp" id="bfProduct" inputmode="url" placeholder="https://"><p class="err"></p></div>
+        <div class="fld"><label for="bfGoal">Цель кампании</label><select class="inp" id="bfGoal"><option>Охват и узнаваемость</option><option>Установки приложения</option><option>Продажи на маркетплейсе</option><option>Подписчики в канал или аккаунт</option><option>Заявки и лиды</option></select></div>
+      </div>
+      <div class="fld"><span class="lbl">Платформы</span><div class="pick" id="bfPf">
+        <label><input type="checkbox" value="TikTok" checked><span>TikTok</span></label><label><input type="checkbox" value="YouTube Shorts" checked><span>YouTube Shorts</span></label><label><input type="checkbox" value="Instagram Reels"><span>Instagram Reels</span></label><label><input type="checkbox" value="VK Клипы"><span>VK Клипы</span></label></div><p class="err" id="bfPfErr"></p></div>
+      <div class="row2">
+        <div class="fld"><label for="bfBudget">Бюджет на просмотры, ₽</label><input class="inp num" id="bfBudget" type="number" min="10000" step="1000" value="50000"><p class="err"></p></div>
+        <div class="fld"><label for="bfRate">Ставка за 1 000 просмотров, ₽</label><input class="inp num" id="bfRate" type="number" min="20" step="5" value="80"><p class="err"></p></div>
+      </div>
+      <div class="row2">
+        <div class="fld"><label for="bfNiche">Ниша и аудитория</label><input class="inp" id="bfNiche" maxlength="80" placeholder="Например, лайфстайл, 18–30 лет"></div>
+        <div class="fld"><label for="bfStart">Желаемый старт</label><input class="inp" id="bfStart" type="date"></div>
+      </div>
+      <div class="fld"><label for="bfReq">Требования к роликам</label><textarea class="inp" id="bfReq" maxlength="800" placeholder="Что показать, ключевые сообщения, промокод, чего избегать"></textarea></div>
+      <div class="note" id="bfCalc" aria-live="polite"></div>
+      <button class="btn primary" type="submit">Собрать бриф</button>
+      <div id="briefOut" hidden style="display:grid;gap:12px">
+        <label for="bfText" class="lbl" style="font-weight:700">Готовый бриф</label>
+        <textarea class="inp" id="bfText" readonly style="min-height:240px;font-size:14px"></textarea>
+        <div class="actions" style="justify-content:center"><button class="btn secondary" type="button" id="bfCopy">Скопировать бриф</button><button class="btn primary" type="button" id="bfSend" hidden>Отправить в кабинет</button></div>
+        <p class="note" style="justify-content:center">Отправьте бриф на&nbsp;<b style="color:var(--text);user-select:all">support@clipme.ru</b>. Ответим с расчётом и сроками.</p>
+      </div>
+    </form>
   </section>
 </div>
 
@@ -1188,14 +1271,102 @@ h1,h2,h3,.h1,.h2,.h3{font-family:var(--font-display);letter-spacing:-.015em}
   </div>
 </div>
 
+<!-- ================= REPORT (example) ================= -->
+<div class="view" id="v-report">
+  <div class="page-head"><p class="caption eyebrow">Брендам</p><h1 class="h1">Пример отчёта по кампании</h1><p class="lead">Так выглядит отчёт, который получает бренд. Цифры ниже — пример для демонстрации формата, это не данные реальной кампании.</p></div>
+  <div class="note warn" style="margin-top:12px">Пример с условными данными: кампания «Обзор приложения», ставка 80 ₽ за 1 000 просмотров, 1–14 декабря.</div>
+  <ul class="stats" style="margin-top:20px">
+    <li><span class="ic"><svg class="i"><use href="#i-wallet"/></svg></span><div><b>41 600 ₽</b><span>израсходовано из 50 000 ₽</span></div></li>
+    <li><span class="ic"><svg class="i"><use href="#i-chart"/></svg></span><div><b>520 000</b><span>оплаченных просмотров</span></div></li>
+    <li><span class="ic"><svg class="i"><use href="#i-check"/></svg></span><div><b>18 из 22</b><span>роликов принято</span></div></li>
+    <li><span class="ic"><svg class="i"><use href="#i-receipt"/></svg></span><div><b>92 ₽</b><span>за 1 000 с комиссией</span></div></li>
+  </ul>
+  <div class="grid g2" style="margin-top:14px;align-items:start">
+    <div class="panel" style="text-align:left;display:grid;gap:14px">
+      <h2 class="h3">Просмотры по платформам</h2>
+      <div class="rbars">
+        <div><span>TikTok</span><i style="width:46%"></i><b>239 200</b></div>
+        <div><span>Reels</span><i style="width:28%"></i><b>145 600</b></div>
+        <div><span>Shorts</span><i style="width:18%"></i><b>93 600</b></div>
+        <div><span>VK Клипы</span><i style="width:8%"></i><b>41 600</b></div>
+      </div>
+    </div>
+    <div class="panel" style="text-align:left;display:grid;gap:10px">
+      <h2 class="h3">Расход</h2>
+      <div class="kv"><span class="muted">Выплачено креаторам</span><b>41 600 ₽</b></div>
+      <div class="kv"><span class="muted">Комиссия платформы 15 %</span><b>6 240 ₽</b></div>
+      <div class="kv"><span class="muted">Остаток бюджета</span><b>8 400 ₽</b></div>
+      <div class="kv"><span class="muted">Отклонено за накрутку</span><b>23 000 просм. · 0 ₽</b></div>
+      <p class="small dim" style="font-size:13px">Остаток возвращается или переносится в следующую кампанию.</p>
+    </div>
+  </div>
+  <div class="table-wrap" style="margin-top:14px">
+    <table><caption class="sr">Топ роликов кампании</caption>
+      <thead><tr><th>Ролик</th><th>Платформа</th><th style="text-align:right">Просмотры</th><th style="text-align:right">Начислено</th><th>Статус</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Креатор 1 · обзор за 30 секунд</th><td>TikTok</td><td style="text-align:right">142 000</td><td class="v" style="text-align:right">11 360 ₽</td><td>Принят</td></tr>
+        <tr><th scope="row">Креатор 2 · «3 ошибки в заметках»</th><td>Reels</td><td style="text-align:right">98 000</td><td class="v" style="text-align:right">7 840 ₽</td><td>Принят</td></tr>
+        <tr><th scope="row">Креатор 3 · POV-сценка</th><td>TikTok</td><td style="text-align:right">76 000</td><td class="v" style="text-align:right">6 080 ₽</td><td>Принят</td></tr>
+        <tr><th scope="row">Креатор 4 · распаковка</th><td>Shorts</td><td style="text-align:right">61 000</td><td class="v" style="text-align:right">4 880 ₽</td><td>Принят</td></tr>
+        <tr><th scope="row">Креатор 5 · до и после</th><td>Reels</td><td style="text-align:right">44 000</td><td class="v" style="text-align:right">3 520 ₽</td><td>Принят</td></tr>
+        <tr><th scope="row">Креатор 6 · без пометки «Реклама»</th><td>VK Клипы</td><td style="text-align:right">12 000</td><td class="v" style="text-align:right">0 ₽</td><td>Отклонён</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="cta" style="margin-top:24px"><a class="btn primary" href="#brands" data-scroll="brief">Заполнить бриф<svg class="i"><use href="#i-arrow"/></svg></a></div>
+</div>
+
+<!-- ================= DOCUMENTS (drafts) ================= -->
+<div class="view" id="v-docs">
+  <div class="page-head"><p class="caption eyebrow">Документы</p><h1 class="h1">Правовые документы</h1><p class="lead">Оферта, политика обработки персональных данных, правила для креаторов и порядок маркировки рекламы.</p></div>
+  <div class="note warn" style="margin-top:12px">Черновики. До публичного запуска их проверяет юрист, а в разделы с квадратными скобками вписываются реквизиты.</div>
+  <div class="tabs" role="tablist" id="docTabs" style="margin-top:18px">
+    <button class="on" data-doc="offer" role="tab">Оферта для брендов</button>
+    <button data-doc="privacy" role="tab">Персональные данные</button>
+    <button data-doc="rules" role="tab">Правила для креаторов</button>
+    <button data-doc="labeling" role="tab">Маркировка рекламы</button>
+  </div>
+  <article class="doc-pane on" id="doc-offer">
+    <h2 class="h3">Договор-оферта на оказание услуг по размещению рекламы</h2>
+    <p>[Наименование организации или ИП ФИО], ИНН [—], ОГРН [—], адрес [—] (далее — «Платформа») предлагает юридическим лицам и индивидуальным предпринимателям (далее — «Заказчик») заключить договор на условиях ниже.</p>
+    <h3>1. Предмет</h3><ol><li>Платформа организует размещение рекламных коротких видео креаторами в TikTok, YouTube Shorts, Instagram Reels и VK Клипах по заданию Заказчика.</li><li>Оплачиваются только проверенные просмотры по ставке, указанной в кампании.</li></ol>
+    <h3>2. Акцепт</h3><ol><li>Акцепт оферты — оплата счёта или пополнение бюджета кампании.</li><li>С момента акцепта договор считается заключённым.</li></ol>
+    <h3>3. Стоимость и оплата</h3><ol><li>Бюджет кампании задаёт Заказчик. Вознаграждение Платформы — 15 % от бюджета, оплачивается сверх него.</li><li>Неизрасходованный остаток возвращается Заказчику или переносится в новую кампанию по его выбору.</li><li>Расчёты в рублях, безналично, по счёту Платформы.</li></ol>
+    <h3>4. Проверка просмотров</h3><ol><li>Просмотры учитываются по данным официальных API платформ.</li><li>Просмотры с признаками накрутки не оплачиваются.</li></ol>
+    <h3>5. Маркировка рекламы</h3><ol><li>Платформа регистрирует креативы в ЕРИР через оператора рекламных данных и передаёт отчётность в соответствии со ст. 18.1 Федерального закона «О рекламе».</li><li>Заказчик предоставляет сведения, необходимые для маркировки.</li></ol>
+    <h3>6. Ответственность</h3><ol><li>Заказчик отвечает за достоверность рекламируемых сведений и наличие прав на товарные знаки.</li><li>Платформа не гарантирует конкретное число просмотров; оплате подлежат только фактически проверенные.</li></ol>
+    <h3>7. Реквизиты</h3><p>[Наименование], ИНН [—], КПП [—], р/с [—], банк [—], БИК [—], email [—].</p>
+  </article>
+  <article class="doc-pane" id="doc-privacy">
+    <h2 class="h3">Политика обработки персональных данных</h2>
+    <p>Документ составлен в соответствии с Федеральным законом № 152-ФЗ «О персональных данных». Оператор — [наименование, ИНН, адрес].</p>
+    <h3>Какие данные обрабатываем</h3><ol><li>Имя или ник, контакт (Telegram или почта), ссылки на аккаунты в соцсетях.</li><li>Ссылки на опубликованные ролики и статистика их просмотров.</li><li>Для выплат — данные, необходимые для перевода денег, по отдельному согласию.</li></ol>
+    <h3>Зачем</h3><ol><li>Регистрация на платформе и проверка заявки.</li><li>Учёт роликов, расчёт и выплата вознаграждения.</li><li>Связь по кампаниям и поддержка.</li></ol>
+    <h3>Как храним и кому передаём</h3><ol><li>Данные хранятся на серверах в Российской Федерации [уточнить у хостинга].</li><li>Передаём только оператору рекламных данных для маркировки и банку для выплат.</li></ol>
+    <h3>Ваши права</h3><ol><li>Узнать, какие данные о вас хранятся, исправить их или удалить.</li><li>Отозвать согласие письмом на [email оператора].</li></ol>
+  </article>
+  <article class="doc-pane" id="doc-rules">
+    <h2 class="h3">Правила для креаторов</h2>
+    <h3>Участие</h3><ol><li>Участвовать могут лица старше 18 лет, подтвердившие свой аккаунт.</li><li>Один ролик засчитывается в одной кампании.</li></ol>
+    <h3>Ролик принимается, если</h3><ol><li>Он выполнен по требованиям кампании и опубликован с подтверждённого аккаунта.</li><li>В нём есть пометка «Реклама», название рекламодателя и erid.</li><li>Ролик остаётся в открытом доступе до конца кампании.</li></ol>
+    <h3>Не засчитывается</h3><ol><li>Накрутка просмотров, покупка трафика, ботофермы.</li><li>Чужой контент и нарушение авторских прав.</li><li>Запрещённые законом темы и реклама без маркировки.</li></ol>
+    <h3>Выплаты</h3><ol><li>Начисление 7 дней находится в холде для проверки.</li><li>Минимальная сумма вывода — 500 ₽, лимит в бете — 15 000 ₽ в сутки.</li><li>Выплаты физическим лицам — как самозанятым или по договору ГПХ [уточнить схему].</li></ol>
+  </article>
+  <article class="doc-pane" id="doc-labeling">
+    <h2 class="h3">Как маркируется реклама в роликах</h2>
+    <ol><li>Бренд передаёт данные для маркировки: наименование, ИНН, описание объекта рекламы.</li><li>Платформа регистрирует креатив у оператора рекламных данных и получает токен erid.</li><li>Креатор публикует ролик с пометкой «Реклама», названием рекламодателя и erid — в описании или на видео.</li><li>Платформа ежемесячно передаёт в ЕРИР статистику показов и сведения об актах.</li><li>Ролики без маркировки не засчитываются и не оплачиваются.</li></ol>
+    <p class="dim">Оператор рекламных данных: [название ОРД, номер договора].</p>
+  </article>
+</div>
+
 <footer>
   <div style="display:grid;gap:12px;align-content:start">
     <a href="#home" class="logo"><svg aria-hidden="true"><use href="#logo"/></svg>CLIPME</a>
     <p>Оплата за проверенные просмотры коротких видео. Бренды платят за результат, креаторы получают за него.</p>
     <p class="dim" style="font-size:13px">Реквизиты будут опубликованы до открытия регистрации.</p>
   </div>
-  <div><h4>Продукт</h4><ul><li><a href="#campaigns">Задания</a></li><li><a href="#market">Маркетплейс</a></li><li><a href="#brands">Брендам</a></li><li><a href="#pricing">Тарифы и комиссии</a></li></ul></div>
-  <div><h4>Аккаунт</h4><ul><li><a href="#join">Регистрация</a></li><li><a href="#cabinet">Личный кабинет</a></li><li><a href="#faq">Вопросы и ответы</a></li></ul></div>
+  <div><h4>Продукт</h4><ul><li><a href="#campaigns">Задания</a></li><li><a href="#market">Маркетплейс</a></li><li><a href="#brands">Брендам</a></li><li><a href="#pricing">Тарифы и комиссии</a></li><li><a href="#report">Пример отчёта</a></li></ul></div>
+  <div><h4>Аккаунт</h4><ul><li><a href="#join">Регистрация</a></li><li><a href="#cabinet">Личный кабинет</a></li><li><a href="#faq">Вопросы и ответы</a></li><li><a href="#docs">Документы</a></li></ul></div>
   <div><h4>Поддержка</h4><ul><li><span style="user-select:all">support@clipme.ru</span></li><li class="dim">Telegram-канал появится к запуску</li></ul></div>
   <div class="copy"><span>© 2026 CLIPME</span><span>Закрытая бета. Регистрация по заявкам.</span></div>
 </footer>
@@ -1243,6 +1414,10 @@ const FAQ = [
   ["Сколько стоит запуск кампании?",`Бренд пополняет бюджет кампании и платит комиссию платформы ${SETTINGS.feeBps/100} % от бюджета. Итоговая сумма показывается до оплаты.`],
   ["Как попасть в бету?","Заполните анкету на странице регистрации. Команда проверит заявку и откроет доступ. Если у вас есть код приглашения, укажите его, так заявка рассмотрится быстрее."],
   ["Когда откроется маркетплейс?","После закрытой беты. На товар можно будет настроить до трёх тарифов, а файлы покупатель будет получать по защищённой ссылке."]
+  ["Как маркируется реклама в роликах?","Креатив регистрируется в ЕРИР через оператора рекламных данных и получает токен erid. Креатор ставит пометку «Реклама», название рекламодателя и erid. Ролики без маркировки не засчитываются."],
+  ["Можно ли оплатить по счёту как юрлицо или ИП?","Да. Работаем по договору-оферте: выставляем счёт, вы оплачиваете с расчётного счёта и получаете закрывающие документы."],
+  ["Что будет, если ролики не наберут просмотров?","Вы платите только за проверенные просмотры. Неизрасходованный остаток бюджета возвращается или переносится в следующую кампанию."],
+  ["Как быстро появятся первые ролики?","Креаторы начинают отправлять ролики сразу после публикации задания. В бете каждый ролик проходит модерацию до двух рабочих дней."],
 ];
 
 /* ================= helpers ================= */
@@ -1378,7 +1553,7 @@ $("pfFilters").addEventListener("click",e=>{const b=e.target.closest("button");i
 $("campGrid").addEventListener("click",e=>{const a=e.target.closest("[data-camp]");if(a) S.preCamp=a.dataset.camp;});
 
 /* ================= router ================= */
-const VIEWS = ["home","campaigns","market","brands","pricing","faq","join","cabinet","admin"];
+const VIEWS = ["home","campaigns","market","brands","pricing","faq","join","cabinet","admin","report","docs"];
 function route(){
   let v = (location.hash||"#home").slice(1);
   if(!VIEWS.includes(v)) v="home";
@@ -1706,6 +1881,38 @@ $("campForm").addEventListener("submit", async e=>{
     e.target.reset(); $("cfFromReq").value=""; toast("Кампания опубликована"); renderAdmin();
   }catch(err){ $("cfErr").textContent="Не удалось опубликовать. Попробуйте ещё раз."; }
 });
+
+/* ================= brief, docs, scroll-to ================= */
+function briefValues(){ return {company:$("bfCompany").value.trim(),contact:$("bfContact").value.trim(),product:$("bfProduct").value.trim(),goal:$("bfGoal").value,
+  pfs:[...document.querySelectorAll("#bfPf input:checked")].map(i=>i.value),budget:+$("bfBudget").value||0,rate:+$("bfRate").value||0,niche:$("bfNiche").value.trim(),start:$("bfStart").value,req:$("bfReq").value.trim()}; }
+function briefCalc(){ const v=briefValues(), fee=v.budget*SETTINGS.feeBps/10000;
+  $("bfCalc").textContent = v.rate>0 ? `Бюджет ${rub(v.budget)} при ставке ${rub(v.rate)} даёт ${Math.floor(v.budget/v.rate*1000).toLocaleString("ru-RU")} оплачиваемых просмотров. К оплате с комиссией ${SETTINGS.feeBps/100} %: ${rub(v.budget+fee)}.` : "Укажите ставку, чтобы увидеть расчёт."; }
+["bfBudget","bfRate"].forEach(id=>$(id).addEventListener("input",briefCalc)); briefCalc();
+$("briefForm").addEventListener("submit",e=>{ e.preventDefault(); const v=briefValues(); let ok=true;
+  const chk=(id,bad,msg)=>{ fieldErr($(id),bad?msg:""); if(bad) ok=false; };
+  chk("bfCompany",v.company.length<2,"Укажите компанию или бренд");
+  chk("bfContact",!/^@[\w\d_]{3,}$/.test(v.contact)&&!/^\S+@\S+\.\S+$/.test(v.contact),"Укажите @ник в Telegram или почту");
+  chk("bfProduct",!isUrl(v.product),"Вставьте ссылку, начиная с https://");
+  chk("bfBudget",v.budget<10000,"Бюджет от 10 000 ₽");
+  chk("bfRate",v.rate<20,"Ставка от 20 ₽");
+  $("bfPfErr").textContent=v.pfs.length?"":"Выберите платформы"; if(!v.pfs.length) ok=false;
+  if(!ok) return;
+  const fee=v.budget*SETTINGS.feeBps/10000;
+  $("bfText").value=[`Бриф кампании CLIPME`,``,`Компания: ${v.company}`,`Контакт: ${v.contact}`,`Продукт: ${v.product}`,`Цель: ${v.goal}`,`Платформы: ${v.pfs.join(", ")}`,`Ниша и аудитория: ${v.niche||"—"}`,`Старт: ${v.start?fmtDate(v.start):"по готовности"}`,
+    `Бюджет на просмотры: ${rub(v.budget)}`,`Ставка за 1 000 просмотров: ${rub(v.rate)}`,`Оплачиваемых просмотров: ${Math.floor(v.budget/v.rate*1000).toLocaleString("ru-RU")}`,`Комиссия платформы ${SETTINGS.feeBps/100} %: ${rub(fee)}`,`К оплате: ${rub(v.budget+fee)}`,``,`Требования к роликам:`,v.req||"—"].join("\n");
+  $("briefOut").hidden=false;
+  $("bfSend").hidden=!(S.db&&S.uid&&S.member&&S.member.role==="brand");
+  $("briefOut").scrollIntoView({behavior:"smooth",block:"nearest"}); });
+$("bfCopy").addEventListener("click",()=>{ const t=$("bfText"); navigator.clipboard?.writeText(t.value).then(()=>toast("Бриф скопирован"),()=>{t.select();toast("Выделено — нажмите Ctrl+C");}) ?? (t.select(),toast("Выделено — нажмите Ctrl+C")); });
+$("bfSend").addEventListener("click",async()=>{ const v=briefValues(), b=$("bfSend"); b.disabled=true;
+  try{ await S.db.doc("members/"+S.uid).collection("requests").add({title:`${v.company} — ${v.goal}`,rate:v.rate,budget:v.budget,platforms:[],brief:$("bfText").value,niche:v.niche,deadline:v.start,createdAt:Date.now()}); toast("Бриф отправлен в кабинет"); }
+  catch(err){ toast("Не удалось отправить. Скопируйте бриф и пришлите на почту."); } finally{ b.disabled=false; } });
+$("docTabs").addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return;
+  document.querySelectorAll("#docTabs button").forEach(x=>x.classList.toggle("on",x===b));
+  document.querySelectorAll(".doc-pane").forEach(p=>p.classList.toggle("on",p.id==="doc-"+b.dataset.doc)); });
+document.addEventListener("click",e=>{ const a=e.target.closest("[data-scroll]"); if(!a) return; const id=a.dataset.scroll;
+  if(location.hash===a.getAttribute("href")){ e.preventDefault(); $(id)?.scrollIntoView({behavior:"smooth"}); } else S.scrollTo=id; });
+addEventListener("hashchange",()=>{ if(S.scrollTo){ const t=$(S.scrollTo); S.scrollTo=null; setTimeout(()=>t&&t.scrollIntoView({behavior:"smooth"}),80); } });
 
 /* ================= data wiring ================= */
 function rerender(){ renderShell(); renderTicker(); const v=(location.hash||"#home").slice(1);
