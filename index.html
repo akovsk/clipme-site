@@ -13,12 +13,16 @@
 <meta name="application-name" content="CLIPME">
 <meta name="theme-color" content="#111114">
 <meta property="og:site_name" content="CLIPME">
-<meta property="og:title" content="CLIPME — оплата за просмотры коротких видео">
-<meta name="description" content="Бренды платят за каждую 1 000 проверенных просмотров в TikTok, Reels, Shorts и VK Клипах. Креаторы получают деньги за ролики.">
-<meta property="og:description" content="Бренды платят за каждую 1 000 проверенных просмотров в TikTok, Reels, Shorts и VK Клипах. Креаторы получают деньги за ролики.">
+<meta property="og:title" content="CLIPME — платим за просмотры ваших клипов">
+<meta name="description" content="Платим за просмотры ваших клипов: от 50 ₽ за 1 000 просмотров в TikTok, Reels, Shorts и VK.">
+<meta property="og:description" content="Платим за просмотры ваших клипов: от 50 ₽ за 1 000 просмотров в TikTok, Reels, Shorts и VK.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://clipme.ru/">
-<meta property="og:image" content="https://clipme.ru/icon-512.png">
+<meta property="og:url" content="https://akovsk.github.io/clipme-site/">
+<meta property="og:image" content="https://akovsk.github.io/clipme-site/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://akovsk.github.io/clipme-site/og.png">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 </head>
 <body>
@@ -142,9 +146,9 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .who2 b.v{color:var(--violet-text)}
 @media (max-width:640px){.who2{grid-template-columns:1fr}}
 /* hero logo: jumping 3D mark, a stack of dollar bills grows under it, then folds back */
-.hero h1.logo3d{margin:34px 0 0;padding-top:64px;text-transform:none;font-size:inherit;line-height:1}
-.hero h1.logo3d .mark-wrap{display:inline-grid}
-.hero h1.logo3d .word{display:inline-block}
+.hero .logo3d.hero-logo{margin:34px 0 0;padding-top:64px;text-transform:none;font-size:inherit;line-height:1}
+.hero .logo3d.hero-logo .mark-wrap{display:inline-grid}
+.hero .logo3d.hero-logo .word{display:inline-block}
 .mark-wrap{position:relative;display:inline-grid;place-items:end center;width:clamp(72px,10vw,120px);height:clamp(72px,10vw,120px);perspective:420px;flex:none}
 .mark-wrap svg{position:relative;z-index:2;width:100%;height:100%;filter:drop-shadow(0 16px 22px rgba(245,184,0,.4));animation:markJump 3.2s cubic-bezier(.3,.7,.3,1) infinite;transform-origin:50% 100%}
 .cash{position:absolute;left:8%;right:8%;bottom:-4px;height:100%;transform-style:preserve-3d;transform:rotateX(18deg);z-index:1}
@@ -640,7 +644,7 @@ footer a:hover{color:var(--text)}
   .topbar{height:64px}
   .hero{padding:24px 14px 28px!important;gap:22px;border-radius:20px}
   .badge{font-size:12px;padding:5px 12px 5px 6px;text-align:left}
-  .hero h1.logo3d{margin-top:8px;padding-top:46px;gap:10px;flex-wrap:nowrap}
+  .hero .logo3d.hero-logo{margin-top:8px;padding-top:46px;gap:10px;flex-wrap:nowrap}
   .mark-wrap{width:58px;height:58px}
   .logo3d .word{font-size:13vw;text-shadow:1px 1px 0 var(--ex-1),2px 2px 0 var(--ex-2),3px 3px 0 var(--ex-3),4px 4px 0 var(--ex-3),5px 5px 0 var(--ex-4),6px 10px 16px rgba(0,0,0,.45)}
   .t2-line{font-size:13.5vw;-webkit-text-stroke:1.5px var(--mint)}
@@ -808,7 +812,7 @@ h1,h2,h3,.h1,.h2,.h3{font-family:var(--font-display);letter-spacing:-.015em}
   .wrap{padding-left:10px;padding-right:10px}
   .hero{padding:18px 2px 20px!important;gap:16px}
   .badge{font-size:11px;padding:4px 10px 4px 5px}
-  .hero h1.logo3d{padding-top:40px;margin-top:2px}
+  .hero .logo3d.hero-logo{padding-top:40px;margin-top:2px}
   .hero .hero-lead{font-size:15px;line-height:1.5;margin-top:12px!important}
   .who2{margin-top:14px}
   .who2 li{padding:8px 2px;font-size:13px}
@@ -996,6 +1000,26 @@ h1,h2,h3,.h1,.h2,.h3{font-family:var(--font-display);letter-spacing:-.015em}
   .fic.core svg{width:44px;height:44px}
 }
 @keyframes fFloatS{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+/* first screen: real H1, rate line, buttons right under it; top spacing halved */
+.wrap{padding-block-start:12px!important}
+.hero{padding-top:28px!important;gap:22px!important}
+.hero .logo3d.hero-logo{margin-top:12px;padding-top:34px;margin-bottom:6px}
+.hero-h1{margin:14px 0 0;font:800 clamp(30px,4.4vw,54px)/1.05 var(--font-display);letter-spacing:-.02em;color:var(--text);text-transform:none;text-wrap:balance;max-width:820px}
+.hero-rate{margin-top:10px;font:600 clamp(17px,1.8vw,21px)/1.3 var(--font-body);color:var(--mint)}
+.hero .hero-cta{margin-top:0}
+.hero .hcalc{margin-top:0}
+.page-head{padding-block:12px 4px}
+@media (max-width:760px){
+  .wrap{padding-block-start:6px!important}
+  .hero{padding-top:8px!important;gap:16px!important}
+  .hero .logo3d.hero-logo{margin-top:4px;padding-top:24px}
+  .hero-h1{font-size:28px;margin-top:8px}
+  .hero-rate{font-size:16px;margin-top:6px}
+  .hero .hero-cta .btn{height:46px}
+}
+.notify{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.notify .inp{flex:1 1 180px;min-height:46px}
+.notify-ok{font-weight:700;color:var(--pos)}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
@@ -1059,7 +1083,7 @@ h1,h2,h3,.h1,.h2,.h3{font-family:var(--font-display);letter-spacing:-.015em}
   <nav>
     <a class="nav-item" href="#home" data-nav="home"><svg class="i"><use href="#i-home"/></svg>Главная страница</a>
     <a class="nav-item" href="#campaigns" data-nav="campaigns"><svg class="i"><use href="#i-gift"/></svg>Награды за контент<span class="pill" id="navCampCount" hidden></span></a>
-    <a class="nav-item" href="#market" data-nav="market"><svg class="i"><use href="#i-store"/></svg>Маркетплейс<span class="pill">скоро</span></a>
+    <a class="nav-item" href="#market" data-nav="market"><svg class="i"><use href="#i-store"/></svg>Маркетплейс<span class="pill">превью</span></a>
     <a class="nav-item" href="#community" data-nav="community"><svg class="i"><use href="#i-users"/></svg>Сообщества</a>
     <a class="nav-item" href="#learn" data-nav="learn"><svg class="i"><use href="#i-cap"/></svg>Обучение</a>
     <a class="nav-item" href="#messages" data-nav="messages"><svg class="i"><use href="#i-mail"/></svg>Сообщения</a>
@@ -1074,7 +1098,7 @@ h1,h2,h3,.h1,.h2,.h3{font-family:var(--font-display);letter-spacing:-.015em}
   </nav>
   <div class="side-bottom">
     <a class="me" href="#cabinet" id="sideMe" hidden><span class="av" id="meAv">C</span><div><b id="meName">—</b><small id="meSub">Заявка на проверке</small></div></a>
-    <a class="btn primary" href="#join" id="sideJoin"><svg class="i"><use href="#i-userplus"/></svg>Присоединиться</a>
+    <a class="btn primary" href="#join" id="sideJoin"><svg class="i"><use href="#i-userplus"/></svg>Начать зарабатывать</a>
     <p class="conn" id="conn"><i></i><span>Подключаемся…</span></p>
   </div>
 </aside>
@@ -1098,31 +1122,49 @@ h1,h2,h3,.h1,.h2,.h3{font-family:var(--font-display);letter-spacing:-.015em}
 <div class="view" id="v-home">
   <section class="hero" aria-labelledby="hero-title">
     <div class="hero-float hf1" aria-hidden="true"><span class="ic">₽</span><div><small>Ставка за 1 000 просмотров</small><b>от 50 ₽</b></div></div>
-    <div class="hero-float hf2" aria-hidden="true"><span class="ic v">✓</span><div><small>Проверка просмотров</small><b>через API платформ</b></div></div>
-    <div class="hero-float hf3" aria-hidden="true"><span class="ic">⏱</span><div><small>Холд перед выводом</small><b class="js-hold">7 дней</b></div></div>
     <div class="hero-copy">
-      <p class="badge"><b>БЕТА</b>Оплата за просмотры в TikTok, Shorts, Reels и VK Клипах</p>
-      <h1 id="hero-title" class="logo3d">
+      <p class="badge"><b>БЕТА</b>TikTok · Shorts · Reels · VK</p>
+      <div class="logo3d hero-logo" aria-hidden="true">
         <span class="mark-wrap" aria-hidden="true">
           <span class="cash"><i style="--i:0">$</i><i style="--i:1">$</i><i style="--i:2">$</i><i style="--i:3">$</i><i style="--i:4">$</i><i style="--i:5">$</i></span>
           <svg><use href="#logo"/></svg>
         </span>
-        <span class="word">CLIPME</span><span class="sr"> — оплата за просмотры коротких видео</span>
-      </h1>
-      <p class="t2-line" aria-hidden="true">ВЫПЛАТЫ</p>
-      
-      <div class="flow3d" role="img" aria-label="Как работает CLIPME: рекламодатель платит бюджет, CLIPME проверяет просмотры, креатор получает выплаты">
-        <div class="fnode brand"><span class="fic"><svg class="i"><use href="#i-brief"/></svg></span><b>Рекламодатель</b><span>Запускает кампанию и платит только за проверенные просмотры</span></div>
-        <div class="flink"><i></i><small>бюджет</small></div>
-        <div class="fnode core"><span class="fic core"><svg><use href="#logo"/></svg></span><b>CLIPME</b><span>Проверяет просмотры через API и считает выплату за каждую 1&nbsp;000</span></div>
-        <div class="flink"><i></i><small>выплаты</small></div>
-        <div class="fnode creator"><span class="fic"><svg class="i"><use href="#i-clap"/></svg></span><b>Креатор</b><span>Снимает ролик по заданию и получает деньги за просмотры</span></div>
+        <span class="word">CLIPME</span>
       </div>
+      <h1 id="hero-title" class="hero-h1">Платим за просмотры ваших клипов</h1>
+      <p class="hero-rate">От 50 ₽ за 1&nbsp;000 просмотров</p>
     </div>
-    <div class="cta" style="margin-top:-12px">
+    <div class="cta hero-cta">
       <a class="btn primary" href="#join" data-role="creator">Начать зарабатывать<svg class="i"><use href="#i-arrow"/></svg></a>
       <a class="btn secondary" href="#join" data-role="brand">Запустить кампанию</a>
     </div>
+    <div class="hcalc" id="hcalc">
+      <div style="display:grid;gap:6px;justify-items:center"><p class="caption eyebrow">Калькулятор дохода</p><h2 class="h3">Сколько вы заработаете</h2></div>
+      <div class="seg" id="hcNiche" role="radiogroup" aria-label="Ниша роликов"></div>
+      <div class="range">
+        <label for="hcViews">Проверенных просмотров <span id="hcViewsV">100 000</span></label>
+        <input type="range" id="hcViews" min="0" max="1000" step="1" value="500" aria-describedby="hcViewsV">
+        <div class="ticks" aria-hidden="true"><span>1K</span><span>10K</span><span>100K</span><span>1M</span><span>10M</span></div>
+      </div>
+      <div class="hc-out" aria-live="polite">
+        <span class="muted" style="font-weight:700">Ваш доход</span>
+        <span class="big" id="hcOut">9 000 ₽</span>
+        <span class="muted" id="hcRate" style="font-size:14px">Ставка 90 ₽ за 1 000 просмотров</span>
+      </div>
+      <div class="hc-grid">
+        <div><span>Бренд платит всего</span><b id="hcBrand">10 350 ₽</b></div>
+        <div><span>Комиссия платформы <span class="js-fee">15 %</span></span><b id="hcFee">1 350 ₽</b></div>
+      </div>
+      <p class="calc-note" id="hcNote" style="max-width:640px"></p>
+    </div>
+      
+    <div class="flow3d" role="img" aria-label="Как работает CLIPME: рекламодатель платит бюджет, CLIPME проверяет просмотры, креатор получает выплаты">
+        <div class="fnode brand"><span class="fic"><svg class="i"><use href="#i-brief"/></svg></span><b>Рекламодатель</b><span>Запускает кампанию и задаёт бюджет</span></div>
+        <div class="flink"><i></i><small>бюджет</small></div>
+        <div class="fnode core"><span class="fic core"><svg><use href="#logo"/></svg></span><b>CLIPME</b><span>Проверяет просмотры и считает выплату</span></div>
+        <div class="flink"><i></i><small>выплаты</small></div>
+        <div class="fnode creator"><span class="fic"><svg class="i"><use href="#i-clap"/></svg></span><b>Креатор</b><span>Снимает ролик и получает деньги</span></div>
+      </div>
     <div class="collage" aria-hidden="true">
       
       <div class="clip a">
@@ -1156,62 +1198,36 @@ h1,h2,h3,.h1,.h2,.h3{font-family:var(--font-display);letter-spacing:-.015em}
         <span class="ad ad2"><svg class="mk" aria-hidden="true"><use href="#logo"/></svg><span class="t"><b>CLIPME</b><small>Выплаты за просмотры</small></span><span class="pay">от 50 ₽<small>за 1K</small></span></span>
         <span class="prog"><i style="width:80%"></i></span>
       </div>
-      <div class="chip-float f1"><span class="ic"><svg class="i"><use href="#i-shield"/></svg></span><div><small>Просмотры</small><b>через API платформ</b></div></div>
-      <div class="chip-float f2"><span class="ic"><svg class="i"><use href="#i-hour"/></svg></span><div><small>Холд перед выводом</small><b class="js-hold">7 дней</b></div></div>
     </div>
-  <div class="hcalc" id="hcalc">
-      <div style="display:grid;gap:6px;justify-items:center"><p class="caption eyebrow">Калькулятор дохода</p><h2 class="h3">Сколько вы заработаете на просмотрах</h2></div>
-      <div class="seg" id="hcNiche" role="radiogroup" aria-label="Ниша роликов"></div>
-      <div class="range">
-        <label for="hcViews">Проверенных просмотров <span id="hcViewsV">100 000</span></label>
-        <input type="range" id="hcViews" min="0" max="1000" step="1" value="500" aria-describedby="hcViewsV">
-        <div class="ticks" aria-hidden="true"><span>1K</span><span>10K</span><span>100K</span><span>1M</span><span>10M</span></div>
-      </div>
-      <div class="hc-out" aria-live="polite">
-        <span class="muted" style="font-weight:700">Ваш доход</span>
-        <span class="big" id="hcOut">9 000 ₽</span>
-        <span class="muted" id="hcRate" style="font-size:14px">Ставка 90 ₽ за 1 000 просмотров</span>
-      </div>
-      <div class="hc-grid">
-        <div><span>Бренд платит всего</span><b id="hcBrand">10 350 ₽</b></div>
-        <div><span>Комиссия платформы <span class="js-fee">15 %</span></span><b id="hcFee">1 350 ₽</b></div>
-        <div><span>Доступно к выводу</span><b id="hcDate">через 7 дней</b></div>
-      </div>
-      <p class="calc-note" id="hcNote" style="max-width:640px"></p>
-    </div>
+  
     </section>
 
   <ul class="stats" aria-label="Условия беты">
-    <li><span class="ic"><svg class="i"><use href="#i-receipt"/></svg></span><div><b class="js-fee">15 %</b><span>комиссия, её платит бренд</span></div></li>
+    <li><span class="ic"><svg class="i"><use href="#i-play"/></svg></span><div><b>до 10 роликов</b><span>в сутки на креатора</span></div></li>
     <li><span class="ic"><svg class="i"><use href="#i-hour"/></svg></span><div><b class="js-hold">7 дней</b><span>холд перед выводом</span></div></li>
     <li><span class="ic"><svg class="i"><use href="#i-wallet"/></svg></span><div><b class="js-minpay">500 ₽</b><span>минимальный вывод</span></div></li>
     <li><span class="ic"><svg class="i"><use href="#i-clap"/></svg></span><div><b>4 платформы</b><span>TikTok, Shorts, Reels, VK</span></div></li>
   </ul>
 
   <section class="mq" aria-label="Задания и примеры заработка">
-    <div class="mq-row"><p class="mq-label">Задания и товары</p><div class="mq-view"><div class="mq-track" id="mqTasks"></div></div></div>
-    <div class="mq-row"><p class="mq-label pos">Сколько приносят просмотры</p><div class="mq-view b"><div class="mq-track rev" id="mqEarn"></div></div></div>
+    <div class="mq-row"><p class="mq-label">Примеры</p><div class="mq-view"><div class="mq-track" id="mqTasks"></div></div></div>
+    <div class="mq-row"><p class="mq-label pos">Расчёт по ставкам</p><div class="mq-view b"><div class="mq-track rev" id="mqEarn"></div></div></div>
   </section>
 
   <section aria-labelledby="ways">
-    <div class="sec-head"><p class="caption eyebrow">Два способа заработать</p><h2 class="h2" id="ways">Одно рабочее пространство, два источника дохода</h2></div>
+    <div class="sec-head"><p class="caption eyebrow">Два способа заработать</p><h2 class="h2" id="ways">Одно пространство — два дохода</h2></div>
     <div class="ways">
       <article class="panel lg way">
         <p class="caption eyebrow">Награды за контент</p>
-        <h3 class="h3">Оплата за просмотры ваших роликов</h3>
-        <p class="muted">Выберите кампанию, снимите короткое видео по её требованиям и отправьте ссылку. Деньги начисляются по ставке кампании за каждую 1&nbsp;000 проверенных просмотров.</p>
-        <ul class="checks">
-          <li><svg class="i"><use href="#i-check"/></svg>Ставка и остаток бюджета видны до старта</li>
-          <li><svg class="i"><use href="#i-check"/></svg>TikTok, Shorts, Reels и VK Клипы</li>
-          <li><svg class="i"><use href="#i-check"/></svg>Статус каждого ролика в личном кабинете</li>
-        </ul>
-        <div class="cta" style="margin-top:6px"><a class="btn primary" href="#campaigns">Смотреть задания<svg class="i"><use href="#i-arrow"/></svg></a></div>
+        <h3 class="h3">Деньги за просмотры</h3>
+        <p class="muted">Снимайте ролики по заданиям брендов и получайте оплату.</p>
+        <div class="cta" style="margin-top:6px"><a class="btn primary" href="#join" data-role="creator">Начать зарабатывать<svg class="i"><use href="#i-arrow"/></svg></a></div>
       </article>
       <article class="panel lg way v">
         <p class="caption eyebrow v">Маркетплейс</p>
-        <h3 class="h3">Продажа цифровых продуктов</h3>
-        <p class="muted">Курсы, шаблоны, гайды, пресеты и файлы. У товара может быть до трёх тарифов, а файлы покупатель получает по защищённой ссылке.</p>
-        <div style="margin-top:auto;display:flex;gap:10px;flex-wrap:wrap;align-items:center"><span class="soon">Откроется после беты</span><a class="link" href="#market">Как это будет выглядеть</a></div>
+        <h3 class="h3">Продажа цифровых товаров</h3>
+        <p class="muted">Курсы, шаблоны, звуки и пресеты — после беты.</p>
+        <div style="margin-top:auto;display:flex;gap:10px;flex-wrap:wrap;align-items:center"><a class="link" href="#market">Смотреть превью</a></div>
       </article>
     </div>
   </section>
@@ -1219,9 +1235,9 @@ h1,h2,h3,.h1,.h2,.h3{font-family:var(--font-display);letter-spacing:-.015em}
   <section aria-labelledby="how">
     <div class="sec-head"><p class="caption eyebrow">Как это работает</p><h2 class="h2" id="how">Три шага до первой выплаты</h2></div>
     <ol class="steps">
-      <li class="panel step"><span class="n" aria-hidden="true">01</span><h3>Выберите кампанию</h3><p>Ставка за 1&nbsp;000 просмотров, остаток бюджета и требования к ролику видны до того, как вы начнёте снимать.</p></li>
-      <li class="panel step"><span class="n" aria-hidden="true">02</span><h3>Опубликуйте ролик и отправьте ссылку</h3><p>Один раз подтвердите, что аккаунт ваш. Модератор проверит, что ролик соответствует требованиям.</p></li>
-      <li class="panel step"><span class="n" aria-hidden="true">03</span><h3>Получите выплату</h3><p>Начисление <span class="js-hold">7 дней</span> находится в холде, пока мы проверяем просмотры на накрутку. Потом деньги можно вывести от <span class="js-minpay">500 ₽</span>.</p></li>
+      <li class="panel step"><span class="n" aria-hidden="true">01</span><h3>Выберите задание</h3><p>Ставка и бюджет видны сразу</p></li>
+      <li class="panel step"><span class="n" aria-hidden="true">02</span><h3>Снимите и отправьте ссылку</h3><p>Ролик по требованиям кампании</p></li>
+      <li class="panel step"><span class="n" aria-hidden="true">03</span><h3>Получите деньги</h3><p>Вывод от 500 ₽</p></li>
     </ol>
   </section>
 
@@ -1230,8 +1246,8 @@ h1,h2,h3,.h1,.h2,.h3{font-family:var(--font-display);letter-spacing:-.015em}
       <div class="grid" style="gap:36px;justify-items:center;text-align:center">
         <div style="display:grid;gap:16px;justify-items:center;max-width:720px">
           <p class="caption eyebrow">Брендам</p>
-          <h2 class="h2" id="brands-home">Платите за просмотры, а не за обещания</h2>
-          <p class="muted">Бюджет резервируется при запуске. Деньги списываются только за засчитанные просмотры, поэтому кампания не уйдёт в минус.</p>
+          <h2 class="h2" id="brands-home">Платите только за проверенные просмотры</h2>
+          <p class="muted">Просмотры считаем через официальные API платформ.</p>
           <div class="cta"><a class="btn secondary" href="#brands">Подробнее для брендов</a></div>
         </div>
         <ul class="grid g4" id="featList" style="width:100%"></ul>
@@ -1243,16 +1259,16 @@ h1,h2,h3,.h1,.h2,.h3{font-family:var(--font-display);letter-spacing:-.015em}
     <div class="panel lg ref">
       <p class="caption eyebrow v">Реферальная программа · после беты</p>
       <span class="huge" aria-hidden="true">%</span>
-      <h2 class="h2" id="ref-title">Приглашайте друзей и получайте долю дохода платформы</h2>
-      <p class="muted" style="max-width:560px">Процент с комиссии, которую платформа получает от приглашённых. Размер доли объявим до запуска программы.</p>
+      <h2 class="h2" id="ref-title">Приглашайте друзей — получайте % с комиссии</h2>
+      <p class="muted">Размер доли объявим до запуска программы.</p>
     </div>
   </section>
 
   <section>
     <div class="panel lg final">
-      <h2 class="h1" style="max-width:760px">Ваш следующий ролик может работать на вас</h2>
-      <p class="muted">Сейчас идёт закрытая бета. Оставьте заявку, и мы откроем доступ.</p>
-      <a class="btn primary" href="#join">Оставить заявку<svg class="i"><use href="#i-arrow"/></svg></a>
+      <h2 class="h1" style="max-width:760px">Ваш клип может приносить деньги</h2>
+      <p class="muted">Бета по заявкам — оставьте свою.</p>
+      <a class="btn primary" href="#join" data-role="creator">Начать зарабатывать<svg class="i"><use href="#i-arrow"/></svg></a>
     </div>
   </section>
 </div>
@@ -1272,7 +1288,8 @@ h1,h2,h3,.h1,.h2,.h3{font-family:var(--font-display);letter-spacing:-.015em}
 <div class="view" id="v-market">
   <div class="page-head"><p class="caption eyebrow v">Маркетплейс</p><h1 class="h1">Цифровые продукты</h1><p class="lead">Курсы, шаблоны, звуки, пресеты и услуги для креаторов коротких видео. Раздел откроется после беты, ниже — примеры карточек.</p></div>
   <div class="note warn" style="margin-top:16px"><svg class="i"><use href="#i-info"/></svg><span>Это примеры карточек, а не реальные товары. Покупки пока недоступны.</span></div>
-  <div class="filters" id="mFilters" role="group" aria-label="Категории" style="margin-top:22px"></div>
+  <div class="cta" style="margin-top:14px"><a class="btn secondary" href="#join" data-role="creator">Продавать свои товары</a></div>
+  <div class="filters" id="mFilters" role="group" aria-label="Категории" style="margin-top:18px"></div>
   <div class="grid g4" id="prodGrid" style="margin-top:18px"></div>
   <div class="sheet" id="prodSheet" hidden><div class="sheet-box" role="dialog" aria-modal="true" aria-label="Товар"><button class="sheet-x" id="psClose" aria-label="Закрыть"><svg class="i"><use href="#i-x"/></svg></button><div id="psBody" style="display:grid;gap:12px;text-align:center"></div></div></div>
   <section style="margin-top:72px">
@@ -1453,9 +1470,9 @@ h1,h2,h3,.h1,.h2,.h3{font-family:var(--font-display);letter-spacing:-.015em}
       </div>
       <div class="join-done" id="joinDone" hidden>
         <span class="big-ic"><svg class="i"><use href="#i-check"/></svg></span>
-        <h2 class="h2">Заявка отправлена</h2>
+        <h2 class="h2">Заявка принята</h2>
         <p class="muted" id="joinDoneText">Мы проверим анкету и откроем доступ. Статус заявки виден в личном кабинете.</p>
-        <a class="btn primary" href="#cabinet">Перейти в кабинет<svg class="i"><use href="#i-arrow"/></svg></a>
+        <a class="btn primary" href="#home">На главную<svg class="i"><use href="#i-arrow"/></svg></a>
       </div>
     </div>
   </div>
@@ -1549,7 +1566,7 @@ h1,h2,h3,.h1,.h2,.h3{font-family:var(--font-display);letter-spacing:-.015em}
 </div>
 
 <!-- ================= DOCUMENTS (drafts) ================= -->
-<div class="view" id="v-docs">
+<div class="view" id="v-docs"><template id="docsTpl">
   <div class="page-head"><p class="caption eyebrow">Документы</p><h1 class="h1">Правовые документы</h1><p class="lead">Оферта, политика обработки персональных данных, правила для креаторов и порядок маркировки рекламы.</p></div>
   <div class="note warn" style="margin-top:12px">Черновики. До публичного запуска их проверяет юрист, а в разделы с квадратными скобками вписываются реквизиты.</div>
   <div class="tabs" role="tablist" id="docTabs" style="margin-top:18px">
@@ -1589,7 +1606,7 @@ h1,h2,h3,.h1,.h2,.h3{font-family:var(--font-display);letter-spacing:-.015em}
     <ol><li>Бренд передаёт данные для маркировки: наименование, ИНН, описание объекта рекламы.</li><li>Платформа регистрирует креатив у оператора рекламных данных и получает токен erid.</li><li>Креатор публикует ролик с пометкой «Реклама», названием рекламодателя и erid — в описании или на видео.</li><li>Платформа ежемесячно передаёт в ЕРИР статистику показов и сведения об актах.</li><li>Ролики без маркировки не засчитываются и не оплачиваются.</li></ol>
     <p class="dim">Оператор рекламных данных: [название ОРД, номер договора].</p>
   </article>
-</div>
+</template></div>
 
 <!-- ================= COMMUNITY ================= -->
 <div class="view" id="v-community">
@@ -1599,7 +1616,7 @@ h1,h2,h3,.h1,.h2,.h3{font-family:var(--font-display);letter-spacing:-.015em}
     <div class="panel feat"><span class="ic"><svg class="i"><use href="#i-play"/></svg></span><h3>Разборы роликов</h3><p>Раз в неделю разбираем ролики участников: что сработало и почему.</p></div>
     <div class="panel feat"><span class="ic"><svg class="i"><use href="#i-mail"/></svg></span><h3>Новости кампаний</h3><p>Первыми узнавайте о новых заданиях и повышенных ставках.</p></div>
   </div>
-  <div class="empty" style="margin-top:20px"><span class="ic"><svg class="i"><use href="#i-clock"/></svg></span>Сообщества пока закрыты. Оставьте заявку, и мы пригласим вас в числе первых.<a class="btn primary sm" href="#join">Оставить заявку</a></div>
+  <div class="empty" style="margin-top:20px"><span class="ic"><svg class="i"><use href="#i-clock"/></svg></span>Сообщества пока закрыты. Оставьте заявку, и мы пригласим вас в числе первых.<a class="btn primary sm" href="#join">Начать зарабатывать</a></div>
 </div>
 
 <!-- ================= LEARN ================= -->
@@ -1676,6 +1693,16 @@ h1,h2,h3,.h1,.h2,.h3{font-family:var(--font-display);letter-spacing:-.015em}
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
+/* ================= Leads =================
+   Where the registration form and «Сообщить о запуске» send their data.
+   Empty for now: no receiver is connected yet. Put a URL here (Formspree, Apps Script, a Worker)
+   and every form posts JSON to it. Until then the data is NOT delivered anywhere. */
+const LEAD_ENDPOINT = "";
+async function sendLead(data){
+  if(!LEAD_ENDPOINT) return false;
+  try{ const r=await fetch(LEAD_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({...data,page:location.href,at:new Date().toISOString()})}); return r.ok; }
+  catch{ return false; }
+}
 /* ================= Settings (beta) ================= */
 const SETTINGS = { feeBps:1500, holdDays:7, minPayout:500, dailyLimit:15000, maxBudget:300000, maxSubsPerDay:10 };
 const PF = {
@@ -1692,18 +1719,18 @@ const EXAMPLE_CAMPAIGNS = [
 ];
 const PRODUCTS = [
   /* example catalogue written for CLIPME; every item is marked as an example in the UI */
-  {cat:"Монтаж",name:"Автообрезка пауз — плагин для Premiere Pro",desc:"Убирает тишину и «э-э» из записи в один клик. Экономит час монтажа на каждом ролике.",price:990,color:"#4da3ff",ic:"i-play",art:{k:"ui",t:"Обрезка пауз",v:"wave"},tiers:[["Лицензия",990,"1 компьютер"],["Про",1790,"3 компьютера и обновления"]]},
-  {cat:"Шаблоны",name:"300 вирусных хуков для Reels, Shorts и TikTok",desc:"Первые фразы роликов по нишам: еда, фитнес, бизнес, лайфстайл. Копируйте и снимайте.",price:490,color:"#f5b800",ic:"i-book",art:{k:"num",n:"300",s:"вирусных хуков",pf:1},tiers:[["PDF",490,"300 хуков"],["PDF + таблица",790,"С примерами роликов"]]},
-  {cat:"Монтаж",name:"Субтитры как у топовых блогеров — 30 стилей",desc:"Анимированные субтитры по словам для CapCut и Premiere. Читаются без звука.",price:590,color:"#a891ff",ic:"i-receipt",art:{k:"phone",t:"ТАК СНИМАЮТ",h:"ТОПОВЫЕ"},tiers:[["CapCut",590,"30 стилей"],["CapCut + Premiere",990,"Обе версии и шрифты"]]},
-  {cat:"Монтаж",name:"Пак переходов 9:16 — 120 штук",desc:"Зумы, свайпы, глитчи и вспышки под вертикальное видео.",price:490,color:"#ff8a3d",ic:"i-play",art:{k:"num",n:"120",s:"переходов 9:16",pf:1},tiers:[["Базовый",490,"40 переходов"],["Полный",890,"120 переходов и звуки"]]},
-  {cat:"Курсы",name:"От 0 до 10 000 подписчиков за 60 дней",desc:"Пошаговый курс: ниша, контент-план, хуки и разбор ваших роликов.",price:2490,color:"#3ddc84",ic:"i-cap",art:{k:"head",a:"0 → 10K",b:"подписчиков за 60 дней"},tiers:[["Видеоуроки",2490,"12 уроков"],["С разбором",4990,"Уроки и разбор трёх роликов"],["С наставником",9900,"4 созвона с автором"]]},
-  {cat:"Курсы",name:"Реклама, которую принимают бренды",desc:"Как снимать интеграции с первого раза: требования, маркировка, хуки.",price:1990,color:"#f5b800",ic:"i-brief",art:{k:"head",a:"Реклама",b:"которую принимают с первого раза"},tiers:[["Стандарт",1990,"6 уроков"],["С проверкой",3490,"Проверка двух роликов"]]},
-  {cat:"Шаблоны",name:"Контент-план на 30 дней + 90 идей",desc:"Таблица с рубриками, датами и идеями роликов на месяц вперёд.",price:290,color:"#7ee0ff",ic:"i-receipt",art:{k:"num",n:"30",s:"дней контента",pf:0},tiers:[["Таблица",290,"Google Таблицы и Excel"]]},
-  {cat:"Звуки",name:"Пак звуков для монтажа — 400 эффектов",desc:"Свайпы, щелчки, «вжухи», удары и фоны для динамичных роликов.",price:690,color:"#ff8fb1",ic:"i-play",art:{k:"ui",t:"400 SFX",v:"bars"},tiers:[["Базовый",690,"150 звуков"],["Полный",1190,"400 звуков и лупы"]]},
-  {cat:"Звуки",name:"Музыка без авторских прав — 60 треков",desc:"Фоновые треки под 15, 30 и 60 секунд. Ролики не заблокируют.",price:790,color:"#3ddc84",ic:"i-play",art:{k:"num",n:"60",s:"треков без АП",pf:1},tiers:[["Стандарт",790,"60 треков"]]},
-  {cat:"Монтаж",name:"Пресеты цвета «Ночной город» — 25 LUT",desc:"Неон, тёплые фонари и чистая кожа для вечерних роликов.",price:590,color:"#a891ff",ic:"i-gear",art:{k:"ui",t:"Ночной город",v:"swatch"},tiers:[["Базовый",590,"10 LUT"],["Полный",990,"25 LUT и мобильная версия"]]},
-  {cat:"Услуги",name:"Монтаж Reels под ключ за 24 часа",desc:"Присылаете исходники — получаете готовый ролик с субтитрами и звуками.",price:1500,color:"#ff8a3d",ic:"i-clap",art:{k:"head",a:"24 часа",b:"монтаж Reels под ключ"},tiers:[["1 ролик",1500,"До 60 секунд"],["Пакет",6000,"5 роликов"]]},
-  {cat:"Услуги",name:"Разбор аккаунта и стратегия роста",desc:"Созвон 40 минут: что мешает расти, что снимать и как часто.",price:2000,color:"#4da3ff",ic:"i-users",art:{k:"head",a:"Разбор",b:"аккаунта и стратегия роста"},tiers:[["Созвон",2000,"40 минут и чек-лист"]]}
+  {fmt:"Плагин · Windows и macOS",cat:"Монтаж",name:"Автообрезка пауз — плагин для Premiere Pro",desc:"Убирает тишину и «э-э» из записи в один клик. Экономит час монтажа на каждом ролике.",price:990,color:"#4da3ff",ic:"i-play",art:{k:"ui",t:"Обрезка пауз",v:"wave"},tiers:[["Лицензия",990,"1 компьютер"],["Про",1790,"3 компьютера и обновления"]]},
+  {fmt:"PDF · 300 хуков",cat:"Шаблоны",name:"300 вирусных хуков для Reels, Shorts и TikTok",desc:"Первые фразы роликов по нишам: еда, фитнес, бизнес, лайфстайл. Копируйте и снимайте.",price:490,color:"#f5b800",ic:"i-book",art:{k:"num",n:"300",s:"вирусных хуков",pf:1},tiers:[["PDF",490,"300 хуков"],["PDF + таблица",790,"С примерами роликов"]]},
+  {fmt:"CapCut · 30 стилей",cat:"Монтаж",name:"Субтитры как у топовых блогеров — 30 стилей",desc:"Анимированные субтитры по словам для CapCut и Premiere. Читаются без звука.",price:590,color:"#a891ff",ic:"i-receipt",art:{k:"phone",t:"ТАК СНИМАЮТ",h:"ТОПОВЫЕ"},tiers:[["CapCut",590,"30 стилей"],["CapCut + Premiere",990,"Обе версии и шрифты"]]},
+  {fmt:"ZIP · 120 переходов",cat:"Монтаж",name:"Пак переходов 9:16 — 120 штук",desc:"Зумы, свайпы, глитчи и вспышки под вертикальное видео.",price:490,color:"#ff8a3d",ic:"i-play",art:{k:"num",n:"120",s:"переходов 9:16",pf:1},tiers:[["Базовый",490,"40 переходов"],["Полный",890,"120 переходов и звуки"]]},
+  {fmt:"Видео · 12 уроков",cat:"Курсы",name:"От 0 до 10 000 подписчиков за 60 дней",desc:"Пошаговый курс: ниша, контент-план, хуки и разбор ваших роликов.",price:2490,color:"#3ddc84",ic:"i-cap",art:{k:"head",a:"0 → 10K",b:"подписчиков за 60 дней"},tiers:[["Видеоуроки",2490,"12 уроков"],["С разбором",4990,"Уроки и разбор трёх роликов"],["С наставником",9900,"4 созвона с автором"]]},
+  {fmt:"Видео · 6 уроков",cat:"Курсы",name:"Реклама, которую принимают бренды",desc:"Как снимать интеграции с первого раза: требования, маркировка, хуки.",price:1990,color:"#f5b800",ic:"i-brief",art:{k:"head",a:"Реклама",b:"которую принимают с первого раза"},tiers:[["Стандарт",1990,"6 уроков"],["С проверкой",3490,"Проверка двух роликов"]]},
+  {fmt:"Таблица · 30 дней",cat:"Шаблоны",name:"Контент-план на 30 дней + 90 идей",desc:"Таблица с рубриками, датами и идеями роликов на месяц вперёд.",price:290,color:"#7ee0ff",ic:"i-receipt",art:{k:"num",n:"30",s:"дней контента",pf:0},tiers:[["Таблица",290,"Google Таблицы и Excel"]]},
+  {fmt:"ZIP · 400 звуков",cat:"Звуки",name:"Пак звуков для монтажа — 400 эффектов",desc:"Свайпы, щелчки, «вжухи», удары и фоны для динамичных роликов.",price:690,color:"#ff8fb1",ic:"i-play",art:{k:"ui",t:"400 SFX",v:"bars"},tiers:[["Базовый",690,"150 звуков"],["Полный",1190,"400 звуков и лупы"]]},
+  {fmt:"MP3 · 60 треков",cat:"Звуки",name:"Музыка без авторских прав — 60 треков",desc:"Фоновые треки под 15, 30 и 60 секунд. Ролики не заблокируют.",price:790,color:"#3ddc84",ic:"i-play",art:{k:"num",n:"60",s:"треков без АП",pf:1},tiers:[["Стандарт",790,"60 треков"]]},
+  {fmt:"LUT · 25 пресетов",cat:"Монтаж",name:"Пресеты цвета «Ночной город» — 25 LUT",desc:"Неон, тёплые фонари и чистая кожа для вечерних роликов.",price:590,color:"#a891ff",ic:"i-gear",art:{k:"ui",t:"Ночной город",v:"swatch"},tiers:[["Базовый",590,"10 LUT"],["Полный",990,"25 LUT и мобильная версия"]]},
+  {fmt:"Услуга · 24 часа",cat:"Услуги",name:"Монтаж Reels под ключ за 24 часа",desc:"Присылаете исходники — получаете готовый ролик с субтитрами и звуками.",price:1500,color:"#ff8a3d",ic:"i-clap",art:{k:"head",a:"24 часа",b:"монтаж Reels под ключ"},tiers:[["1 ролик",1500,"До 60 секунд"],["Пакет",6000,"5 роликов"]]},
+  {fmt:"Созвон · 40 минут",cat:"Услуги",name:"Разбор аккаунта и стратегия роста",desc:"Созвон 40 минут: что мешает расти, что снимать и как часто.",price:2000,color:"#4da3ff",ic:"i-users",art:{k:"head",a:"Разбор",b:"аккаунта и стратегия роста"},tiers:[["Созвон",2000,"40 минут и чек-лист"]]}
 ];
 const PF_ICONS='<span class="pfrow"><b style="background:#111;color:#fff">TT</b><b style="background:#ff2d2d;color:#fff">YT</b><b style="background:#e1306c;color:#fff">IG</b></span>';
 function coverArt(p){ const a=p.art;
@@ -1715,10 +1742,10 @@ function coverArt(p){ const a=p.art;
     : `<span class="cv-sw"><i style="background:#ff4fd8"></i><i style="background:#4da3ff"></i><i style="background:#ffb020"></i><i style="background:#7ee0ff"></i><i style="background:#a891ff"></i></span>`;
   return `<span class="cv-ui"><span class="cv-bar"><i></i><i></i><i></i><em>${esc(a.t)}</em></span>${viz}</span>`; }
 const FEATURES = [
-  ["i-badge","Только проверенные просмотры","Считаем просмотры через официальные API платформ и подтверждаем, что аккаунт принадлежит креатору."],
-  ["i-wallet","Бюджет под защитой","Деньги резервируются при запуске и списываются только за засчитанные просмотры."],
-  ["i-shield","Модерация и антифрод","В бете каждый ролик проверяет модератор. Резкие всплески просмотров проверяем отдельно."],
-  ["i-chart","Понятная аналитика","Просмотры, расход и стоимость по каждому ролику в одном кабинете."]
+  ["i-badge","Проверенные просмотры","Данные из официальных API платформ"],
+  ["i-wallet","Бюджет под защитой","Списываем только за засчитанные просмотры"],
+  ["i-shield","Модерация","Каждый ролик проверяет человек"],
+  ["i-chart","Аналитика","Просмотры и расход по каждому ролику"]
 ];
 const rub = n => Math.round(n).toLocaleString("ru-RU") + " ₽";
 const plural = (n,f)=>{const a=Math.abs(n)%100,b=a%10;return f[a>10&&a<20?2:b===1?0:b>=2&&b<=4?1:2]};
@@ -1789,15 +1816,20 @@ function renderMarket(){
   $("prodGrid").innerHTML=PRODUCTS.map((p,n)=>({p,n})).filter(x=>mcat==="Все"||x.p.cat===mcat).map(({p,n})=>`<article class="panel card prod" data-prod="${n}" tabindex="0" role="button" aria-label="${esc(p.name)}">
     <div class="pcover" style="--c:${p.color}"><span class="pflag">Пример</span>${coverArt(p)}</div>
     <div class="prod-body"><span class="tags"><span>${esc(p.cat)}</span><span>${p.tiers.length} ${plural(p.tiers.length,["тариф","тарифа","тарифов"])}</span></span><h3>${esc(p.name)}</h3><p>${esc(p.desc)}</p>
-    <div class="seller">Пример продавца · без отзывов</div>
+    <div class="seller">${esc(p.fmt)}</div>
     <div class="foot"><span class="price">от ${rub(p.price)}</span><span class="btn secondary sm">Подробнее</span></div></div></article>`).join("");
 }
 function openProduct(n){ const p=PRODUCTS[n]; const d=$("prodSheet");
   $("psBody").innerHTML=`<div class="pcover big" style="--c:${p.color}">${coverArt(p)}</div>
     <span class="example-flag" style="position:static;justify-self:center">Пример товара</span><h2 class="h3">${esc(p.name)}</h2><p class="muted">${esc(p.desc)}</p>
     <div class="tiers">${p.tiers.map(([t,pr,d2])=>`<div class="tier"><b>${esc(t)}</b><span>${esc(d2)}</span><strong>${rub(pr)}</strong></div>`).join("")}</div>
-    <p class="dim" style="font-size:13px">Отзывов пока нет. Покупки откроются после беты, файлы будут выдаваться по защищённой ссылке.</p>
-    <button class="btn primary" disabled>Купить — скоро</button>`;
+    <p class="dim" style="font-size:13px">${esc(p.fmt)} · покупки откроются после беты</p>
+    <form class="notify" id="notifyForm" novalidate><input class="inp" id="nfTg" placeholder="@ваш_telegram" maxlength="40" aria-label="Ваш Telegram"><button class="btn primary" type="submit">Сообщить о запуске</button></form>
+    <p class="err" id="nfErr"></p>`;
+  $("notifyForm").addEventListener("submit",async ev=>{ ev.preventDefault(); const v=$("nfTg").value.trim();
+    if(!/^@?[A-Za-z0-9_]{5,32}$/.test(v)){ $("nfErr").textContent="Укажите ник в Telegram, например @clipme_fan"; return; }
+    await sendLead({type:"notify",product:p.name,telegram:v.startsWith("@")?v:"@"+v});
+    $("notifyForm").outerHTML='<p class="notify-ok">Сообщим о запуске в Telegram</p>'; $("nfErr").textContent=""; });
   d.hidden=false; document.body.style.overflow="hidden"; $("psClose").focus(); }
 function closeProduct(){ $("prodSheet").hidden=true; document.body.style.overflow=""; }
 $("mFilters").addEventListener("click",e=>{const b=e.target.closest("button"); if(!b) return; mcat=b.dataset.cat; renderMarket();});
@@ -1827,11 +1859,7 @@ function calcCreator(){
   $("hcOut").textContent=rub(earn);
   $("hcRate").textContent=`Ставка ${rub(hcRate)} за 1 000 просмотров`;
   $("hcBrand").textContent=rub(earn+fee); $("hcFee").textContent=rub(fee);
-  $("hcDate").textContent="с "+new Date(Date.now()+SETTINGS.holdDays*864e5).toLocaleDateString("ru-RU",{day:"numeric",month:"long"});
-  let note=`Комиссию ${SETTINGS.feeBps/100} % платит бренд сверх бюджета, поэтому креатор получает ставку целиком. Начисление ${holdText} в холде, затем его можно вывести.`;
-  if(earn<SETTINGS.minPayout) note=`Сумма меньше минимального вывода ${rub(SETTINGS.minPayout)}: она копится на балансе, пока не наберётся нужная сумма.`;
-  else if(earn>SETTINGS.maxBudget){ const n=Math.ceil(earn/SETTINGS.maxBudget); note=`Бюджет одной кампании в бете до ${rub(SETTINGS.maxBudget)}, поэтому такой доход набирается в нескольких кампаниях, минимум ${n}.`; }
-  $("hcNote").textContent=note+" Ставки по нишам ориентировочные, точная ставка указана в каждой кампании.";
+  $("hcNote").textContent="Точная ставка — в каждой кампании.";
 }
 $("hcViews").addEventListener("input",calcCreator);
 function calcBrand(){
@@ -1847,10 +1875,10 @@ calcCreator(); calcBrand();
 function renderTicker(){
   /* row 1: open campaigns from the database; until there are any, marked examples of campaigns and products */
   const live=S.campaigns.filter(c=>c.status!=="closed");
-  const camps=(live.length?live.map(c=>({t:c.title,k:"задание",v:rub(c.rate)+" / 1K"})):EXAMPLE_CAMPAIGNS.map(c=>({t:c.title,k:"пример задания",v:rub(c.rate)+" / 1K"})));
-  const prods=PRODUCTS.map(p=>({t:p.name,k:"пример товара",v:"от "+rub(p.price)}));
+  const camps=(live.length?live.map(c=>({t:c.title,k:"",v:rub(c.rate)+" / 1K"})):EXAMPLE_CAMPAIGNS.map(c=>({t:c.title,k:"",v:rub(c.rate)+" / 1K"})));
+  const prods=PRODUCTS.map(p=>({t:p.name,k:"",v:"от "+rub(p.price)}));
   const mixed=[]; for(let n=0;n<Math.max(camps.length,prods.length);n++){ if(camps[n])mixed.push(camps[n]); if(prods[n])mixed.push(prods[n]); }
-  let row1=mixed.map(x=>`<span class="mq-chip"><small>${esc(x.k)}</small>${esc(x.t)}<b>${esc(x.v)}</b></span>`).join("");
+  let row1=mixed.map(x=>`<span class="mq-chip">${esc(x.t)}<b>${esc(x.v)}</b></span>`).join("");
   /* row 2: payouts calculated from the beta niche rates — a formula, not anyone's earnings */
   const VIEWS=[20000,50000,120000,300000,800000,35000,200000];
   let row2=[]; VIEWS.forEach((v,n)=>{ const [name,rate]=NICHES[n%NICHES.length];
@@ -1905,6 +1933,7 @@ function route(){
   if(v==="join") renderJoin();
   if(v==="cabinet") renderCabinet();
   if(v==="admin") loadAdmin();
+  if(v==="docs" && !$("docTabs")) $("v-docs").appendChild($("docsTpl").content.cloneNode(true));
   if(v!=="join") S.editing=false;
   window.scrollTo({top:0});
   if(!menuAuto) setMenu(false);
@@ -1974,9 +2003,8 @@ function renderJoin(){
   let msg="";
   if(!S.ready) msg=`<div class="note">${icon("i-clock")}<span>Подключаемся к сервису регистрации…</span></div>`;
   else if(S.offline) msg=`<div class="note warn">${icon("i-info")}<span>Сервис регистрации сейчас недоступен. Обновите страницу через минуту.</span></div>`;
-  else if(!S.db || !S.uid) msg=`<div class="note warn">${icon("i-info")}<span>Регистрация доступна после входа в аккаунт, через который вам открыли эту страницу. Анкету можно посмотреть, но отправить её не получится.</span></div>`;
-  gate.innerHTML=msg;
-  $("joinSubmit").disabled = !(S.db && S.uid && !S.offline);
+  gate.innerHTML=S.db&&S.uid ? msg : "";
+  $("joinSubmit").disabled = false;
 }
 function fieldErr(input,msg){ input.classList.toggle("bad",!!msg); const e=input.parentElement.querySelector(".err"); if(e) e.textContent=msg||""; }
 $("joinForm").addEventListener("submit", async e=>{
@@ -1993,7 +2021,14 @@ $("joinForm").addEventListener("submit", async e=>{
   $("agreeLbl").classList.toggle("bad",!$("fAgree").checked); if(!$("fAgree").checked) ok=false;
   if(!ok){ $("joinErr").textContent="Проверьте поля, отмеченные красным."; return; }
   $("joinErr").textContent="";
-  if(!S.db||!S.uid) return;
+  if(!S.db||!S.uid){
+    const btn0=$("joinSubmit"); btn0.disabled=true; btn0.textContent="Отправляем…";
+    await sendLead({type:"registration",role,name,link,contact,invite:$("fInvite").value.trim().toUpperCase(),about:$("fAbout").value.trim(),platforms});
+    btn0.disabled=false; btn0.textContent="Отправить заявку";
+    $("joinMain").hidden=true; $("joinDone").hidden=false;
+    $("joinDoneText").textContent="Мы свяжемся с вами по контакту из анкеты.";
+    return;
+  }
   const btn=$("joinSubmit"); btn.disabled=true; btn.textContent="Отправляем…";
   const body={ role: S.member?.role || role, name, link, contact, invite:$("fInvite").value.trim().toUpperCase(), about:$("fAbout").value.trim(), platforms,
     createdAt: S.member?.createdAt || Date.now(), updatedAt: Date.now() };
@@ -2246,7 +2281,7 @@ $("bfCopy").addEventListener("click",()=>{ const t=$("bfText"); navigator.clipbo
 $("bfSend").addEventListener("click",async()=>{ const v=briefValues(), b=$("bfSend"); b.disabled=true;
   try{ await S.db.doc("members/"+S.uid).collection("requests").add({title:`${v.company} — ${v.goal}`,rate:v.rate,budget:v.budget,platforms:[],brief:$("bfText").value,niche:v.niche,deadline:v.start,createdAt:Date.now()}); toast("Бриф отправлен в кабинет"); }
   catch(err){ toast("Не удалось отправить. Скопируйте бриф и пришлите на почту."); } finally{ b.disabled=false; } });
-$("docTabs").addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return;
+$("v-docs").addEventListener("click",e=>{ const b=e.target.closest("#docTabs button"); if(!b) return;
   document.querySelectorAll("#docTabs button").forEach(x=>x.classList.toggle("on",x===b));
   document.querySelectorAll(".doc-pane").forEach(p=>p.classList.toggle("on",p.id==="doc-"+b.dataset.doc)); });
 document.addEventListener("click",e=>{ const a=e.target.closest("[data-scroll]"); if(!a) return; const id=a.dataset.scroll;
