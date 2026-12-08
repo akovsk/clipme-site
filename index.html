@@ -474,6 +474,59 @@ textarea.inp{min-height:96px;resize:vertical}
 .agree{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--text-2);cursor:pointer}
 .agree input{margin-top:4px;width:17px;height:17px;accent-color:var(--mint);flex:none}
 .agree.bad{color:var(--danger)}
+.wz-steps{display:flex;gap:6px}
+.wz-steps i{height:4px;flex:1;border-radius:4px;background:var(--surface-3);transition:background .2s}
+.wz-steps i.on{background:var(--mint)}
+.wz-step{display:grid;gap:20px}
+.wz-nav{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.lbl-row{display:flex!important;justify-content:space-between;align-items:baseline;gap:10px}
+.cnt{font-weight:500;font-size:13px;color:var(--text-3);font-variant-numeric:tabular-nums}
+.avs{display:flex;flex-wrap:wrap;gap:10px}
+.avs button{width:58px;height:58px;border-radius:50%;border:2px solid transparent;padding:0;display:grid;place-items:center;cursor:pointer;color:#fff;background:var(--a);overflow:hidden}
+.avs button svg{width:26px;height:26px}
+.avs button[aria-pressed=true]{border-color:var(--mint);box-shadow:0 0 0 3px var(--mint-soft)}
+.avs button.up{background:var(--surface-2);border:1px dashed var(--border-strong);color:var(--text-2);font:700 10px var(--font-body);gap:0;align-content:center}
+.avs button.up svg{width:20px;height:20px}
+.avs img{width:100%;height:100%;object-fit:cover}
+.sw{display:flex;flex-wrap:wrap;gap:10px}
+.sw button{width:34px;height:34px;border-radius:50%;border:2px solid transparent;background:var(--c);cursor:pointer;padding:0}
+.sw button[aria-pressed=true]{border-color:var(--text);box-shadow:0 0 0 3px var(--surface-3)}
+.soc{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sbtn{position:relative;height:48px;border-radius:12px;border:1px solid var(--border-strong);background:var(--surface-2);color:var(--text);font:700 15px var(--font-body);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px}
+.sbtn.on{border-color:var(--mint);background:var(--mint-soft)}
+.sbtn .rec{position:absolute;top:-9px;right:10px;font-size:10px;line-height:1;padding:3px 8px;border-radius:999px;background:var(--mint);color:var(--on-mint);font-weight:800}
+.soc-links{display:grid;gap:12px}
+.soc-links:empty{display:none}
+.acct{display:grid;grid-template-columns:260px minmax(0,1fr);gap:18px;align-items:start;margin-top:8px}
+.acct-side{display:grid;gap:16px;position:sticky;top:16px}
+.acct-card{display:grid;gap:2px}
+.acct-card .av{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;background:var(--a,var(--mint));color:#fff;margin-bottom:10px;overflow:hidden}
+.acct-card .av svg{width:40px;height:40px}
+.acct-card .av img{width:100%;height:100%;object-fit:cover}
+.acct-card b{font:800 20px var(--font-display)}
+.acct-card .nick{color:var(--text-2);font-size:14px}
+.acct-id{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--text-2);margin-top:4px}
+.acct-id b{font:700 13px var(--font-body);color:var(--text)}
+.acct-id button{background:none;border:0;color:var(--text-2);cursor:pointer;padding:2px;display:grid}
+.acct-id button svg{width:15px;height:15px}
+.acct-nav{display:grid;gap:4px}
+.acct-nav button{display:flex;align-items:center;gap:10px;height:44px;padding:0 14px;border-radius:12px;border:1px solid transparent;background:none;color:var(--text-2);font:600 15px var(--font-body);cursor:pointer;text-align:left}
+.acct-nav button.on{border-color:var(--border-strong);background:var(--surface-2);color:var(--text)}
+.acct-nav button svg{width:18px;height:18px}
+.acct-out{height:44px;border-radius:12px;border:1px solid var(--mint);background:none;color:var(--mint);font:700 15px var(--font-body);cursor:pointer;display:flex;gap:8px;align-items:center;justify-content:center}
+.acct-main{display:grid;gap:18px;min-width:0}
+.bal-big{font:800 clamp(36px,5vw,52px)/1 var(--font-display)}
+.pay-ways{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pay-way{display:flex;gap:12px;align-items:center;padding:14px;border-radius:14px;border:1px solid var(--border-strong);background:var(--surface-2);text-align:left;color:var(--text);font:inherit}
+.pay-way .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--mint-soft);color:var(--mint);flex:none}
+.pay-way small{display:block;color:var(--text-2);font-size:13px}
+.tabs-line{display:flex;gap:22px;border-bottom:1px solid var(--border)}
+.tabs-line button{background:none;border:0;border-bottom:2px solid transparent;padding:10px 0;margin-bottom:-1px;color:var(--text-2);font:600 15px var(--font-body);cursor:pointer}
+.tabs-line button.on{color:var(--mint);border-color:var(--mint)}
+.tgl{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid var(--border);cursor:pointer}
+.tgl small{display:block;color:var(--text-2);font-size:13px}
+.tgl input{width:20px;height:20px;accent-color:var(--mint);flex:none}
+@media (max-width:860px){.acct{grid-template-columns:1fr}.acct-side{position:static}.acct-nav{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}.pay-ways,.soc{grid-template-columns:1fr}}
 
 /* join screen */
 .join{display:grid;grid-template-columns:1fr 1.05fr;gap:0;padding:0;overflow:hidden;border-radius:var(--r-xl)}
@@ -1517,30 +1570,45 @@ h1,h2,h3,.h1,.h2,.h3{font-family:var(--font-display);letter-spacing:-.015em}
         <div style="display:grid;gap:8px"><h1 class="h2" id="joinTitle">Регистрация</h1><p class="muted" id="joinSub">Заполните анкету. Мы проверим заявку и откроем доступ к заданиям.</p></div>
         <div id="joinGate"></div>
         <form class="form" id="joinForm" novalidate>
-          <div class="fld"><span class="lbl">Я хочу</span>
-            <div class="choice" role="radiogroup">
-              <label><input type="radio" name="role" value="creator" id="roleCreator" checked><span>Зарабатывать<small>креатор: снимаю ролики</small></span></label>
-              <label><input type="radio" name="role" value="brand" id="roleBrand"><span>Продвигать<small>бренд или рекламодатель</small></span></label>
-            </div></div>
-          <div class="fld"><label for="fName"><span id="fNameLbl">Имя или ник</span></label><input class="inp" id="fName" name="name" maxlength="40" autocomplete="nickname" placeholder="Например, Анна Клипс"><p class="err"></p></div>
-          <div class="fld"><span class="lbl">Платформы <span class="hint">одна или несколько</span></span>
-            <div class="pick" id="fPlatforms">
-              <label><input type="checkbox" name="pf" value="tiktok"><span>TikTok</span></label>
-              <label><input type="checkbox" name="pf" value="shorts"><span>YouTube Shorts</span></label>
-              <label><input type="checkbox" name="pf" value="reels"><span>Instagram Reels</span></label>
-              <label><input type="checkbox" name="pf" value="vk"><span>VK Клипы</span></label>
-            </div><p class="err" id="pfErr"></p></div>
-          <div class="fld"><label for="fLink"><span id="fLinkLbl">Ссылка на ваш аккаунт</span></label><input class="inp" id="fLink" name="link" inputmode="url" maxlength="200" placeholder="https://www.tiktok.com/@nickname"><p class="err"></p></div>
-          <div class="row2">
-            <div class="fld"><label for="fContact">Как с вами связаться <span class="hint">Telegram или почта</span></label><input class="inp" id="fContact" name="contact" maxlength="80" placeholder="@nickname"><p class="err"></p></div>
-            <div class="fld"><label for="fInvite">Код приглашения <span class="hint">если есть</span></label><input class="inp" id="fInvite" name="invite" maxlength="24" placeholder="CLIP-XXXX" style="text-transform:uppercase"></div>
+          <div class="wz-steps" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
+          <p class="dim" id="wzCount" style="font-size:13px;margin:-8px 0 0">Шаг 1 из 4</p>
+
+          <div class="wz-step" data-step="1">
+            <div class="fld"><span class="lbl">Я хочу</span>
+              <div class="choice" role="radiogroup">
+                <label><input type="radio" name="role" value="creator" id="roleCreator" checked><span>Зарабатывать<small>креатор: снимаю ролики</small></span></label>
+                <label><input type="radio" name="role" value="brand" id="roleBrand"><span>Продвигать<small>бренд или рекламодатель</small></span></label>
+              </div></div>
+            <div class="wz-nav"><span></span><button class="btn primary" type="button" data-wz="next">Далее<svg class="i"><use href="#i-arrow"/></svg></button></div>
           </div>
-          <div class="fld"><label for="fAbout"><span id="fAboutLbl">Пара слов о себе</span> <span class="hint">необязательно</span></label><textarea class="inp" id="fAbout" name="about" maxlength="500" placeholder="Ниша, аудитория, примеры роликов"></textarea></div>
-          <label class="agree" id="agreeLbl"><input type="checkbox" id="fAgree" name="agree"><span>Принимаю <a href="#docs" class="link">пользовательское соглашение</a></span></label>
-          <label class="agree" id="agreeLbl2"><input type="checkbox" id="fAgree2" name="agreePd"><span>Согласен на <a href="#docs" class="link">обработку персональных данных</a> (152-ФЗ). Анкета уходит в Telegram-бот CLIPME и используется только для ответа на заявку и проверки аккаунта.</span></label>
-          <input id="fWebsite" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
-          <button class="btn primary" type="submit" id="joinSubmit">Отправить заявку</button>
-          <p class="err" id="joinErr"></p>
+
+          <div class="wz-step" data-step="2" hidden>
+            <div class="fld"><label for="fName" class="lbl-row"><span id="fNameLbl">Имя</span><span class="cnt" data-for="fName">0/60</span></label><input class="inp" id="fName" name="name" maxlength="60" autocomplete="name" placeholder="Введите ваше имя"><p class="err"></p></div>
+            <div class="fld"><label for="fNick" class="lbl-row"><span>Никнейм</span><span class="cnt" data-for="fNick">0/32</span></label><input class="inp" id="fNick" name="nick" maxlength="32" autocomplete="username" placeholder="Латиница, цифры и _" spellcheck="false" autocapitalize="off"><p class="err"></p></div>
+            <div class="fld"><label for="fAbout" class="lbl-row"><span><span id="fAboutLbl">Описание</span> <span class="hint">необязательно</span></span><span class="cnt" data-for="fAbout">0/500</span></label><textarea class="inp" id="fAbout" name="about" maxlength="500" placeholder="Ниша, аудитория, примеры роликов"></textarea></div>
+            <div class="fld"><span class="lbl">Выберите аватар</span><div class="avs" id="fAvatars"></div><input type="file" id="fAvatarFile" accept="image/png,image/jpeg,image/webp" hidden><p class="hint" style="margin:0">Свой аватар хранится только в этом браузере и никуда не отправляется.</p></div>
+            <div class="fld"><span class="lbl">Цвет в чате</span><p class="hint" style="margin:0">Этим цветом будут отображаться ваше имя и ответы в сообществе CLIPME</p><div class="sw" id="fColors"></div></div>
+            <div class="wz-nav"><button class="btn ghost" type="button" data-wz="back">Назад</button><button class="btn primary" type="button" data-wz="next">Далее<svg class="i"><use href="#i-arrow"/></svg></button></div>
+          </div>
+
+          <div class="wz-step" data-step="3" hidden>
+            <div class="soc" id="fSocBtns"></div>
+            <div class="soc-links" id="fSocLinks"></div>
+            <p class="err" id="socErr"></p>
+            <div class="wz-nav"><button class="btn ghost" type="button" data-wz="back">Назад</button><span style="display:flex;gap:10px"><button class="btn ghost" type="button" data-wz="skip">Пропустить</button><button class="btn primary" type="button" data-wz="next">Готово</button></span></div>
+          </div>
+
+          <div class="wz-step" data-step="4" hidden>
+            <div class="row2">
+              <div class="fld"><label for="fContact">Как с вами связаться <span class="hint">Telegram или почта</span></label><input class="inp" id="fContact" name="contact" maxlength="80" placeholder="@nickname"><p class="err"></p></div>
+              <div class="fld"><label for="fInvite">Код приглашения <span class="hint">если есть</span></label><input class="inp" id="fInvite" name="invite" maxlength="24" placeholder="CLIP-XXXX" style="text-transform:uppercase"></div>
+            </div>
+            <label class="agree" id="agreeLbl"><input type="checkbox" id="fAgree" name="agree"><span>Принимаю <a href="#docs" class="link">пользовательское соглашение</a></span></label>
+            <label class="agree" id="agreeLbl2"><input type="checkbox" id="fAgree2" name="agreePd"><span>Согласен на <a href="#docs" class="link">обработку персональных данных</a> (152-ФЗ). Анкета уходит в Telegram-бот CLIPME и используется только для ответа на заявку и проверки аккаунта.</span></label>
+            <input id="fWebsite" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+            <div class="wz-nav"><button class="btn ghost" type="button" data-wz="back">Назад</button><button class="btn primary" type="submit" id="joinSubmit">Отправить заявку</button></div>
+            <p class="err" id="joinErr"></p>
+          </div>
         </form>
       </div>
       <div class="join-done" id="joinDone" hidden>
@@ -2104,7 +2172,7 @@ function renderShell(){
   $("sideJoin").hidden = !!m; $("sideMe").hidden = !m;
   $("navAdmin").hidden = !S.admin;
   if(m){
-    $("meAv").textContent=(m.name||"C")[0].toUpperCase(); $("meName").textContent=m.name||"Без имени";
+    $("meAv").innerHTML=avatarHtml(m); $("meAv").style.cssText=`background:${avatarBg(m)};color:#fff;overflow:hidden`; $("meName").textContent=m.name||"Без имени";
     const st=S.review?.status||"pending";
     $("meSub").textContent = st==="approved" ? `Баланс: ${rub(balance().available)}` : st==="rejected" ? "Заявка отклонена" : "Заявка на проверке";
   }
@@ -2123,11 +2191,9 @@ function balance(){
 /* ================= join ================= */
 function setRoleLabels(){
   const brand=$("roleBrand").checked;
-  $("fNameLbl").textContent = brand ? "Название бренда или компании" : "Имя или ник";
-  $("fName").placeholder = brand ? "Например, Студия «Кадр»" : "Например, Анна Клипс";
-  $("fLinkLbl").textContent = brand ? "Сайт или страница бренда" : "Ссылка на ваш аккаунт";
-  $("fLink").placeholder = brand ? "https://example.ru" : "https://www.tiktok.com/@nickname";
-  $("fAboutLbl").textContent = brand ? "Что хотите продвигать" : "Пара слов о себе";
+  $("fNameLbl").textContent = brand ? "Название бренда или компании" : "Имя";
+  $("fName").placeholder = brand ? "Например, Студия «Кадр»" : "Введите ваше имя";
+  $("fAboutLbl").textContent = brand ? "Что хотите продвигать" : "Описание";
   $("fAbout").placeholder = brand ? "Продукт, аудитория, примерный бюджет" : "Ниша, аудитория, примеры роликов";
 }
 document.querySelectorAll('[name=role]').forEach(r=>r.addEventListener("change",setRoleLabels));
@@ -2139,34 +2205,99 @@ function renderJoin(){
     const m=S.member; $("joinTitle").textContent="Профиль"; $("joinSub").textContent="Измените данные анкеты. Роль после регистрации не меняется.";
     (m.role==="brand"?$("roleBrand"):$("roleCreator")).checked=true;
     document.querySelectorAll('[name=role]').forEach(r=>r.disabled=true);
-    $("fName").value=m.name||""; $("fLink").value=m.link||""; $("fContact").value=m.contact||""; $("fInvite").value=m.invite||""; $("fAbout").value=m.about||"";
-    document.querySelectorAll('#fPlatforms input').forEach(i=>i.checked=(m.platforms||[]).includes(i.value));
+    $("fName").value=m.name||""; $("fNick").value=m.nick||""; $("fContact").value=m.contact||""; $("fInvite").value=m.invite||""; $("fAbout").value=m.about||"";
+    W.avatar=m.avatar||0; W.avatarImg=m.avatarImg||""; W.color=m.color||CHAT_COLORS[2];
+    W.socials={...(m.socials||{})}; if(!Object.keys(W.socials).length && m.link) W.socials[(m.platforms||[])[0]==="vk"?"vk":(m.platforms||[])[0]==="tiktok"?"tiktok":(m.platforms||[])[0]==="shorts"?"shorts":"site"]=m.link;
     $("fAgree").checked=true; $("fAgree2").checked=true; $("joinSubmit").textContent="Сохранить";
   } else {
     $("joinTitle").textContent="Регистрация"; $("joinSub").textContent="Заполните анкету. Мы проверим заявку и откроем доступ к заданиям.";
     document.querySelectorAll('[name=role]').forEach(r=>r.disabled=false); $("joinSubmit").textContent="Отправить заявку";
   }
-  setRoleLabels();
+  setRoleLabels(); renderAvatars(); renderColors(); updCounters();
+  const ref=new URLSearchParams(location.search).get("ref"); if(ref && !$("fInvite").value && /^CLIP-[A-Z0-9]{4,8}$/i.test(ref)) $("fInvite").value=ref.toUpperCase();
+  wzGo(S.editing?2:1);
   let msg="";
   if(!S.ready) msg=`<div class="note">${icon("i-clock")}<span>Подключаемся к сервису регистрации…</span></div>`;
   else if(S.offline) msg=`<div class="note warn">${icon("i-info")}<span>Сервис регистрации сейчас недоступен. Обновите страницу через минуту.</span></div>`;
   gate.innerHTML=S.db&&S.uid ? msg : "";
   $("joinSubmit").disabled = false;
 }
+/* ===== registration wizard: role → profile → socials → contact ===== */
+const AVATARS=[["logo","#1d1d22"],["i-play","#ff5d6c"],["i-clap","#7a5cff"],["i-chart","#1fae7a"],["i-gift","#ff8a3d"],["i-badge","#3d8bff"],["i-users","#d94fb5"],["i-cap","#1fa3b0"],["i-wallet","#5b6cff"],["i-store","#b8901a"]];
+const CHAT_COLORS=["#ff6b79","#ff8a3d","#f5b800","#7ad36b","#2bb3c0","#4da3ff","#7a8cff","#a66bff","#e056c1","#a1a1aa"];
+const SOCIALS=[["vk","VK Клипы",true],["shorts","YouTube Shorts"],["tiktok","TikTok"],["site","Сайт или другое"]];
+const avatarBg = p => p?.avatarImg ? "var(--surface-2)" : (AVATARS[p?.avatar||0]||AVATARS[0])[1];
+function avatarHtml(p){
+  if(p?.avatarImg && /^data:image\/(png|jpeg|webp);base64,/.test(p.avatarImg)) return `<img src="${esc(p.avatarImg)}" alt="">`;
+  const a=AVATARS[p?.avatar||0]||AVATARS[0];
+  return a[0]==="logo" ? `<svg aria-hidden="true"><use href="#logo"/></svg>` : icon(a[0]);
+}
+const WZ_TITLES={1:["Регистрация","Выберите, как будете работать с CLIPME."],2:["Заполните профиль","Так вас увидят бренды и другие участники."],
+  3:["Подключите соцсети","Укажите аккаунты, где публикуете ролики, — проверим их вместе с анкетой. Можно сделать позже в профиле."],4:["Как с вами связаться","Последний шаг — контакт и согласия."]};
+const W={ step:1, avatar:0, avatarImg:"", color:CHAT_COLORS[2], socials:{} };
+function wzGo(n){
+  W.step=n;
+  document.querySelectorAll("#joinForm .wz-step").forEach(x=>x.hidden=+x.dataset.step!==n);
+  document.querySelectorAll("#joinForm .wz-steps i").forEach((x,i)=>x.classList.toggle("on",i<n));
+  $("wzCount").textContent=`Шаг ${n} из 4`;
+  const brand=$("roleBrand").checked;
+  const t = n===3&&brand ? ["Где вы продвигаетесь","Сайт и аккаунты бренда — так креаторам будет проще снять ролик. Можно пропустить."] : WZ_TITLES[n];
+  if(!S.editing){ $("joinTitle").textContent=t[0]; $("joinSub").textContent=t[1]; }
+  if(n===3) renderSocials();
+}
+function renderAvatars(){
+  $("fAvatars").innerHTML = `<button type="button" class="up" data-av="up" aria-label="Загрузить свой аватар">${icon("i-plus")}Свой</button>`
+    + (W.avatarImg?`<button type="button" data-av="img" aria-pressed="true" aria-label="Свой аватар"><img src="${esc(W.avatarImg)}" alt=""></button>`:"")
+    + AVATARS.map((a,i)=>`<button type="button" data-av="${i}" style="--a:${a[1]}" aria-pressed="${!W.avatarImg&&W.avatar===i}" aria-label="Аватар ${i+1}">${avatarHtml({avatar:i})}</button>`).join("");
+}
+function renderColors(){ $("fColors").innerHTML = CHAT_COLORS.map(c=>`<button type="button" data-c="${c}" style="--c:${c}" aria-pressed="${W.color===c}" aria-label="Цвет ${c}"></button>`).join(""); }
+function renderSocials(){
+  $("fSocBtns").innerHTML = SOCIALS.map(([k,l,rec])=>`<button type="button" class="sbtn${k in W.socials?" on":""}" data-soc="${k}">${rec?'<span class="rec">Рекомендуется</span>':""}${k in W.socials?icon("i-check"):"+"} ${l}</button>`).join("");
+  $("fSocLinks").innerHTML = SOCIALS.filter(([k])=>k in W.socials).map(([k,l])=>`<div class="fld"><label for="soc_${k}">${l}</label><input class="inp" id="soc_${k}" data-link="${k}" inputmode="url" maxlength="200" value="${esc(W.socials[k])}" placeholder="${k==="vk"?"https://vk.com/…":k==="shorts"?"https://www.youtube.com/@…":k==="tiktok"?"https://www.tiktok.com/@…":"https://…"}"><p class="err"></p></div>`).join("");
+}
+function socialErr(k,v){
+  if(!v) return "Вставьте ссылку или уберите площадку";
+  if(!isUrl(v)) return "Полная ссылка, начиная с https://";
+  const re={vk:PF.vk?.re, shorts:/(youtube\.com|youtu\.be)/i, tiktok:PF.tiktok?.re}[k];
+  return re && !re.test(v) ? "Ссылка не похожа на этот сервис" : "";
+}
+function updCounters(){ document.querySelectorAll("#joinForm .cnt").forEach(c=>{ const i=$(c.dataset.for); c.textContent=`${[...i.value].length}/${i.maxLength}`; }); }
+["fName","fNick","fAbout"].forEach(id=>$(id).addEventListener("input",updCounters));
+$("fAvatars").addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return;
+  if(b.dataset.av==="up") return $("fAvatarFile").click();
+  if(b.dataset.av!=="img"){ W.avatar=+b.dataset.av; W.avatarImg=""; } renderAvatars(); });
+$("fAvatarFile").addEventListener("change",e=>{ const f=e.target.files[0]; e.target.value=""; if(!f) return;
+  if(f.size>8e6) return toast("Файл больше 8 МБ");
+  const img=new Image(), url=URL.createObjectURL(f);
+  img.onload=()=>{ const c=document.createElement("canvas"); c.width=c.height=160; const k=Math.max(160/img.width,160/img.height), w=img.width*k, h=img.height*k;
+    c.getContext("2d").drawImage(img,(160-w)/2,(160-h)/2,w,h); W.avatarImg=c.toDataURL("image/jpeg",.85); URL.revokeObjectURL(url); renderAvatars(); };
+  img.onerror=()=>{ URL.revokeObjectURL(url); toast("Не удалось открыть картинку"); };
+  img.src=url; });
+$("fColors").addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return; W.color=b.dataset.c; renderColors(); });
+$("fSocBtns").addEventListener("click",e=>{ const b=e.target.closest("[data-soc]"); if(!b) return; const k=b.dataset.soc;
+  if(k in W.socials) delete W.socials[k]; else W.socials[k]=""; renderSocials(); $("soc_"+k)?.focus(); });
+$("fSocLinks").addEventListener("input",e=>{ const i=e.target.closest("[data-link]"); if(i) W.socials[i.dataset.link]=i.value.trim(); });
+$("joinForm").addEventListener("click",e=>{ const b=e.target.closest("[data-wz]"); if(!b) return; const a=b.dataset.wz;
+  if(a==="back") return wzGo(Math.max(S.editing?2:1,W.step-1));
+  if(a==="skip"){ for(const k in W.socials) if(socialErr(k,W.socials[k])) delete W.socials[k]; return wzGo(4); }
+  if(W.step===2){ let ok=true; const name=$("fName").value.trim(), nick=$("fNick").value.trim().replace(/^@/,"");
+    fieldErr($("fName"), name.length<2 ? "Имя обязательно — хотя бы 2 символа" : ""); if(name.length<2) ok=false;
+    const nb = !nick ? "Никнейм обязателен" : !/^[A-Za-z0-9_]{3,32}$/.test(nick) ? "3–32 символа: латиница, цифры и _" : "";
+    fieldErr($("fNick"), nb); if(nb) ok=false; if(!ok) return; $("fNick").value=nick; }
+  if(W.step===3){ let ok=true; for(const k in W.socials){ const er=socialErr(k,W.socials[k]); const i=$("soc_"+k); if(i) fieldErr(i,er); if(er) ok=false; } if(!ok) return; }
+  wzGo(W.step+1); });
 const replyText = () => INFO.replyHours ? `Ответим в Telegram за ${INFO.replyHours} ${plural(+INFO.replyHours,["час","часа","часов"])}.` : "Ответим в Telegram или на почту из анкеты.";
 $("joinTg").addEventListener("click",()=>openBot(S.joinText||""));
 function fieldErr(input,msg){ input.classList.toggle("bad",!!msg); const e=input.parentElement.querySelector(".err"); if(e) e.textContent=msg||""; }
 $("joinForm").addEventListener("submit", async e=>{
   e.preventDefault();
   const f=e.target; let ok=true;
-  const role=f.role.value, name=$("fName").value.trim(), link=$("fLink").value.trim(), contact=$("fContact").value.trim();
-  const platforms=[...document.querySelectorAll('#fPlatforms input:checked')].map(i=>i.value);
-  fieldErr($("fName"), name.length<2 ? "Укажите имя, хотя бы 2 символа" : ""); if(name.length<2) ok=false;
-  const linkBad = !isUrl(link) ? "Вставьте полную ссылку, начиная с https://" : "";
-  fieldErr($("fLink"), linkBad); if(linkBad) ok=false;
+  if(W.step!==4) return;
+  const role=f.role.value, name=$("fName").value.trim(), nick=$("fNick").value.trim(), contact=$("fContact").value.trim();
+  const socials=Object.fromEntries(Object.entries(W.socials).filter(([k,v])=>!socialErr(k,v)));
+  const platforms=Object.keys(socials).filter(k=>k!=="site"), link=Object.values(socials)[0]||"";
   const cBad = !/^@[\w\d_]{3,}$/.test(contact) && !/^\S+@\S+\.\S+$/.test(contact) ? "Укажите @ник в Telegram или адрес почты" : "";
   fieldErr($("fContact"), cBad); if(cBad) ok=false;
-  $("pfErr").textContent = platforms.length ? "" : "Выберите хотя бы одну платформу"; if(!platforms.length) ok=false;
   $("agreeLbl").classList.toggle("bad",!$("fAgree").checked); if(!$("fAgree").checked) ok=false;
   $("agreeLbl2").classList.toggle("bad",!$("fAgree2").checked); if(!$("fAgree2").checked) ok=false;
   if(!ok){ $("joinErr").textContent="Проверьте поля, отмеченные красным."; return; }
@@ -2174,17 +2305,22 @@ $("joinForm").addEventListener("submit", async e=>{
   if($("fWebsite").value) return;  // honeypot: only bots fill the hidden field
   if(Date.now()-(S.lastJoin||0) < 30000){ $("joinErr").textContent="Подождите полминуты перед повторной отправкой."; return; }
   S.lastJoin=Date.now();
+  const invite=$("fInvite").value.trim().toUpperCase(), about=$("fAbout").value.trim();
+  const prof={ role:S.member?.role||role, name, nick, about, avatar:W.avatar, avatarImg:W.avatarImg, color:W.color, socials, platforms, link, contact, invite };
   if(!S.db||!S.uid){
-    const invite=$("fInvite").value.trim().toUpperCase(), about=$("fAbout").value.trim();
-    S.joinText = ["📝 Заявка в CLIPME", `Роль: ${role==="brand"?"бренд":"креатор"}`, `Имя: ${name}`, `Платформы: ${platforms.map(x=>PF[x]?.label||x).join(", ")}`,
-      `Ссылка: ${link}`, `Контакт: ${contact}`, invite?`Код: ${invite}`:"", about?`О себе: ${about}`:""].filter(Boolean).join("\n");
+    const wasEditing=S.editing;
+    saveLocalProfile(prof);
+    if(wasEditing){ S.editing=false; toast("Профиль сохранён"); location.hash="#cabinet"; return; }
+    const socLines=SOCIALS.filter(([k])=>socials[k]).map(([k,l])=>`${l}: ${socials[k]}`);
+    S.joinText = ["📝 Заявка в CLIPME", `Роль: ${role==="brand"?"бренд":"креатор"}`, `Имя: ${name}`, `Ник: @${nick}`,
+      ...(socLines.length?socLines:["Соцсети: не указаны"]), `Контакт: ${contact}`, invite?`Код: ${invite}`:"", about?`О себе: ${about}`:"", `ID: ${S.member.id}`].filter(Boolean).join("\n");
     $("joinMain").hidden=true; $("joinDone").hidden=false; $("joinTg").hidden=false;
     $("joinDoneTitle").textContent="Анкета готова";
     $("joinDoneText").textContent="Последний шаг: нажмите «Отправить в Telegram» и отправьте сообщение боту CLIPME. Текст анкеты уже вставлен и скопирован. "+replyText();
     return;
   }
   const btn=$("joinSubmit"); btn.disabled=true; btn.textContent="Отправляем…";
-  const body={ role: S.member?.role || role, name, link, contact, invite:$("fInvite").value.trim().toUpperCase(), about:$("fAbout").value.trim(), platforms,
+  const body={ ...prof,
     createdAt: S.member?.createdAt || Date.now(), updatedAt: Date.now() };
   try{
     await S.db.doc("members/"+S.uid).set(body);
@@ -2198,6 +2334,20 @@ $("joinForm").addEventListener("submit", async e=>{
 });
 
 /* ================= cabinet ================= */
+/* Local profile: on GitHub Pages there is no database, so the profile from the registration wizard is kept in this browser only. */
+const LP_KEY="clipme.profile";
+function loadLocalProfile(){ try{ const p=JSON.parse(localStorage.getItem(LP_KEY)||"null"); if(p&&p.name){ S.member=p; S.local=true; S.review=S.review||{status:"pending"}; } }catch{} }
+function saveLocalProfile(prof){
+  const old=S.local&&S.member?S.member:{};
+  const id=old.id||("CM-"+Array.from(crypto.getRandomValues(new Uint8Array(4)),b=>b.toString(16).padStart(2,"0")).join("").toUpperCase());
+  const p={...old,...prof,id,createdAt:old.createdAt||Date.now(),updatedAt:Date.now()};
+  try{ localStorage.setItem(LP_KEY,JSON.stringify(p)); }catch{ delete p.avatarImg; try{ localStorage.setItem(LP_KEY,JSON.stringify(p)); }catch{} }
+  S.member=p; S.local=true; S.review=S.review||{status:"pending"}; renderShell();
+}
+const refCode = id => "CLIP-"+[...String(id)].reduce((h,c)=>(h*31+c.charCodeAt(0))>>>0,7).toString(36).toUpperCase().padStart(6,"0").slice(-6);
+const NOTIFY_KEY="clipme.notify";
+const NOTIFY=[["tasks","Новые задания","Когда появится кампания под ваши площадки"],["subs","Статус роликов","Принят, отклонён, засчитаны просмотры"],["money","Начисления и выплаты","Холд, доступно к выводу, перевод"],["news","Новости CLIPME","Обновления правил и бонусы"]];
+const ACCT_TABS=[["main","Основные","i-gear"],["security","Безопасность","i-shield"],["notify","Уведомления","i-info"],["balance","Баланс","i-wallet"],["ref","Рефералы","i-link"]];
 function renderCabinet(){
   const root=$("cabRoot");
   if(!S.ready){ root.innerHTML=`<div class="empty" style="margin-top:24px"><span class="ic">${icon("i-clock")}</span>Загружаем кабинет…</div>`; return; }
@@ -2205,18 +2355,28 @@ function renderCabinet(){
     root.innerHTML=`<div class="page-head"><p class="caption eyebrow">Личный кабинет</p><h1 class="h1">Сначала регистрация</h1><p class="lead">Кабинет появится после того, как вы заполните анкету участника.</p><div class="cta"><a class="btn primary" href="#join">Заполнить анкету${icon("i-arrow")}</a></div></div>`; return;
   }
   const m=S.member, rv=S.review||{}, st=rv.status||"pending", brand=m.role==="brand";
-  const bal=balance();
+  const tab=ACCT_TABS.some(t=>t[0]===S.acctTab)?S.acctTab:"main";
+  const id=String(S.uid||m.id||"—"), shortId=id.length>12?id.slice(0,6)+"…"+id.slice(-4):id;
   const stText = st==="approved" ? "Доступ открыт" : st==="rejected" ? "Заявка отклонена" : "Заявка на проверке";
-  let html=`<div class="page-head"><p class="caption eyebrow">Личный кабинет</p>
-    <div class="cab-head"><span class="av">${esc((m.name||"C")[0].toUpperCase())}</span><div class="who"><h1 class="h2">${esc(m.name)}</h1>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><span class="st hold">${brand?"Бренд":"Креатор"}</span>${chip(st,stText)}${pfBadges(m.platforms)}</div></div>
-      <button class="btn secondary sm" id="editProfile">Редактировать профиль</button></div>
-    ${rv.note?`<div class="note">${icon("i-info")}<span><b style="color:var(--text)">Комментарий модератора:</b> ${esc(rv.note)}</span></div>`:""}
+  const side=`<aside class="acct-side panel">
+    <div class="acct-card"><span class="av" style="--a:${avatarBg(m)}">${avatarHtml(m)}</span><b style="color:${esc(m.color||"var(--text)")}">${esc(m.name)}</b>${m.nick?`<span class="nick">@${esc(m.nick)}</span>`:""}
+      <span class="acct-id">ID: <b>${esc(shortId)}</b><button type="button" data-copy="${esc(id)}" aria-label="Скопировать ID">${icon("i-receipt")}</button></span></div>
+    <nav class="acct-nav" aria-label="Разделы аккаунта">${ACCT_TABS.map(([k,l,ic])=>`<button type="button" data-acct="${k}" class="${k===tab?"on":""}" aria-current="${k===tab}">${icon(ic)}${l}</button>`).join("")}</nav>
+    ${S.local?`<button type="button" class="acct-out" id="acctOut">${icon("i-arrow")}Выход</button>`:""}
+  </aside>`;
+  let main="";
+  if(tab==="main"){
+    main=`<div class="panel" style="display:grid;gap:12px"><div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between"><h2 class="h3">Основные</h2><button class="btn secondary sm" id="editProfile">Редактировать профиль</button></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><span class="st hold">${brand?"Бренд":"Креатор"}</span>${chip(st,stText)}${pfBadges(m.platforms)}</div>
+      ${rv.note?`<div class="note">${icon("i-info")}<span><b style="color:var(--text)">Комментарий модератора:</b> ${esc(rv.note)}</span></div>`:""}
     ${st==="pending"?`<div class="note">${icon("i-clock")}<span>Мы проверяем анкету. Обычно это занимает до двух рабочих дней. ${brand?"Описать кампанию можно уже сейчас.":"Отправка роликов откроется после одобрения."}</span></div>`:""}
-  </div>`;
+      ${S.local?`<div class="note">${icon("i-info")}<span>Анкета отправлена в Telegram-бот. Ответ придёт туда же. Профиль хранится только в этом браузере.</span></div>`:""}
+    </div>`;
+    let html="";
+    const bal=balance();
   if(!brand){
     const counted = S.subs.length;
-    html+=`<div class="grid g3" style="margin-top:18px">
+    html+=`<div class="grid g3">
       <div class="panel stat"><span>Доступно к выводу</span><b style="color:var(--mint)">${rub(bal.available)}</b></div>
       <div class="panel stat"><span>В холде</span><b>${rub(bal.hold)}</b></div>
       <div class="panel stat"><span>Роликов отправлено</span><b>${counted}</b></div></div>
@@ -2226,7 +2386,7 @@ function renderCabinet(){
       </div>
       <p class="dim" style="font-size:13px;margin-top:14px">Вывод средств подключим в бете вручную: когда сумма к выводу достигнет ${rub(SETTINGS.minPayout)}, мы свяжемся с вами по контакту из анкеты.</p>`;
   } else {
-    html+=`<div class="grid g2" style="margin-top:18px;align-items:start">
+    html+=`<div class="grid g2" style="align-items:start">
       <form class="panel form" id="reqForm" novalidate><h2 class="h3">Заявка на кампанию</h2>
         <div class="fld"><label for="rqTitle">Название кампании</label><input class="inp" id="rqTitle" maxlength="80" placeholder="Обзор нашего приложения"><p class="err"></p></div>
         <div class="row2"><div class="fld"><label for="rqRate">Ставка за 1 000 просмотров, ₽</label><input class="inp num" id="rqRate" type="number" min="10" step="5" value="80"><p class="err"></p></div>
@@ -2239,16 +2399,60 @@ function renderCabinet(){
       </form>
       <div class="panel" style="display:grid;gap:14px"><h2 class="h3">Мои кампании</h2><div class="list">${reqsList()}</div></div></div>`;
   }
-  html+=`<div class="panel" style="margin-top:14px;display:grid;gap:10px"><h2 class="h3">Анкета</h2>
+    if(brand && S.local) html=`<div class="panel" style="display:grid;gap:12px"><h2 class="h3">Кампании</h2><p class="muted">Опишите кампанию в калькуляторе брифа — он уйдёт в Telegram-бот, и мы пришлём расчёт.</p><div class="cta"><a class="btn primary" href="#brands">Описать кампанию${icon("i-arrow")}</a></div></div>`;
+    const socs=SOCIALS.filter(([k])=>m.socials?.[k]).map(([k,l])=>`<dt class="dim">${l}</dt><dd style="margin:0;overflow-wrap:anywhere"><a class="link" href="${safeHref(m.socials[k])}" target="_blank" rel="noopener noreferrer">${esc(m.socials[k])}</a></dd>`).join("");
+    main+=html+`<div class="panel" style="display:grid;gap:10px"><h2 class="h3">Анкета</h2>
     <dl style="display:grid;grid-template-columns:auto 1fr;gap:6px 18px;margin:0;font-size:14px">
-      <dt class="dim">Ссылка</dt><dd style="margin:0;overflow-wrap:anywhere"><a class="link" href="${safeHref(m.link)}" target="_blank" rel="noopener noreferrer">${esc(m.link)}</a></dd>
+      ${m.nick?`<dt class="dim">Ник</dt><dd style="margin:0">@${esc(m.nick)}</dd>`:""}
+      ${socs || (m.link?`<dt class="dim">Ссылка</dt><dd style="margin:0;overflow-wrap:anywhere"><a class="link" href="${safeHref(m.link)}" target="_blank" rel="noopener noreferrer">${esc(m.link)}</a></dd>`:`<dt class="dim">Соцсети</dt><dd style="margin:0">не указаны — <a class="link" href="#join" data-edit>добавить</a></dd>`)}
       <dt class="dim">Контакт</dt><dd style="margin:0">${esc(m.contact)}</dd>
       ${m.invite?`<dt class="dim">Код</dt><dd style="margin:0" class="num">${esc(m.invite)}</dd>`:""}
       ${m.about?`<dt class="dim">О себе</dt><dd style="margin:0">${esc(m.about)}</dd>`:""}
       <dt class="dim">Заявка от</dt><dd style="margin:0">${esc(fmtTs(m.createdAt))}</dd></dl></div>`;
-  root.innerHTML=html;
-  $("editProfile").onclick=()=>{ S.editing=true; location.hash="#join"; };
-  if(!brand) bindSubForm(st); else bindReqForm();
+  } else if(tab==="security"){
+    main=`<div class="panel" style="display:grid;gap:14px"><h2 class="h3">Безопасность</h2>
+      <div class="tgl" style="cursor:default"><span><b>Вход</b><small>${S.local?"Профиль хранится только в этом браузере. Пароль не нужен — связь с вами идёт через Telegram-бот.":"Через аккаунт, в котором вы открыли CLIPME."}</small></span>${icon("i-shield")}</div>
+      <div class="tgl" style="cursor:default"><span><b>Telegram-бот CLIPME</b><small>Официальный бот — только <a class="link" href="https://t.me/${BOT}" target="_blank" rel="noopener">@${BOT}</a>. Других ботов и личных аккаунтов поддержки у нас нет.</small></span>${icon("i-check")}</div>
+      <ul class="muted" style="margin:0;padding-left:18px;display:grid;gap:6px;font-size:14px"><li>Мы никогда не просим пароли, коды из СМС и данные карты целиком.</li><li>Выплаты — только на реквизиты, которые вы сами указали.</li><li>Подозрительное сообщение «от CLIPME» — перешлите боту.</li></ul></div>`;
+  } else if(tab==="notify"){
+    let nf={}; try{ nf=JSON.parse(localStorage.getItem(NOTIFY_KEY)||"{}"); }catch{}
+    main=`<div class="panel" style="display:grid;gap:6px"><h2 class="h3">Уведомления</h2><p class="muted" style="margin:0 0 6px">Приходят в Telegram-бот CLIPME. Сейчас бот присылает ответы на заявки, остальные уведомления включим после беты — настройки сохранятся.</p>
+      ${NOTIFY.map(([k,l,d])=>`<label class="tgl"><span><b>${l}</b><small>${d}</small></span><input type="checkbox" data-nf="${k}"${nf[k]!==false?" checked":""}></label>`).join("")}
+      <div class="cta" style="margin-top:10px"><a class="btn secondary" href="https://t.me/${BOT}" target="_blank" rel="noopener">Открыть бота</a></div></div>`;
+  } else if(tab==="balance"){
+    const bal=balance(), canOut = SETTINGS.earlyPayout!==false ? bal.available+bal.hold>=SETTINGS.minPayout : bal.available>=SETTINGS.minPayout;
+    const ops=Object.entries(rv.subs||{}).filter(([k,x])=>x.status==="approved"&&+x.earned).map(([k,x])=>({t:x.approvedAt||0,kind:"in",title:(S.subs.find(y=>y.id===k)||{}).campaignTitle||"Ролик",sum:+x.earned}))
+      .concat((rv.payouts||[]).map(x=>({t:x.at||0,kind:"out",title:"Вывод",sum:-(+x.amount||0)}))).sort((a,b)=>b.t-a.t);
+    const ft=S.opsTab||"all", shown=ops.filter(o=>ft==="all"||o.kind===ft);
+    main=`<div class="panel" style="display:grid;gap:18px">
+      <div><span class="muted">Ваш баланс</span><div class="bal-big num">${rub(bal.available)}</div><small class="dim">В холде ${rub(bal.hold)} · вывод от ${rub(SETTINGS.minPayout)}</small></div>
+      <div style="display:grid;gap:10px"><b>Вывести средства</b><div class="pay-ways">
+        <button type="button" class="pay-way" data-payout="card"${canOut?"":" disabled"}><span class="ic">${icon("i-wallet")}</span><span><b>Карта или СБП</b><small>${esc(INFO.payoutMethods||"Перевод на карту банка РФ")}</small></span></button>
+        <button type="button" class="pay-way" data-payout="se"${canOut?"":" disabled"}><span class="ic">${icon("i-receipt")}</span><span><b>Самозанятым и ИП</b><small>${esc(INFO.selfEmployed||"Перевод по чеку или счёту")}</small></span></button></div>
+        ${canOut?"":`<small class="dim">Вывод откроется, когда наберётся ${rub(SETTINGS.minPayout)}.</small>`}</div>
+      <div style="display:grid;gap:10px"><b>История операций</b>
+        <div class="tabs-line" role="tablist">${[["all","Все"],["in","Начисления"],["out","Выводы"]].map(([k,l])=>`<button type="button" role="tab" data-ops="${k}" class="${k===ft?"on":""}" aria-selected="${k===ft}">${l}</button>`).join("")}</div>
+        ${shown.length?`<div class="list">${shown.map(o=>`<div class="item"><div class="grow"><b>${esc(o.title)}</b><small>${esc(fmtTs(o.t))}</small></div><b class="num" style="color:${o.sum>0?"var(--mint)":"var(--text)"}">${o.sum>0?"+":"−"}${rub(Math.abs(o.sum))}</b></div>`).join("")}</div>`:`<div class="empty">Операций пока нет</div>`}</div>
+      <p class="dim" style="font-size:13px;margin:0">CLIPME — не банк. В бете выплаты переводим вручную после проверки роликов.</p></div>`;
+  } else if(tab==="ref"){
+    const code=refCode(id), link=location.origin+location.pathname+"?ref="+code+"#join";
+    main=`<div class="panel" style="display:grid;gap:14px"><h2 class="h3">Рефералы</h2>
+      <p class="muted" style="margin:0">Друзья, которые укажут ваш код при регистрации, закрепятся за вами. Размер доли с комиссии объявим до запуска программы.</p>
+      <div class="fld"><span class="lbl">Ваш код</span><div style="display:flex;gap:8px"><input class="inp num" readonly value="${esc(code)}"><button type="button" class="btn secondary" data-copy="${esc(code)}">Скопировать</button></div></div>
+      <div class="fld"><span class="lbl">Ссылка-приглашение</span><div style="display:flex;gap:8px"><input class="inp" readonly value="${esc(link)}"><button type="button" class="btn secondary" data-copy="${esc(link)}">Скопировать</button></div></div>
+      <div class="cta"><a class="btn primary" href="https://t.me/share/url?url=${encodeURIComponent(link)}&text=${encodeURIComponent("Зарабатываю на роликах в CLIPME — регистрируйся по моей ссылке")}" target="_blank" rel="noopener">Поделиться в Telegram</a></div></div>`;
+  }
+  root.innerHTML=`<div class="page-head"><p class="caption eyebrow">Личный кабинет</p><h1 class="h2">Настройки аккаунта</h1></div><div class="acct">${side}<div class="acct-main">${main}</div></div>`;
+  root.querySelector(".acct-nav").onclick=e=>{ const b=e.target.closest("[data-acct]"); if(!b) return; S.acctTab=b.dataset.acct; renderCabinet(); };
+  root.querySelectorAll("[data-copy]").forEach(b=>b.onclick=()=>navigator.clipboard?.writeText(b.dataset.copy).then(()=>toast("Скопировано"),()=>toast("Не удалось скопировать")));
+  $("acctOut")?.addEventListener("click",()=>{ if(!confirm("Выйти? Профиль будет удалён из этого браузера. Заявка в боте останется.")) return;
+    try{ localStorage.removeItem(LP_KEY); }catch{} S.member=null; S.local=false; S.review=null; S.acctTab="main"; renderShell(); location.hash="#home"; });
+  if(tab==="main"){ $("editProfile").onclick=()=>{ S.editing=true; location.hash="#join"; };
+    root.querySelector("[data-edit]")?.addEventListener("click",()=>{ S.editing=true; });
+    if(!brand) bindSubForm(st); else if(!S.local) bindReqForm(); }
+  if(tab==="notify") root.querySelectorAll("[data-nf]").forEach(i=>i.onchange=()=>{ const nf={}; root.querySelectorAll("[data-nf]").forEach(x=>nf[x.dataset.nf]=x.checked); try{ localStorage.setItem(NOTIFY_KEY,JSON.stringify(nf)); }catch{} toast("Сохранено"); });
+  if(tab==="balance"){ root.querySelector(".tabs-line").onclick=e=>{ const b=e.target.closest("[data-ops]"); if(!b) return; S.opsTab=b.dataset.ops; renderCabinet(); };
+    root.querySelectorAll("[data-payout]").forEach(b=>b.onclick=()=>{ const bal=balance(); openBot(`💸 Заявка на вывод\nID: ${id}\nСпособ: ${b.dataset.payout==="card"?"карта/СБП":"самозанятый/ИП"}\nДоступно: ${rub(bal.available)}, в холде: ${rub(bal.hold)}`); }); }
 }
 function subFormInner(st){
   const open = S.campaigns.filter(c=>c.status!=="closed");
@@ -2452,12 +2656,12 @@ function rerenderCabinetSoon(){ clearTimeout(cabTimer); cabTimer=setTimeout(()=>
 async function boot(){
   route();
   const use = window.claude?.use;
-  if(!use){ S.ready=true; S.campLoaded=true; rerender(); route(); return; }
+  if(!use){ loadLocalProfile(); S.ready=true; S.campLoaded=true; rerender(); route(); return; }
   const timeout = setTimeout(()=>{ if(!S.ready){ S.ready=true; S.offline=!!S.db; S.campLoaded=true; rerender(); route(); } },10000);
   const [db,user] = await Promise.all([use("db").catch(()=>null), use("user").catch(()=>null)]);
   S.db=db; S.user=user;
   if(user){ try{ S.uid=await user.id(); }catch{} try{ S.admin=await user.canEdit(); }catch{} }
-  if(!db){ clearTimeout(timeout); S.ready=true; S.campLoaded=true; rerender(); route(); return; }
+  if(!db){ loadLocalProfile(); clearTimeout(timeout); S.ready=true; S.campLoaded=true; rerender(); route(); return; }
 
   db.collection("campaigns").onSnapshot(snap=>{
     S.campaigns=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
