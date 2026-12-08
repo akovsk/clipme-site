@@ -2032,6 +2032,12 @@ $("campGrid").addEventListener("click",e=>{const a=e.target.closest("[data-camp]
 
 /* ================= router ================= */
 const VIEWS = ["home","campaigns","market","brands","pricing","faq","join","cabinet","admin","report","docs","community","learn","messages","about","purchases"];
+/* opened as a Telegram mini app (bot menu button): full height, dark header, clean URL */
+if(/tgWebApp/.test(location.hash+location.search)){
+  const tg=document.createElement("script"); tg.src="https://telegram.org/js/telegram-web-app.js";
+  tg.onload=()=>{ try{ const W=Telegram.WebApp; W.ready(); W.expand(); W.setHeaderColor("#111114"); W.setBackgroundColor("#0A0A0A"); }catch(e){} if(/tgWebApp/.test(location.hash)) history.replaceState(null,"",location.pathname+location.search.replace(/[?&]tgWebApp[^&]*/g,"")+"#home"); };
+  document.head.appendChild(tg);
+}
 function route(){
   let v = (location.hash||"#home").slice(1);
   if(!VIEWS.includes(v)) v="home";
