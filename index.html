@@ -474,6 +474,27 @@ textarea.inp{min-height:96px;resize:vertical}
 .agree{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--text-2);cursor:pointer}
 .agree input{margin-top:4px;width:17px;height:17px;accent-color:var(--mint);flex:none}
 .agree.bad{color:var(--danger)}
+.g5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.earn{display:grid;gap:10px;align-content:start}
+.earn .em{font-size:28px;line-height:1}
+.earn .sum{font:800 clamp(28px,3vw,38px)/1 var(--font-display);color:var(--pos)}
+.earn .calc-line{color:var(--text-2);font-size:14px}
+.v7{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;align-items:end;height:64px;margin-top:6px}
+.v7 i{display:block;border-radius:4px 4px 2px 2px;background:var(--surface-3);min-height:3px}
+.v7 i.on{background:var(--pos)}
+.v7 i.now{outline:1px solid var(--pos)}
+.v7-days{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;font-size:11px;color:var(--text-3);text-align:center}
+.sub-card{display:grid;gap:10px;padding:14px;border-radius:14px;border:1px solid var(--border);background:var(--surface-2)}
+.sub-pay{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.sub-pay b{font:800 22px var(--font-display);color:var(--pos)}
+.proof{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.proof label{display:grid;gap:4px;padding:10px;border-radius:12px;border:1px dashed var(--border-strong);cursor:pointer;font-size:13px;color:var(--text-2)}
+.proof label b{color:var(--text);font-size:14px}
+.proof input{position:absolute;opacity:0;width:1px;height:1px}
+.proof label.ok{border-style:solid;border-color:var(--pos)}
+@media (max-width:1100px){.g5{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:860px){.g5{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.g5,.proof{grid-template-columns:1fr}}
 .wz-steps{display:flex;gap:6px}
 .wz-steps i{height:4px;flex:1;border-radius:4px;background:var(--surface-3);transition:background .2s}
 .wz-steps i.on{background:var(--mint)}
@@ -1364,6 +1385,16 @@ h1,h2,h3,.h1,.h2,.h3{font-family:var(--font-display);letter-spacing:-.015em}
     <ul class="grid g3" id="payoutList" style="margin-top:30px"></ul>
   </section>
 
+  <section aria-labelledby="payrules-title">
+    <div class="sec-head"><p class="caption eyebrow">Правила</p><h2 class="h2" id="payrules-title">Как работают выплаты</h2></div>
+    <ul class="grid g5" id="payRules" style="margin-top:30px"></ul>
+  </section>
+
+  <section aria-labelledby="earn-title">
+    <div class="sec-head"><p class="caption eyebrow">Примеры</p><h2 class="h2" id="earn-title">Примеры заработка</h2><p class="muted">Расчёт по ставкам, не реальные выплаты</p></div>
+    <ul class="grid g3" id="earnList" style="margin-top:30px"></ul>
+  </section>
+
   <section aria-labelledby="brands-home">
     <div class="panel lg" style="position:relative;overflow:hidden">
       <div class="grid" style="gap:36px;justify-items:center;text-align:center">
@@ -1484,6 +1515,7 @@ h1,h2,h3,.h1,.h2,.h3{font-family:var(--font-display);letter-spacing:-.015em}
         <li><svg class="i" style="color:var(--danger)"><use href="#i-x"/></svg>Ролик удалён или скрыт раньше конца кампании</li>
       </ul></div>
     </div>
+    <div class="panel" style="margin-top:14px;text-align:left"><h3 class="h3">Как считаем выплату</h3><ul class="checks" id="reqPayRules" style="margin-top:14px;justify-items:start"></ul></div>
   </section>
 
   <section aria-labelledby="report-cta">
@@ -1744,7 +1776,8 @@ h1,h2,h3,.h1,.h2,.h3{font-family:var(--font-display);letter-spacing:-.015em}
     <h3>Участие</h3><ol><li>Участвовать могут лица старше 18 лет, подтвердившие свой аккаунт.</li><li>Один ролик засчитывается в одной кампании.</li></ol>
     <h3>Ролик принимается, если</h3><ol><li>Он выполнен по требованиям кампании и опубликован с подтверждённого аккаунта.</li><li>В нём есть пометка «Реклама», название рекламодателя и erid.</li><li>Ролик остаётся в открытом доступе до конца кампании.</li></ol>
     <h3>Не засчитывается</h3><ol><li>Накрутка просмотров, покупка трафика, ботофермы.</li><li>Чужой контент и нарушение авторских прав.</li><li>Запрещённые законом темы и реклама без маркировки.</li></ol>
-    <h3>Выплаты</h3><ol><li>Начисление 7 дней находится в холде для проверки.</li><li>Минимальная сумма вывода — 500 ₽, лимит в бете — 15 000 ₽ в сутки.</li><li>Выплаты физическим лицам — как самозанятым или по договору ГПХ [уточнить схему].</li></ol>
+    <h3>Как растёт выплата</h3><ol id="docPayRules"></ol>
+    <h3>Выплаты</h3><ol><li>Начисление 7 дней находится в холде для проверки. Досрочный вывод — по правилам выше.</li><li>Минимальная сумма вывода — 500 ₽, лимит в бете — 15 000 ₽ в сутки.</li><li>Выплаты физическим лицам — как самозанятым или по договору ГПХ [уточнить схему].</li></ol>
   </article>
   <article class="doc-pane" id="doc-labeling">
     <h2 class="h3">Как маркируется реклама в роликах</h2>
@@ -1839,7 +1872,7 @@ h1,h2,h3,.h1,.h2,.h3{font-family:var(--font-display);letter-spacing:-.015em}
 
 <script>
 /* ================= Settings (beta) ================= */
-const SETTINGS = { feeBps:1500, holdDays:7, minPayout:500, dailyLimit:15000, maxBudget:300000, maxSubsPerDay:10 };
+const SETTINGS = { feeBps:1500, holdDays:7, minPayout:500, dailyLimit:15000, maxBudget:300000, maxSubsPerDay:10, submitWindowMin:60, earlyPayout:true };
 /* ================= ВПИСАТЬ =================
    Реальные данные для сайта. Пустая строка — строка на сайте скрыта или показан нейтральный текст.
    Заполните и закоммитьте — всё подставится само. */
@@ -1901,10 +1934,27 @@ const FEATURES = [
 const rub = n => Math.round(n).toLocaleString("ru-RU") + " ₽";
 const plural = (n,f)=>{const a=Math.abs(n)%100,b=a%10;return f[a>10&&a<20?2:b===1?0:b>=2&&b<=4?1:2]};
 const holdText = `${SETTINGS.holdDays} ${plural(SETTINGS.holdDays,["день","дня","дней"])}`;
+const holdDaysWord = () => `${SETTINGS.holdDays} ${plural(SETTINGS.holdDays,["день","дня","дней"])}`.replace(/^7 дней$/,"Все 7 дней");
+const minutesText = n => `${n} ${plural(n,["минуту","минуты","минут"])}`;
+/* Payout rules: one source for the home page, #brands, #docs and FAQ. */
+const PAY_RULES = () => [
+  ["i-chart", `Выплата растёт ${holdText}`, `Считаем просмотры все ${holdText}. Ролик залетел позже — тоже засчитаем.`],
+  ...(SETTINGS.earlyPayout ? [["i-wallet", "Досрочный вывод", `Набрали ${rub(SETTINGS.minPayout)} — выводите, не дожидаясь ${holdText}.`]] : []),
+  ["i-shield", "Начисленное не уменьшается", "Сумма закрепляется за вами."],
+  ["i-hour", `Ссылка за ${minutesText(SETTINGS.submitWindowMin)}`, `Отправьте ссылку в течение ${minutesText(SETTINGS.submitWindowMin)} после публикации.`],
+  ["i-badge", "Подтверждение", "Скрин аналитики и запись экрана — для выплаты."]
+];
+/* Calculator niche rates, ₽ per 1 000 views (also used by the earnings examples). */
+const NICHES = [["Развлечения",50],["Гейминг",70],["Лайфстайл",90],["Бизнес и финансы",140]];
+/* Earnings examples: computed from the calculator's niche rates, never typed by hand. */
+const EARN_EXAMPLES = [["🌱","Новичок",5,5000,"Лайфстайл",["ролик","ролика","роликов"]],["✂️","Нарезчик",20,10000,"Развлечения",["клип","клипа","клипов"]],["🔥","Один залетел",1,300000,"Бизнес и финансы",["ролик","ролика","роликов"]]];
 const FAQ = [
   ["Где можно публиковать ролики?","В TikTok, YouTube Shorts, Instagram Reels и VK Клипах. Конкретная кампания может ограничить список платформ, это видно в её условиях."],
   ["Как считаются просмотры?","Через официальные API платформ. Для TikTok и Instagram нужно подключить свой аккаунт, иначе платформа не отдаёт статистику. Во время беты каждый ролик дополнительно проверяет модератор."],
-  ["Когда деньги можно вывести?",`Каждое начисление ${holdText} находится в холде, чтобы успеть выявить накрутку. После этого сумма становится доступной. Минимальный вывод ${rub(SETTINGS.minPayout)}.`],
+  ["Когда деньги можно вывести?",`Каждое начисление ${holdText} находится в холде, чтобы успеть выявить накрутку. После этого сумма становится доступной. Минимальный вывод ${rub(SETTINGS.minPayout)}.${SETTINGS.earlyPayout?` Не хотите ждать — выводите досрочно, как только наберётся ${rub(SETTINGS.minPayout)}.`:""}`],
+  ["Сколько дней растёт выплата?",`${holdDaysWord()} после публикации считаем просмотры ролика. Если он залетел позже, эти просмотры тоже засчитаем. Начисленное не уменьшается.`],
+  ["Можно вывести деньги раньше?", SETTINGS.earlyPayout ? `Да. Как только на балансе ${rub(SETTINGS.minPayout)}, нажмите «Вывести досрочно» в кабинете — ждать ${holdText} не нужно.` : `Нет, после ${holdText} холда.`],
+  ["Что нужно для выплаты?",`Ссылка на ролик в течение ${SETTINGS.submitWindowMin} минут после публикации, скрин аналитики и запись экрана со статистикой. Так мы отсекаем накрутки и старые ролики.`],
   ["Как получить деньги?",`${INFO.payoutMethods || "Способ вывода объявим до запуска беты"}. ${INFO.selfEmployed ? INFO.selfEmployed+". " : ""}Каждое начисление ${holdText} в холде, вывод от ${rub(SETTINGS.minPayout)}. Если ролик принят, просмотры оплатим, даже если бюджет кампании закончится.`],
   ["Можно ли нарезать чужой контент?","Да, если это исходник из задания: на него у бренда есть права. Сам по себе перезалив чужих роликов не засчитывается."],
   ["Можно ли отправить один ролик в несколько кампаний?","Нет. Одно видео засчитывается в одной кампании. Система узнаёт ролик по его идентификатору на платформе, даже если ссылки отличаются."],
@@ -1971,6 +2021,11 @@ $("payoutList").innerHTML = [
   ["i-receipt", "Налоги", INFO.selfEmployed || "Условия для самозанятых объявим до запуска"],
   ["i-hour", "Холд " + holdText, "Вывод от " + rub(SETTINGS.minPayout)]
 ].map(([ic,t,d])=>`<li class="panel feat"><span class="ic">${icon(ic)}</span><h3>${esc(t)}</h3><p>${esc(d)}</p></li>`).join("");
+$("payRules").innerHTML = PAY_RULES().map(([ic,t,d])=>`<li class="panel feat"><span class="ic">${icon(ic)}</span><h3>${esc(t)}</h3><p>${esc(d)}</p></li>`).join("");
+$("reqPayRules").innerHTML = PAY_RULES().map(([ic,t,d])=>`<li><svg class="i"><use href="#i-check"/></svg><span><b style="color:var(--text)">${esc(t)}.</b> ${esc(d)}</span></li>`).join("");
+($("docPayRules")||$("docsTpl")?.content.querySelector("#docPayRules")||{}).innerHTML = PAY_RULES().map(([ic,t,d])=>`<li><b>${esc(t)}.</b> ${esc(d)}</li>`).join("");
+$("earnList").innerHTML = EARN_EXAMPLES.map(([em,t,n,v,niche,w])=>{ const rate=(NICHES.find(x=>x[0]===niche)||[0,0])[1], sum=n*v/1000*rate;
+  return `<li class="panel earn"><span class="em" aria-hidden="true">${em}</span><h3 class="h3">${esc(t)}</h3><p class="calc-line">${n} ${plural(n,w)} × ${v.toLocaleString("ru-RU")} просмотров<br>${esc(niche)} · ${rub(rate)} за 1 000</p><b class="sum num">${rub(sum)}</b></li>`; }).join("");
 if(INFO.accountsPerCreator) $("statSubs").textContent = `в сутки · до ${INFO.accountsPerCreator} аккаунтов`;
 $("priceRows").innerHTML = [
   ["Комиссия платформы",SETTINGS.feeBps/100+" %","с бюджета кампании, платит бренд; видна до оплаты"],
@@ -2016,7 +2071,6 @@ renderMarket();
    Brand pays that amount plus the platform fee on top (feeBps of budget).
    Rates per niche are the beta reference rates, ₽ per 1 000 verified views.
    Slider is logarithmic: 0…1000 → 1 000…10 000 000 views, rounded to 2 significant digits. */
-const NICHES = [["Развлечения",50],["Гейминг",70],["Лайфстайл",90],["Бизнес и финансы",140]];
 let hcRate = 120; /* single calculator rate, ₽ per 1 000 views */
 function viewsFromSlider(t){ const v=10000*Math.pow(10,3*t/1000); const p=Math.pow(10,Math.max(0,Math.floor(Math.log10(v))-1)); return Math.round(v/p)*p; }
 function calcCreator(){
@@ -2449,7 +2503,21 @@ function renderCabinet(){
     try{ localStorage.removeItem(LP_KEY); }catch{} S.member=null; S.local=false; S.review=null; S.acctTab="main"; renderShell(); location.hash="#home"; });
   if(tab==="main"){ $("editProfile").onclick=()=>{ S.editing=true; location.hash="#join"; };
     root.querySelector("[data-edit]")?.addEventListener("click",()=>{ S.editing=true; });
-    if(!brand) bindSubForm(st); else if(!S.local) bindReqForm(); }
+    if(!brand) bindSubForm(st); else if(!S.local) bindReqForm();
+    root.querySelectorAll("[data-proof]").forEach(i=>i.onchange=()=>{ const f=i.files[0], l=i.closest("label"); if(!f) return;
+      if(f.size>(i.dataset.proof==="rec"?200e6:15e6)) { toast("Файл слишком большой"); i.value=""; return; }
+      l.classList.add("ok"); l.querySelector("[data-name]").textContent=f.name; });
+    root.querySelectorAll("[data-proof-send]").forEach(b=>b.onclick=()=>{ const sub=S.subs.find(x=>x.id===b.dataset.proofSend)||{};
+      openBot(`📎 Подтверждение для выплаты
+ID: ${id}
+Ролик: ${sub.url||""}
+Прикрепляю скрин аналитики и запись экрана ↓`);
+      toast("Прикрепите оба файла в чате с ботом"); });
+    root.querySelectorAll("[data-early]").forEach(b=>b.onclick=()=>{ const bal=balance(), sub=S.subs.find(x=>x.id===b.dataset.early)||{};
+      openBot(`⚡ Досрочный вывод
+ID: ${id}
+Ролик: ${sub.url||""}
+Начислено: ${rub(bal.available+bal.hold)}`); }); }
   if(tab==="notify") root.querySelectorAll("[data-nf]").forEach(i=>i.onchange=()=>{ const nf={}; root.querySelectorAll("[data-nf]").forEach(x=>nf[x.dataset.nf]=x.checked); try{ localStorage.setItem(NOTIFY_KEY,JSON.stringify(nf)); }catch{} toast("Сохранено"); });
   if(tab==="balance"){ root.querySelector(".tabs-line").onclick=e=>{ const b=e.target.closest("[data-ops]"); if(!b) return; S.opsTab=b.dataset.ops; renderCabinet(); };
     root.querySelectorAll("[data-payout]").forEach(b=>b.onclick=()=>{ const bal=balance(); openBot(`💸 Заявка на вывод\nID: ${id}\nСпособ: ${b.dataset.payout==="card"?"карта/СБП":"самозанятый/ИП"}\nДоступно: ${rub(bal.available)}, в холде: ${rub(bal.hold)}`); }); }
@@ -2461,14 +2529,31 @@ function subFormInner(st){
   const pre=S.preCamp; S.preCamp=null;
   return `<div class="fld"><label for="sbCamp">Кампания</label><select class="inp" id="sbCamp">${open.map(c=>`<option value="${esc(c.id)}"${c.id===pre?" selected":""}>${esc(c.title)} · ${rub(c.rate)} / 1K</option>`).join("")}</select></div>
     <div class="fld"><label for="sbUrl">Ссылка на опубликованный ролик</label><input class="inp" id="sbUrl" inputmode="url" placeholder="https://www.tiktok.com/@you/video/…"><p class="err"></p><span class="hint" id="sbPf"></span></div>
+    <p class="hint" style="margin:0">Отправьте ссылку в течение ${minutesText(SETTINGS.submitWindowMin)} после публикации.</p>
     <button class="btn primary" type="submit">Отправить на проверку</button><p class="err" id="sbErr"></p>`;
 }
 function subsList(){
   if(!S.subs.length) return `<div class="empty"><span class="ic">${icon("i-play")}</span>Вы ещё не отправляли роликов.</div>`;
-  const rs=S.review?.subs||{};
+  const rs=S.review?.subs||{}, bal=balance(), canEarly = SETTINGS.earlyPayout && bal.available+bal.hold >= SETTINGS.minPayout;
   return S.subs.map(s=>{ const r=rs[s.id]||{}; const status=r.status||"review";
-    const extra = r.status==="approved" ? `${(+r.views||0).toLocaleString("ru-RU")} просм. · ${rub(+r.earned||0)}` : r.status==="rejected" && r.reason ? esc(r.reason) : `отправлен ${esc(fmtTs(s.createdAt))}`;
-    return `<div class="item"><span class="pfs"><span>${esc(PF[s.platform]?.short||"?")}</span></span><div class="grow"><b>${esc(s.campaignTitle)}</b><small>${extra}</small><small><a class="link" href="${safeHref(s.url)}" target="_blank" rel="noopener noreferrer">Открыть ролик</a></small></div>${chip(status)}</div>`; }).join("");
+    const camp=S.campaigns.find(c=>c.id===s.campaignId)||{}, rate=+(r.rate||camp.rate||0);
+    const daily=(Array.isArray(r.daily)?r.daily:[]).slice(0,SETTINGS.holdDays).map(x=>+x||0);   // views by day since publication
+    const views=+r.views||daily.reduce((a,x)=>a+x,0), pay=+r.earned||Math.round(views/1000*rate);
+    const day=Math.min(SETTINGS.holdDays, Math.max(1, Math.floor((Date.now()-(s.createdAt||Date.now()))/864e5)+1)), max=Math.max(1,...daily);
+    const bars=Array.from({length:SETTINGS.holdDays},(_,i)=>`<i class="${i<daily.length&&daily[i]?"on":""}${i===day-1?" now":""}" style="height:${Math.max(4,Math.round((daily[i]||0)/max*100))}%" title="День ${i+1}: ${(daily[i]||0).toLocaleString("ru-RU")} просм."></i>`).join("");
+    const extra = r.status==="rejected" && r.reason ? esc(r.reason) : `отправлен ${esc(fmtTs(s.createdAt))}`;
+    const proof=r.proof||{};
+    return `<div class="sub-card"><div class="item" style="padding:0;border:0"><span class="pfs"><span>${esc(PF[s.platform]?.short||"?")}</span></span><div class="grow"><b>${esc(s.campaignTitle)}</b><small>${extra}</small><small><a class="link" href="${safeHref(s.url)}" target="_blank" rel="noopener noreferrer">Открыть ролик</a></small></div>${chip(status)}</div>
+      <div><div class="v7" aria-label="Просмотры за ${holdText}">${bars}</div><div class="v7-days">${Array.from({length:SETTINGS.holdDays},(_,i)=>`<span>${i+1}</span>`).join("")}</div>
+        <small class="dim">${daily.length?`День ${day} из ${SETTINGS.holdDays} · ${views.toLocaleString("ru-RU")} просмотров`:"График появится после первой проверки просмотров"}</small></div>
+      <div class="sub-pay"><span class="muted">Текущая выплата</span><b class="num">${rub(pay)}</b></div>
+      <div class="proof">
+        <label class="${proof.shot?"ok":""}"><input type="file" accept="image/*" data-proof="shot" data-sub="${esc(s.id)}"><b>${proof.shot?"✓ ":""}Скрин аналитики</b><span data-name>${proof.shot?"получен":"PNG или JPG"}</span></label>
+        <label class="${proof.rec?"ok":""}"><input type="file" accept="video/*" data-proof="rec" data-sub="${esc(s.id)}"><b>${proof.rec?"✓ ":""}Запись экрана</b><span data-name>${proof.rec?"получена":"Видео со статистикой"}</span></label>
+      </div>
+      <div class="actions"><button type="button" class="btn secondary sm" data-proof-send="${esc(s.id)}">Отправить подтверждение</button>
+        ${SETTINGS.earlyPayout?`<button type="button" class="btn primary sm" data-early="${esc(s.id)}"${canEarly?"":" disabled"} title="${canEarly?"":"Доступно от "+rub(SETTINGS.minPayout)}">Вывести досрочно</button>`:""}</div>
+    </div>`; }).join("");
 }
 function reqsList(){
   if(!S.reqs.length) return `<div class="empty"><span class="ic">${icon("i-brief")}</span>Заявок на кампании пока нет. Опишите первую, и мы свяжемся для оплаты.</div>`;
