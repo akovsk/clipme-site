@@ -2,6 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; media-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>CLIPME</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 36 36%22%3E%3Cdefs%3E%3ClinearGradient id=%22f%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%23ffe680%22/%3E%3Cstop offset=%22.45%22 stop-color=%22%23f5b800%22/%3E%3Cstop offset=%221%22 stop-color=%22%23c98f00%22/%3E%3C/linearGradient%3E%3ClinearGradient id=%22s%22 x1=%220%22 y1=%220%22 x2=%220%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%23a37400%22/%3E%3Cstop offset=%221%22 stop-color=%22%235c4100%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%2236%22 height=%2236%22 rx=%229%22 fill=%22%23111114%22/%3E%3Cpath d=%22M9.6 9.6C9.6 8 11.3 7.1 12.6 7.9l15.4 9.3c1.3.8 1.3 2.7 0 3.5l-15.4 9.3c-1.3.8-3-.1-3-1.7z%22 fill=%22url%28%23s%29%22/%3E%3Cpath d=%22M8.2 8.2C8.2 6.6 9.9 5.7 11.2 6.5l15.4 9.3c1.3.8 1.3 2.7 0 3.5l-15.4 9.3c-1.3.8-3-.1-3-1.7z%22 fill=%22url%28%23f%29%22/%3E%3Cpath d=%22M10.2 9.2c0-.8.9-1.3 1.6-.9l9.6 5.8c-3.8.4-7.8 2.3-11.2 5.3z%22 fill=%22%23fff%22 opacity=%22.4%22/%3E%3Cpath d=%22M11.3 23.3l4.2-4.2 2.6 2.6 4.6-4.6M19.3 17.1h3.4v3.4%22 fill=%22none%22 stroke=%22%23171200%22 stroke-width=%222.2%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E">
@@ -24,15 +25,13 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://akovsk.github.io/clipme-site/og.png">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<link rel="stylesheet" href="fonts/fonts.css">
 </head>
 <body>
 <title>CLIPME</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 36 36%22%3E%3Cdefs%3E%3ClinearGradient id=%22f%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%23ffe680%22/%3E%3Cstop offset=%22.45%22 stop-color=%22%23f5b800%22/%3E%3Cstop offset=%221%22 stop-color=%22%23c98f00%22/%3E%3C/linearGradient%3E%3ClinearGradient id=%22s%22 x1=%220%22 y1=%220%22 x2=%220%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%23a37400%22/%3E%3Cstop offset=%221%22 stop-color=%22%235c4100%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%2236%22 height=%2236%22 rx=%229%22 fill=%22%23111114%22/%3E%3Cpath d=%22M9.6 9.6C9.6 8 11.3 7.1 12.6 7.9l15.4 9.3c1.3.8 1.3 2.7 0 3.5l-15.4 9.3c-1.3.8-3-.1-3-1.7z%22 fill=%22url%28%23s%29%22/%3E%3Cpath d=%22M8.2 8.2C8.2 6.6 9.9 5.7 11.2 6.5l15.4 9.3c1.3.8 1.3 2.7 0 3.5l-15.4 9.3c-1.3.8-3-.1-3-1.7z%22 fill=%22url%28%23f%29%22/%3E%3Cpath d=%22M10.2 9.2c0-.8.9-1.3 1.6-.9l9.6 5.8c-3.8.4-7.8 2.3-11.2 5.3z%22 fill=%22%23fff%22 opacity=%22.4%22/%3E%3Cpath d=%22M11.3 23.3l4.2-4.2 2.6 2.6 4.6-4.6M19.3 17.1h3.4v3.4%22 fill=%22none%22 stroke=%22%23171200%22 stroke-width=%222.2%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E">
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Оплата за проверенные просмотры коротких видео и маркетплейс цифровых продуктов.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;600;700;800&family=Golos+Text:wght@400;500;600;700;800&family=Unbounded:wght@800&display=swap">
 <style>
 /* Layout: app shell — fixed sidebar (desktop) / sticky top bar (phone), hash-routed views in a 1180px column.
    Tokens follow the CLIPME brandbook «Ночной эфир»: dark-first, mint = money/action, violet = verification. */
@@ -1470,8 +1469,8 @@ h1,h2,h3,.h1,.h2,.h3{font-family:var(--font-display);letter-spacing:-.015em}
       <div id="briefOut" hidden style="display:grid;gap:12px">
         <label for="bfText" class="lbl" style="font-weight:700">Готовый бриф</label>
         <textarea class="inp" id="bfText" readonly style="min-height:240px;font-size:14px"></textarea>
-        <div class="actions" style="justify-content:center"><button class="btn secondary" type="button" id="bfCopy">Скопировать бриф</button><button class="btn primary" type="button" id="bfSend" hidden>Отправить в кабинет</button></div>
-        <p class="note" style="justify-content:center">Отправьте бриф на&nbsp;<b style="color:var(--text);user-select:all">support@clipme.ru</b>. Ответим с расчётом и сроками.</p>
+        <div class="actions" style="justify-content:center"><button class="btn primary" type="button" id="bfTg">Отправить в Telegram</button><button class="btn secondary" type="button" id="bfCopy">Скопировать бриф</button><button class="btn primary" type="button" id="bfSend" hidden>Отправить в кабинет</button></div>
+        <p class="note" style="justify-content:center">Нажмите «Отправить в Telegram» — бриф уйдёт нашему боту <a class="link" href="https://t.me/clipmepost_bot" target="_blank" rel="noopener">@clipmepost_bot</a>. Ответим с расчётом и сроками.</p>
       </div>
     </form>
   </section>
@@ -1495,7 +1494,7 @@ h1,h2,h3,.h1,.h2,.h3{font-family:var(--font-display);letter-spacing:-.015em}
     <div class="faq-side">
       <p class="caption eyebrow">FAQ</p>
       <h1 class="h1">Частые вопросы</h1>
-      <p class="muted">Не нашли ответ? Напишите на <b style="color:var(--text);user-select:all">support@clipme.ru</b></p>
+      <p class="muted">Не нашли ответ? Напишите боту <a class="link" href="https://t.me/clipmepost_bot" target="_blank" rel="noopener">@clipmepost_bot</a></p>
     </div>
     <div id="faqList"></div>
   </div>
@@ -1531,22 +1530,24 @@ h1,h2,h3,.h1,.h2,.h3{font-family:var(--font-display);letter-spacing:-.015em}
               <label><input type="checkbox" name="pf" value="reels"><span>Instagram Reels</span></label>
               <label><input type="checkbox" name="pf" value="vk"><span>VK Клипы</span></label>
             </div><p class="err" id="pfErr"></p></div>
-          <div class="fld"><label for="fLink"><span id="fLinkLbl">Ссылка на ваш аккаунт</span></label><input class="inp" id="fLink" name="link" inputmode="url" placeholder="https://www.tiktok.com/@nickname"><p class="err"></p></div>
+          <div class="fld"><label for="fLink"><span id="fLinkLbl">Ссылка на ваш аккаунт</span></label><input class="inp" id="fLink" name="link" inputmode="url" maxlength="200" placeholder="https://www.tiktok.com/@nickname"><p class="err"></p></div>
           <div class="row2">
             <div class="fld"><label for="fContact">Как с вами связаться <span class="hint">Telegram или почта</span></label><input class="inp" id="fContact" name="contact" maxlength="80" placeholder="@nickname"><p class="err"></p></div>
             <div class="fld"><label for="fInvite">Код приглашения <span class="hint">если есть</span></label><input class="inp" id="fInvite" name="invite" maxlength="24" placeholder="CLIP-XXXX" style="text-transform:uppercase"></div>
           </div>
           <div class="fld"><label for="fAbout"><span id="fAboutLbl">Пара слов о себе</span> <span class="hint">необязательно</span></label><textarea class="inp" id="fAbout" name="about" maxlength="500" placeholder="Ниша, аудитория, примеры роликов"></textarea></div>
           <label class="agree" id="agreeLbl"><input type="checkbox" id="fAgree" name="agree"><span>Принимаю <a href="#docs" class="link">пользовательское соглашение</a></span></label>
-          <label class="agree" id="agreeLbl2"><input type="checkbox" id="fAgree2" name="agreePd"><span>Согласен на <a href="#docs" class="link">обработку персональных данных</a> (152-ФЗ)</span></label>
+          <label class="agree" id="agreeLbl2"><input type="checkbox" id="fAgree2" name="agreePd"><span>Согласен на <a href="#docs" class="link">обработку персональных данных</a> (152-ФЗ). Анкета уходит в Telegram-бот CLIPME и используется только для ответа на заявку и проверки аккаунта.</span></label>
+          <input id="fWebsite" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
           <button class="btn primary" type="submit" id="joinSubmit">Отправить заявку</button>
           <p class="err" id="joinErr"></p>
         </form>
       </div>
       <div class="join-done" id="joinDone" hidden>
         <span class="big-ic"><svg class="i"><use href="#i-check"/></svg></span>
-        <h2 class="h2">Заявка принята</h2>
+        <h2 class="h2" id="joinDoneTitle">Заявка принята</h2>
         <p class="muted" id="joinDoneText">Мы проверим анкету и откроем доступ. Статус заявки виден в личном кабинете.</p>
+        <button class="btn primary" type="button" id="joinTg" hidden>Отправить в Telegram</button>
         <a class="btn primary" href="#home">На главную<svg class="i"><use href="#i-arrow"/></svg></a>
       </div>
     </div>
@@ -1731,7 +1732,7 @@ h1,h2,h3,.h1,.h2,.h3{font-family:var(--font-display);letter-spacing:-.015em}
 <!-- ================= MESSAGES ================= -->
 <div class="view" id="v-messages">
   <div class="page-head"><p class="caption eyebrow">Сообщения</p><h1 class="h1">Сообщения</h1><p class="lead">Переписка с брендами и поддержкой по вашим роликам и кампаниям.</p></div>
-  <div class="empty" style="margin-top:24px"><span class="ic"><svg class="i"><use href="#i-mail"/></svg></span>Сообщения появятся в рабочем пространстве после запуска. Пока пишите нам на&nbsp;<b style="color:var(--text);user-select:all">support@clipme.ru</b></div>
+  <div class="empty" style="margin-top:24px"><span class="ic"><svg class="i"><use href="#i-mail"/></svg></span>Сообщения появятся в рабочем пространстве после запуска. Пока пишите нашему боту&nbsp;<a class="link" href="https://t.me/clipmepost_bot" target="_blank" rel="noopener">@clipmepost_bot</a></div>
 </div>
 
 <!-- ================= ABOUT ================= -->
@@ -1743,7 +1744,7 @@ h1,h2,h3,.h1,.h2,.h3{font-family:var(--font-display);letter-spacing:-.015em}
     <div class="panel feat"><span class="ic"><svg class="i"><use href="#i-receipt"/></svg></span><h3>По закону</h3><p>Маркировка рекламы, договор-оферта и закрывающие документы.</p></div>
   </div>
   <div class="cta" style="margin-top:24px"><a class="btn secondary" href="#pricing">Тарифы и комиссии</a><a class="btn secondary" href="#brands">Брендам</a><a class="btn secondary" href="#docs">Документы</a></div>
-  <p class="muted" style="margin-top:18px">Связь: <b style="color:var(--text);user-select:all">support@clipme.ru</b></p>
+  <p class="muted" style="margin-top:18px">Связь: Telegram-бот <a class="link" href="https://t.me/clipmepost_bot" target="_blank" rel="noopener">@clipmepost_bot</a></p>
 </div>
 
 <!-- ================= PURCHASES ================= -->
@@ -1760,7 +1761,7 @@ h1,h2,h3,.h1,.h2,.h3{font-family:var(--font-display);letter-spacing:-.015em}
   </div>
   <div><h4>Продукт</h4><ul><li><a href="#campaigns">Задания</a></li><li><a href="#market">Маркетплейс</a></li><li><a href="#brands">Брендам</a></li><li><a href="#pricing">Тарифы и комиссии</a></li><li><a href="#report">Пример отчёта</a></li></ul></div>
   <div><h4>Аккаунт</h4><ul><li><a href="#join">Регистрация</a></li><li><a href="#cabinet">Личный кабинет</a></li><li><a href="#faq">Вопросы и ответы</a></li><li><a href="#docs">Документы</a></li></ul></div>
-  <div><h4>Поддержка</h4><ul><li><span style="user-select:all">support@clipme.ru</span></li><li><a href="https://t.me/ClipMe3" target="_blank" rel="noopener">Telegram-канал CLIPME</a></li></ul></div>
+  <div><h4>Поддержка</h4><ul><li><a href="https://t.me/clipmepost_bot" target="_blank" rel="noopener">Бот @clipmepost_bot</a></li><li><a href="https://t.me/ClipMe3" target="_blank" rel="noopener">Telegram-канал CLIPME</a></li></ul></div>
   <div class="copy"><span>© 2026 CLIPME</span><span>Закрытая бета. Регистрация по заявкам.</span></div>
 </footer>
 </main>
@@ -1769,16 +1770,6 @@ h1,h2,h3,.h1,.h2,.h3{font-family:var(--font-display);letter-spacing:-.015em}
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
-/* ================= Leads =================
-   Where the registration form and «Сообщить о запуске» send their data.
-   Empty for now: no receiver is connected yet. Put a URL here (Formspree, Apps Script, a Worker)
-   and every form posts JSON to it. Until then the data is NOT delivered anywhere. */
-const LEAD_ENDPOINT = "";
-async function sendLead(data){
-  if(!LEAD_ENDPOINT) return false;
-  try{ const r=await fetch(LEAD_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({...data,page:location.href,at:new Date().toISOString()})}); return r.ok; }
-  catch{ return false; }
-}
 /* ================= Settings (beta) ================= */
 const SETTINGS = { feeBps:1500, holdDays:7, minPayout:500, dailyLimit:15000, maxBudget:300000, maxSubsPerDay:10 };
 /* ================= ВПИСАТЬ =================
@@ -1878,7 +1869,18 @@ const chip = (s,label) => { const m = STATUS[s]||STATUS.review; return `<span cl
 const pfBadges = arr => `<span class="pfs">${(arr||[]).map(p=>`<span title="${esc(PF[p]?.label||p)}">${esc(PF[p]?.short||p)}</span>`).join("")}</span>`;
 function toast(msg){ const t=$("toast"); t.textContent=msg; t.classList.add("show"); clearTimeout(toast._t); toast._t=setTimeout(()=>t.classList.remove("show"),2600); }
 function detectPf(url){ for(const k in PF) if(PF[k].re.test(url)) return k; return null; }
-function isUrl(s){ try{ const u=new URL(s); return u.protocol==="https:"||u.protocol==="http:"; }catch{ return false; } }
+function isUrl(s){ try{ return new URL(s).protocol==="https:"; }catch{ return false; } }
+/* Links from users are clickable only if they are https: (blocks javascript: and data: links written to the base bypassing the form). */
+const safeHref = u => isUrl(u) ? esc(u) : "#";
+/* Applications go to the Telegram bot: the site prepares the text, the person sends it, the bot forwards it to the team. */
+const BOT = "clipmepost_bot";
+function openBot(text){
+  navigator.clipboard?.writeText(text).catch(()=>{});
+  const url = `https://t.me/${BOT}?text=${encodeURIComponent(text.slice(0,3500))}`;
+  const W = window.Telegram?.WebApp;
+  if(W?.initData && W.openTelegramLink){ try{ W.openTelegramLink(url); return; }catch{} }
+  window.open(url,"_blank","noopener");
+}
 
 /* ================= state ================= */
 const S = { db:null, user:null, uid:null, admin:false, ready:false, offline:false,
@@ -1927,12 +1929,9 @@ function openProduct(n){ const p=PRODUCTS[n]; const d=$("prodSheet");
     <span class="example-flag" style="position:static;justify-self:center">Пример товара</span><h2 class="h3">${esc(p.name)}</h2><p class="muted">${esc(p.desc)}</p>
     <div class="tiers">${p.tiers.map(([t,pr,d2])=>`<div class="tier"><b>${esc(t)}</b><span>${esc(d2)}</span><strong>${rub(pr)}</strong></div>`).join("")}</div>
     <p class="dim" style="font-size:13px">${esc(p.fmt)} · покупки откроются после беты</p>
-    <form class="notify" id="notifyForm" novalidate><input class="inp" id="nfTg" placeholder="@ваш_telegram" maxlength="40" aria-label="Ваш Telegram"><button class="btn primary" type="submit">Сообщить о запуске</button></form>
-    <p class="err" id="nfErr"></p>`;
-  $("notifyForm").addEventListener("submit",async ev=>{ ev.preventDefault(); const v=$("nfTg").value.trim();
-    if(!/^@?[A-Za-z0-9_]{5,32}$/.test(v)){ $("nfErr").textContent="Укажите ник в Telegram, например @clipme_fan"; return; }
-    await sendLead({type:"notify",product:p.name,telegram:v.startsWith("@")?v:"@"+v});
-    $("notifyForm").outerHTML='<p class="notify-ok">Сообщим о запуске в Telegram</p>'; $("nfErr").textContent=""; });
+    <div class="notify"><button class="btn primary" type="button" id="nfBtn">Сообщить о запуске в Telegram</button></div>
+    <p class="dim" style="font-size:13px">Откроется чат с ботом CLIPME — отправьте сообщение, и мы напишем, когда товар появится.</p>`;
+  $("nfBtn").addEventListener("click",()=>openBot(`🔔 Сообщите о запуске: ${p.name}`));
   d.hidden=false; document.body.style.overflow="hidden"; $("psClose").focus(); }
 function closeProduct(){ $("prodSheet").hidden=true; document.body.style.overflow=""; }
 $("mFilters").addEventListener("click",e=>{const b=e.target.closest("button"); if(!b) return; mcat=b.dataset.cat; renderMarket();});
@@ -2066,7 +2065,7 @@ $("campGrid").addEventListener("click",e=>{const a=e.target.closest("[data-camp]
 const VIEWS = ["home","campaigns","market","brands","pricing","faq","join","cabinet","admin","report","docs","community","learn","messages","about","purchases"];
 /* opened as a Telegram mini app (bot menu button): full height, dark header, clean URL */
 if(/tgWebApp/.test(location.hash+location.search)){
-  const tg=document.createElement("script"); tg.src="https://telegram.org/js/telegram-web-app.js";
+  const tg=document.createElement("script"); tg.src="js/telegram-web-app.js";
   tg.onload=()=>{ try{ const W=Telegram.WebApp; W.ready(); W.expand(); W.setHeaderColor("#111114"); W.setBackgroundColor("#0A0A0A"); }catch(e){} if(/tgWebApp/.test(location.hash)) history.replaceState(null,"",location.pathname+location.search.replace(/[?&]tgWebApp[^&]*/g,"")+"#home"); };
   document.head.appendChild(tg);
 }
@@ -2155,6 +2154,7 @@ function renderJoin(){
   $("joinSubmit").disabled = false;
 }
 const replyText = () => INFO.replyHours ? `Ответим в Telegram за ${INFO.replyHours} ${plural(+INFO.replyHours,["час","часа","часов"])}.` : "Ответим в Telegram или на почту из анкеты.";
+$("joinTg").addEventListener("click",()=>openBot(S.joinText||""));
 function fieldErr(input,msg){ input.classList.toggle("bad",!!msg); const e=input.parentElement.querySelector(".err"); if(e) e.textContent=msg||""; }
 $("joinForm").addEventListener("submit", async e=>{
   e.preventDefault();
@@ -2171,12 +2171,16 @@ $("joinForm").addEventListener("submit", async e=>{
   $("agreeLbl2").classList.toggle("bad",!$("fAgree2").checked); if(!$("fAgree2").checked) ok=false;
   if(!ok){ $("joinErr").textContent="Проверьте поля, отмеченные красным."; return; }
   $("joinErr").textContent="";
+  if($("fWebsite").value) return;  // honeypot: only bots fill the hidden field
+  if(Date.now()-(S.lastJoin||0) < 30000){ $("joinErr").textContent="Подождите полминуты перед повторной отправкой."; return; }
+  S.lastJoin=Date.now();
   if(!S.db||!S.uid){
-    const btn0=$("joinSubmit"); btn0.disabled=true; btn0.textContent="Отправляем…";
-    await sendLead({type:"registration",role,name,link,contact,invite:$("fInvite").value.trim().toUpperCase(),about:$("fAbout").value.trim(),platforms});
-    btn0.disabled=false; btn0.textContent="Отправить заявку";
-    $("joinMain").hidden=true; $("joinDone").hidden=false;
-    $("joinDoneText").textContent=replyText();
+    const invite=$("fInvite").value.trim().toUpperCase(), about=$("fAbout").value.trim();
+    S.joinText = ["📝 Заявка в CLIPME", `Роль: ${role==="brand"?"бренд":"креатор"}`, `Имя: ${name}`, `Платформы: ${platforms.map(x=>PF[x]?.label||x).join(", ")}`,
+      `Ссылка: ${link}`, `Контакт: ${contact}`, invite?`Код: ${invite}`:"", about?`О себе: ${about}`:""].filter(Boolean).join("\n");
+    $("joinMain").hidden=true; $("joinDone").hidden=false; $("joinTg").hidden=false;
+    $("joinDoneTitle").textContent="Анкета готова";
+    $("joinDoneText").textContent="Последний шаг: нажмите «Отправить в Telegram» и отправьте сообщение боту CLIPME. Текст анкеты уже вставлен и скопирован. "+replyText();
     return;
   }
   const btn=$("joinSubmit"); btn.disabled=true; btn.textContent="Отправляем…";
@@ -2189,7 +2193,7 @@ $("joinForm").addEventListener("submit", async e=>{
     else { $("joinMain").hidden=true; $("joinDone").hidden=false;
       $("joinDoneText").textContent = replyText() + (role==="brand" ? " Описать первую кампанию можно уже сейчас, в личном кабинете." : " Статус заявки виден в личном кабинете."); }
   }catch(err){
-    $("joinErr").textContent = err?.code==="quota_exceeded" ? "Набор участников на бету заполнен. Напишите на support@clipme.ru." : "Не удалось отправить заявку. Проверьте соединение и попробуйте ещё раз.";
+    $("joinErr").textContent = err?.code==="quota_exceeded" ? "Набор участников на бету заполнен. Напишите боту @clipmepost_bot." : "Не удалось отправить заявку. Проверьте соединение и попробуйте ещё раз.";
   }finally{ btn.disabled=false; btn.textContent = S.editing?"Сохранить":"Отправить заявку"; }
 });
 
@@ -2237,7 +2241,7 @@ function renderCabinet(){
   }
   html+=`<div class="panel" style="margin-top:14px;display:grid;gap:10px"><h2 class="h3">Анкета</h2>
     <dl style="display:grid;grid-template-columns:auto 1fr;gap:6px 18px;margin:0;font-size:14px">
-      <dt class="dim">Ссылка</dt><dd style="margin:0;overflow-wrap:anywhere"><a class="link" href="${esc(m.link)}" target="_blank" rel="noopener noreferrer">${esc(m.link)}</a></dd>
+      <dt class="dim">Ссылка</dt><dd style="margin:0;overflow-wrap:anywhere"><a class="link" href="${safeHref(m.link)}" target="_blank" rel="noopener noreferrer">${esc(m.link)}</a></dd>
       <dt class="dim">Контакт</dt><dd style="margin:0">${esc(m.contact)}</dd>
       ${m.invite?`<dt class="dim">Код</dt><dd style="margin:0" class="num">${esc(m.invite)}</dd>`:""}
       ${m.about?`<dt class="dim">О себе</dt><dd style="margin:0">${esc(m.about)}</dd>`:""}
@@ -2260,7 +2264,7 @@ function subsList(){
   const rs=S.review?.subs||{};
   return S.subs.map(s=>{ const r=rs[s.id]||{}; const status=r.status||"review";
     const extra = r.status==="approved" ? `${(+r.views||0).toLocaleString("ru-RU")} просм. · ${rub(+r.earned||0)}` : r.status==="rejected" && r.reason ? esc(r.reason) : `отправлен ${esc(fmtTs(s.createdAt))}`;
-    return `<div class="item"><span class="pfs"><span>${esc(PF[s.platform]?.short||"?")}</span></span><div class="grow"><b>${esc(s.campaignTitle)}</b><small>${extra}</small><small><a class="link" href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">Открыть ролик</a></small></div>${chip(status)}</div>`; }).join("");
+    return `<div class="item"><span class="pfs"><span>${esc(PF[s.platform]?.short||"?")}</span></span><div class="grow"><b>${esc(s.campaignTitle)}</b><small>${extra}</small><small><a class="link" href="${safeHref(s.url)}" target="_blank" rel="noopener noreferrer">Открыть ролик</a></small></div>${chip(status)}</div>`; }).join("");
 }
 function reqsList(){
   if(!S.reqs.length) return `<div class="empty"><span class="ic">${icon("i-brief")}</span>Заявок на кампании пока нет. Опишите первую, и мы свяжемся для оплаты.</div>`;
@@ -2344,12 +2348,12 @@ function renderAdmin(){
   const tot=pendM+pendS+pendR, nc=$("navAdminCount"); nc.hidden=!tot; nc.textContent=tot;
   $("tp-members").innerHTML = `<div class="actions"><button class="btn secondary sm" data-act="reload">Обновить</button></div>` + (S.adm.members.length ? S.adm.members.map(m=>{ const st=rv(m.id).status||"pending";
     return `<div class="admin-row"><div class="top"><span class="ava" style="background:${PALETTE[(m.name||"x").length%PALETTE.length]};width:38px;height:38px;font-size:14px">${esc((m.name||"?")[0].toUpperCase())}</span><div class="grow"><b>${esc(m.name)}</b> <span class="dim">· ${m.role==="brand"?"бренд":"креатор"}</span></div>${chip(st, st==="pending"?"Ждёт решения":undefined)}</div>
-      <dl><dt>Ссылка</dt><dd><a class="link" href="${esc(m.link)}" target="_blank" rel="noopener noreferrer">${esc(m.link)}</a></dd><dt>Контакт</dt><dd>${esc(m.contact)}</dd><dt>Платформы</dt><dd>${pfBadges(m.platforms)}</dd>${m.invite?`<dt>Код</dt><dd class="num">${esc(m.invite)}</dd>`:""}${m.about?`<dt>О себе</dt><dd>${esc(m.about)}</dd>`:""}<dt>Заявка</dt><dd>${esc(fmtTs(m.createdAt))}</dd></dl>
+      <dl><dt>Ссылка</dt><dd><a class="link" href="${safeHref(m.link)}" target="_blank" rel="noopener noreferrer">${esc(m.link)}</a></dd><dt>Контакт</dt><dd>${esc(m.contact)}</dd><dt>Платформы</dt><dd>${pfBadges(m.platforms)}</dd>${m.invite?`<dt>Код</dt><dd class="num">${esc(m.invite)}</dd>`:""}${m.about?`<dt>О себе</dt><dd>${esc(m.about)}</dd>`:""}<dt>Заявка</dt><dd>${esc(fmtTs(m.createdAt))}</dd></dl>
       <div class="actions"><button class="btn primary sm" data-act="m-ok" data-uid="${esc(m.id)}"${st==="approved"?" disabled":""}>Одобрить</button><button class="btn danger sm" data-act="m-no" data-uid="${esc(m.id)}"${st==="rejected"?" disabled":""}>Отклонить</button></div></div>`; }).join("")
     : `<div class="empty"><span class="ic">${icon("i-userplus")}</span>Заявок пока нет. Они появятся здесь, когда кто-то заполнит анкету.</div>`);
   $("tp-subs").innerHTML = S.adm.subs.length ? S.adm.subs.map(s=>{ const r=(rv(s.uid).subs||{})[s.id]||{}; const st=r.status||"review";
     return `<div class="admin-row"><div class="top"><span class="pfs"><span>${esc(PF[s.platform]?.short||"?")}</span></span><div class="grow"><b>${esc(s.campaignTitle)}</b><br><small class="dim">${esc(s.member.name)} · ${esc(fmtTs(s.createdAt))}</small></div>${chip(st)}</div>
-      <a class="link" href="${esc(s.url)}" target="_blank" rel="noopener noreferrer" style="overflow-wrap:anywhere;font-size:14px">${esc(s.url)}</a>
+      <a class="link" href="${safeHref(s.url)}" target="_blank" rel="noopener noreferrer" style="overflow-wrap:anywhere;font-size:14px">${esc(s.url)}</a>
       <div class="actions" style="align-items:end"><div class="fld" style="width:180px"><label for="v_${esc(s.id)}" style="font-size:13px">Проверенных просмотров</label><input class="inp num" id="v_${esc(s.id)}" type="number" min="0" step="100" value="${+r.views||""}" placeholder="0"></div>
         <button class="btn primary sm" data-act="s-ok" data-uid="${esc(s.uid)}" data-id="${esc(s.id)}">Засчитать</button><button class="btn danger sm" data-act="s-no" data-uid="${esc(s.uid)}" data-id="${esc(s.id)}">Отклонить</button></div></div>`; }).join("")
     : `<div class="empty"><span class="ic">${icon("i-play")}</span>Роликов на проверке нет.</div>`;
@@ -2427,6 +2431,7 @@ $("briefForm").addEventListener("submit",e=>{ e.preventDefault(); const v=briefV
   $("briefOut").hidden=false;
   $("bfSend").hidden=!(S.db&&S.uid&&S.member&&S.member.role==="brand");
   $("briefOut").scrollIntoView({behavior:"smooth",block:"nearest"}); });
+$("bfTg").addEventListener("click",()=>openBot("💼 Бриф для CLIPME\n\n"+$("bfText").value));
 $("bfCopy").addEventListener("click",()=>{ const t=$("bfText"); navigator.clipboard?.writeText(t.value).then(()=>toast("Бриф скопирован"),()=>{t.select();toast("Выделено — нажмите Ctrl+C");}) ?? (t.select(),toast("Выделено — нажмите Ctrl+C")); });
 $("bfSend").addEventListener("click",async()=>{ const v=briefValues(), b=$("bfSend"); b.disabled=true;
   try{ await S.db.doc("members/"+S.uid).collection("requests").add({title:`${v.company} — ${v.goal}`,rate:v.rate,budget:v.budget,platforms:[],brief:$("bfText").value,niche:v.niche,deadline:v.start,createdAt:Date.now()}); toast("Бриф отправлен в кабинет"); }
