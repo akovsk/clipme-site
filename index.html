@@ -1053,6 +1053,7 @@ h1,h2,h3,.h1,.h2,.h3{font-family:var(--font-display);letter-spacing:-.015em}
 .vc-side i:first-child{background:#ff4d6d;animation:vcLike 2.4s ease-in-out infinite}
 @keyframes vcLike{0%,70%,100%{transform:scale(1)}80%{transform:scale(1.5)}}
 .vc-views{position:absolute;left:6px;bottom:6px;font:800 9px var(--font-body);color:#fff;background:rgba(0,0,0,.55);padding:2px 6px;border-radius:6px}
+@media (max-width:560px){.cv-phone.vc .cv-cap{display:none}.cv-phone.vc .vc-scr{padding:14% 12% 30%}.vc-views{left:50%;transform:translateX(-50%);bottom:4px;font-size:7.5px;padding:1px 4px;white-space:nowrap}}
 .vc-notes{display:grid;gap:5px;width:100%}
 .vc-notes i{height:7px;border-radius:4px;background:rgba(255,255,255,.35);position:relative;padding-left:0}
 .vc-notes i.on{background:linear-gradient(90deg,var(--c) 0 14%,rgba(255,255,255,.7) 14% 100%)}
@@ -1798,10 +1799,11 @@ const PF = {
   vk:{label:"VK Клипы", short:"VK", re:/(vk\.com|vkvideo\.ru)/i}
 };
 const PALETTE = ["#f5b800","#a891ff","#4da3ff","#ffb020","#ff8fb1","#7ee0ff"];
+const inDays = n => new Date(Date.now()+n*864e5).toISOString().slice(0,10); /* example deadlines stay in the future */
 const EXAMPLE_CAMPAIGNS = [
-  {id:"ex1",title:"Обзор приложения для заметок",brand:"Пример бренда",niche:"Технологии",platforms:["tiktok","reels"],rate:150,budget:50000,spent:18500,deadline:"2026-12-20",art:"notes",color:"#4da3ff",desc:"Покажите, как вы ведёте заметки в приложении. 20–45 секунд, ссылка в описании."},
-  {id:"ex2",title:"Нарезки из подкаста",brand:"Пример бренда",niche:"Личный бренд",platforms:["shorts","vk"],rate:80,budget:20000,spent:17400,deadline:"2026-12-05",art:"pod",color:"#a891ff",desc:"Короткие нарезки лучших моментов выпуска с субтитрами."},
-  {id:"ex3",title:"Игровой клип с интеграцией",brand:"Пример бренда",niche:"Гейминг",platforms:["tiktok","shorts","reels"],rate:60,budget:30000,spent:0,deadline:"2027-01-15",art:"game",color:"#3ddc84",desc:"Игровой момент и упоминание бренда в первые 5 секунд."}
+  {id:"ex1",title:"Обзор приложения для заметок",brand:"Пример бренда",niche:"Технологии",platforms:["tiktok","vk"],rate:150,budget:50000,spent:18500,deadline:inDays(12),art:"notes",color:"#4da3ff",desc:"Покажите, как вы ведёте заметки в приложении. 20–45 секунд, ссылка в описании."},
+  {id:"ex2",title:"Нарезки из подкаста",brand:"Пример бренда",niche:"Личный бренд",platforms:["shorts","vk"],rate:80,budget:20000,spent:17400,deadline:inDays(4),art:"pod",color:"#a891ff",desc:"Короткие нарезки лучших моментов выпуска с субтитрами."},
+  {id:"ex3",title:"Игровой клип с интеграцией",brand:"Пример бренда",niche:"Гейминг",platforms:["tiktok","shorts","vk"],rate:60,budget:30000,spent:0,deadline:inDays(38),art:"game",color:"#3ddc84",desc:"Игровой момент и упоминание бренда в первые 5 секунд."}
 ];
 const PRODUCTS = [
   /* example catalogue written for CLIPME; every item is marked as an example in the UI */
@@ -1993,7 +1995,7 @@ function campCover(c, example, pct){
   }[c.art] || `<span class="vc-play"></span><i class="cv-cap">${esc((c.title||"").split(" ").slice(0,2).join(" ").toUpperCase())}</i>`;
   const pf = (c.platforms||[]).map(p=>PF_BADGE[p]).filter(Boolean).map(([t,bg,fg])=>`<b style="background:${bg};color:${fg}">${t}</b>`).join("");
   return `<div class="pcover camp" style="--c:${color}">${example?'<span class="pflag">Пример</span>':""}
-    <span class="cv-live${pct>=100?" off":""}"><i></i>${pct>=100?"Бюджет набран":"Набор открыт"}</span>
+    ${(()=>{const ended=c.deadline&&new Date(c.deadline+"T23:59:59")<new Date();const off=pct>=100||ended;return `<span class="cv-live${off?" off":""}"><i></i>${pct>=100?"Бюджет набран":ended?"Набор завершён":"Набор открыт"}</span>`;})()}
     <span class="cv-phone vc"><span class="vc-scr">${scene}</span><span class="vc-side"><i></i><i></i><i></i></span><span class="vc-views">${kfmt(views)} просм.</span></span>
     <span class="cv-rate"><b>${rub(c.rate)}</b><small>за 1 000<br>просмотров</small><span class="pfrow">${pf}</span></span>
   </div>`;
