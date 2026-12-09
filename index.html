@@ -259,6 +259,30 @@ section+section{margin-top:96px}
 .btn.cm-d{background:#0A0A0A;color:#fff;border:1px solid rgba(255,255,255,.22)}
 .btn.cm-d:hover{border-color:rgba(255,255,255,.45);background:#141417;transform:translateY(-1px)}
 .btn.cm-y svg.i,.btn.cm-d svg.i{width:18px;height:18px}
+.dm-cover img{width:100%;height:auto;border-radius:18px;display:block}
+.dm-head{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:-34px;padding:0 18px;position:relative}
+.dm-ava{width:84px;height:84px;border-radius:50%;background:#F5B800;color:#0A0A0A;display:grid;place-items:center;font:800 28px var(--font-display,inherit);border:4px solid #0A0A0A}
+.dm-who{display:grid;gap:2px;margin-top:30px}.dm-who h1{margin:0}
+.dm-stats{display:flex;gap:8px;flex-wrap:wrap;margin:30px 0 0 auto}
+.dm-chip{display:inline-flex;align-items:center;height:30px;padding:0 12px;border-radius:999px;background:var(--surface-2);border:1px solid var(--border-strong);font-size:13px;font-weight:700}
+.dm-chip.mint{background:rgba(52,211,153,.12);border-color:rgba(52,211,153,.5);color:#6ee7b7}
+.dm-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:22px 0 16px;border-bottom:1px solid var(--border-strong)}
+.dm-tabs button{height:44px;padding:0 16px;font-weight:700;color:var(--text-2);border-bottom:2px solid transparent;margin-bottom:-1px}
+.dm-tabs button.on{color:#F5B800;border-bottom-color:#F5B800}
+.dm-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:16px;text-align:left}
+.dm-kv{display:grid;gap:10px;margin-top:14px}.dm-kv div{display:flex;justify-content:space-between;gap:12px;padding:12px 14px;border-radius:12px;background:var(--surface-2)}
+.dm-kv span{color:var(--text-2)}.dm-kv b.y{color:#F5B800}.dm-kv b.neg{color:#ff8a8a}
+.dm-steps{margin:10px 0 0;padding-left:22px;display:grid;gap:10px}
+.dm-send{display:grid;gap:10px;align-content:start}.dm-lab{font-size:14px;color:var(--text-2)}
+.dm-send .input{height:48px;border-radius:10px;padding:0 14px;background:var(--surface-2);border:1px solid var(--border-strong);color:var(--text);width:100%}
+.dm-err{color:#ff8a8a;font-size:13px;margin:0}.dm-small{font-size:13px}
+.dm-calc{padding:14px;border-radius:12px;background:rgba(52,211,153,.08);border:1px solid rgba(52,211,153,.4);font-weight:700}
+.dm-calc b{color:#F5B800;font-size:22px}
+.dm-vid{width:100%;height:auto;border-radius:14px;display:block;margin:12px 0}
+.dm-tbl{width:100%;border-collapse:collapse;font-size:14px}.dm-tbl th,.dm-tbl td{padding:9px 6px;border-bottom:1px solid var(--border-strong);text-align:left}.dm-tbl th{color:var(--text-2);font-weight:600}
+.dm-feat{display:grid;grid-template-columns:minmax(0,320px) 1fr;gap:18px;align-items:center;margin-top:20px;padding:14px;border:1px solid rgba(245,184,0,.45);text-align:left}
+.dm-feat img{width:100%;height:auto;border-radius:12px;display:block}.dm-feat>div{display:grid;gap:8px;justify-items:start}
+@media (max-width:900px){.dm-grid,.dm-feat{grid-template-columns:1fr}.dm-stats{margin-left:0}.dm-head{margin-top:-24px}}
 .btn:disabled{opacity:.5;cursor:default;transform:none}
 .link{color:var(--mint);font-weight:700}
 .link:hover{text-decoration:underline}
@@ -1499,8 +1523,96 @@ h1,h2,h3,.h1,.h2,.h3{font-family:var(--font-display);letter-spacing:-.015em}
     <div class="filters" id="pfFilters" role="group" aria-label="Фильтр по платформе"></div>
     <span class="dim" id="campMeta" style="font-size:14px"></span>
   </div>
+  <a class="panel dm-feat" href="#dima"><img src="img/camp/dima.jpg" alt="" width="1200" height="630" loading="lazy"><div><span class="dm-chip mint">Открытое задание</span><h3 class="h3">Дима Масленников — нарезки видео</h3><p class="muted">TikTok · $1.00 за 1 000 просмотров · $5–$100 за видео</p><span class="btn cm-y">Открыть задание<svg class="i"><use href="#i-arrow"/></svg></span></div></a>
   <div id="campNote" style="margin-top:16px"></div>
   <div class="grid g3" id="campGrid" style="margin-top:22px"></div>
+</div>
+
+<!-- ================= TASK: Дима Масленников ================= -->
+<div class="view" id="v-dima">
+  <div class="dm-cover"><img src="img/camp/dima-cover.jpg" alt="Задание «Дима Масленников — нарезки видео»" width="1600" height="560"></div>
+  <div class="dm-head">
+    <div class="dm-ava" aria-hidden="true">ДМ</div>
+    <div class="dm-who"><h1 class="h2">Дима Масленников</h1><p class="muted">Нарезки видео!</p></div>
+    <div class="dm-stats"><span class="dm-chip mint">Новое задание</span><span class="dm-chip">TikTok</span><span class="dm-chip">С 09.12.2026</span></div>
+  </div>
+  <div class="dm-tabs" role="tablist">
+    <button role="tab" class="on" data-dm="rewards" aria-selected="true">Награды за контент</button>
+    <button role="tab" data-dm="how" aria-selected="false">Как заработать</button>
+    <button role="tab" data-dm="faq" aria-selected="false">Вопросы</button>
+  </div>
+  <section class="dm-pane on" id="dm-rewards">
+    <div class="dm-grid">
+      <div class="panel dm-terms">
+        <h2 class="h3">Нарезки видео Димы Масленникова</h2>
+        <p class="muted">Нарежьте яркие моменты из видео Димы Масленникова, опубликуйте клип в TikTok и получайте оплату за просмотры.</p>
+        <div class="dm-kv">
+          <div><span>Модель оплаты</span><b>CPV — за просмотры</b></div>
+          <div><span>Ставка</span><b class="y">$1.00 за 1 000 просмотров</b></div>
+          <div><span>Выплата за видео</span><b>$5.00 – $100.00</b></div>
+          <div><span>Штраф</span><b class="neg">Прошлые видео −50%</b></div>
+          <div><span>Платформа</span><b>TikTok</b></div>
+        </div>
+        <h3 class="h4" style="margin-top:18px">Подтвердите выполнение</h3>
+        <ol class="dm-steps">
+          <li><b>Опубликуйте видео</b> в TikTok.</li>
+          <li><b>Отправьте ссылку на видео</b> в течение 60 минут после публикации.</li>
+          <li><b>Следите, как растёт выплата</b> вместе с просмотрами.</li>
+          <li><b>Загрузите скриншот аналитики и запись экрана</b>, чтобы получить выплату.</li>
+        </ol>
+      </div>
+      <div class="panel dm-send">
+        <h3 class="h4">Отправить видео</h3>
+        <label class="dm-lab" for="dmLink">Ссылка на видео в TikTok</label>
+        <input id="dmLink" class="input" type="url" inputmode="url" placeholder="https://www.tiktok.com/@…/video/…" autocomplete="off">
+        <p class="dm-err" id="dmErr" hidden>Нужна ссылка на видео в TikTok.</p>
+        <a class="btn cm-y" id="dmSend" href="#" role="button">Отправить<svg class="i"><use href="#i-arrow"/></svg></a>
+        <p class="muted dm-small">Ссылка уйдёт в Telegram-бот CLIPME вместе с названием задания — останется нажать «Отправить». Скриншот аналитики и запись экрана пришлите в тот же чат.</p>
+        <h3 class="h4" style="margin-top:18px">Калькулятор</h3>
+        <label class="dm-lab" for="dmViews">Просмотров у клипа</label>
+        <input id="dmViews" class="input" type="number" min="0" step="1000" value="50000">
+        <div class="dm-calc" id="dmCalc"></div>
+      </div>
+    </div>
+  </section>
+  <section class="dm-pane" id="dm-how" hidden>
+    <div class="dm-grid">
+      <div class="panel">
+        <h2 class="h3">Как заработать с CLIPME</h2>
+        <ol class="dm-steps">
+          <li><b>Исходник.</b> Берёте видео Димы Масленникова.</li>
+          <li><b>CLIPME Нарезчик.</b> Длинное видео → вертикальные клипы 9:16; авторежим сам находит громкие моменты.</li>
+          <li><b>CLIPME Баннер 3D.</b> Объёмный анимированный баннер поверх клипа — сразу на пачку до 100 роликов.</li>
+          <li><b>TikTok.</b> Публикуете клип и в течение 60 минут отправляете ссылку.</li>
+          <li><b>Выплата.</b> $1 за каждую 1 000 просмотров, от $5 до $100 за видео.</li>
+        </ol>
+        <div class="cta" style="margin-top:14px"><a class="btn cm-y" href="https://t.me/clipmepost_bot?start=cutter" target="_blank" rel="noopener">Нарезчик — 1 299 ₽<svg class="i"><use href="#i-arrow"/></svg></a><a class="btn cm-d" href="https://t.me/clipmepost_bot?start=banner" target="_blank" rel="noopener">Баннер 3D — 1 299 ₽<svg class="i"><use href="#i-arrow"/></svg></a></div>
+      </div>
+      <div class="panel">
+        <h2 class="h3">Пример расчёта</h2>
+        <video src="img/camp/dima-scheme.mp4" poster="img/camp/dima-scheme.jpg" autoplay muted loop playsinline width="1080" height="1080" class="dm-vid"></video>
+        <table class="dm-tbl"><thead><tr><th>Просмотров у клипа</th><th>Выплата</th></tr></thead><tbody>
+          <tr><td>3 000</td><td>ниже минимума $5</td></tr>
+          <tr><td>5 000</td><td>$5</td></tr>
+          <tr><td>20 000</td><td>$20</td></tr>
+          <tr><td>50 000</td><td>$50</td></tr>
+          <tr><td>100 000 и больше</td><td>$100 — максимум за видео</td></tr>
+          <tr><td>10 клипов по 20 000</td><td>10 × $20 = $200</td></tr>
+        </tbody></table>
+        <p class="muted dm-small">Это расчёт по ставке задания, а не обещание: просмотры зависят от ролика и площадки. Для видео, опубликованных раньше, действует штраф −50%.</p>
+      </div>
+    </div>
+  </section>
+  <section class="dm-pane" id="dm-faq" hidden>
+    <div class="panel" style="display:grid;gap:14px">
+      <details class="q" open><summary><span class="qt">Какие видео можно резать?</span></summary><p class="a">Видео Димы Масленникова. Нарежьте яркий законченный момент и сделайте вертикальный клип для TikTok.</p></details>
+      <details class="q"><summary><span class="qt">Сколько я получу?</span></summary><p class="a">$1 за каждую 1 000 просмотров клипа. За одно видео — от $5 до $100.</p></details>
+      <details class="q"><summary><span class="qt">Что значит «Прошлые видео −50%»?</span></summary><p class="a">Для видео, опубликованных раньше, выплата уменьшается на 50%.</p></details>
+      <details class="q"><summary><span class="qt">Как подтвердить выполнение?</span></summary><p class="a">Отправьте ссылку в течение 60 минут после публикации, а для выплаты пришлите скриншот аналитики и запись экрана в Telegram-бот CLIPME.</p></details>
+      <details class="q"><summary><span class="qt">Нужны ли программы CLIPME?</span></summary><p class="a">Нет, но с ними быстрее: «CLIPME Нарезчик» режет длинное видео на клипы 9:16, «CLIPME Баннер 3D» добавляет анимированный баннер сразу на пачку роликов. Каждая — 1 299 ₽.</p></details>
+      <a class="btn cm-d" href="https://t.me/clipmepost_bot" target="_blank" rel="noopener">Задать вопрос в Telegram<svg class="i"><use href="#i-arrow"/></svg></a>
+    </div>
+  </section>
 </div>
 
 <!-- ================= MARKET ================= -->
@@ -2138,8 +2250,23 @@ function renderSoon(){ const g=$("soonGrid"); if(!g||g.dataset.done) return; g.d
     <div class="pcover"><img src="img/paid/${p.code}.jpg" alt="" loading="lazy" width="1200" height="630"></div>
     <div class="prod-body"><span class="tags"><span class="free-tag">Скоро</span></span><h3>${esc(p.name)}</h3><p>${esc(p.desc)}</p><div class="seller">${esc(p.fmt)}</div>
     <a class="btn secondary sm" href="${BOT_LINK("buy_"+p.code)}" target="_blank" rel="noopener">В лист ожидания</a></div></article>`).join(""); }
+/* task «Дима Масленников»: tabs, payout calculator, link → Telegram bot */
+function dimaCalc(){ const el=$("dmCalc"); if(!el) return; const v=Math.max(0,Number($("dmViews").value)||0); const usd=v/1000;
+  el.innerHTML = usd<5 ? `${v.toLocaleString("ru-RU")} просмотров → $${usd.toFixed(2)} — ниже минимальной выплаты $5. Нужно от 5 000 просмотров.`
+    : `${v.toLocaleString("ru-RU")} просмотров → <b>$${Math.min(100,usd).toFixed(2)}</b>${usd>100?" — максимум за видео":""}`; }
+document.addEventListener("input",e=>{ if(e.target.id==="dmViews") dimaCalc(); if(e.target.id==="dmLink") $("dmErr").hidden=true; });
+document.addEventListener("click",e=>{
+  const t=e.target.closest("[data-dm]");
+  if(t){ document.querySelectorAll("[data-dm]").forEach(b=>{const on=b===t; b.classList.toggle("on",on); b.setAttribute("aria-selected",on);});
+    document.querySelectorAll(".dm-pane").forEach(p=>{const on=p.id==="dm-"+t.dataset.dm; p.classList.toggle("on",on); p.hidden=!on;}); return; }
+  if(e.target.closest("#dmSend")){ e.preventDefault(); const link=($("dmLink").value||"").trim();
+    if(!/^https?:\/\/([a-z0-9-]+\.)*tiktok\.com\//i.test(link)){ $("dmErr").hidden=false; $("dmLink").focus(); return; }
+    const text="🎬 Задание «Дима Масленников — нарезки видео»\nСсылка на видео: "+link+"\nОтправлено: "+new Date().toLocaleString("ru-RU")+"\n\nСкриншот аналитики и запись экрана пришлю следующим сообщением.";
+    window.open("https://t.me/clipmepost_bot?text="+encodeURIComponent(text),"_blank","noopener"); }
+});
 /* News: every CLIPME release is announced here and in the Telegram channel. Newest first. */
 const NEWS = [
+  {date:"2026-12-09", title:"Новое задание: Дима Масленников — нарезки видео", text:"Нарежьте моменты из видео Димы Масленникова и опубликуйте клип в TikTok: $1.00 за 1 000 просмотров, от $5 до $100 за видео. Ссылку — в течение 60 минут после публикации, для выплаты — скриншот аналитики и запись экрана. Видео, опубликованные раньше, — с понижением 50%. Быстрее всего с «CLIPME Нарезчик» и «CLIPME Баннер 3D».", link:"#dima", linkText:"Открыть задание"},
   {date:"2026-12-09", title:"CLIPME Баннер 3D 1.1: пачкой до 100 видео", text:"Новая 3D-карточка CLIPME: влетает с наклоном, затем по очереди появляются значок, заголовок, строки и плашки — с синей иконкой Telegram. Обработка до 100 роликов за раз в выбранную папку, фиксированная ширина баннера в % кадра, место — пресетом или кликом по превью. 10 видов появления, 7 эффектов, блик и тестовый ролик на 5 секунд. Цена — 1 299 ₽.", link:"https://t.me/clipmepost_bot?start=banner", linkText:"Купить в боте"},
   {date:"2026-12-09", title:"Примеры работ: 8 клипов с баннером CLIPME", text:"На сайте и в канале — 8 вертикальных клипов: формат 9:16 с размытым фоном, 16 секунд, 3D-баннер CLIPME под кадром. К каждому — что в нём сделано и как продвигать такой ролик.", link:"#examples", linkText:"Смотреть примеры"},
   {date:"2026-12-09", title:"Программы CLIPME — 1 299 ₽", text:"«CLIPME Нарезчик» и «CLIPME Баннер 3D» теперь платные: 1 299 ₽ за каждую. Нажмите «Купить в Telegram» — команда CLIPME напишет в боте, как оплатить, и после оплаты пришлёт программу. Гайды, 100 хуков, трекер выплат и контент-план остаются бесплатными за подписку на канал.", link:"#market", linkText:"Смотреть продукты"},
@@ -2302,7 +2429,7 @@ $("pfFilters").addEventListener("click",e=>{const b=e.target.closest("button");i
 $("campGrid").addEventListener("click",e=>{const a=e.target.closest("[data-camp]");if(a) S.preCamp=a.dataset.camp;});
 
 /* ================= router ================= */
-const VIEWS = ["home","campaigns","market","brands","pricing","faq","join","cabinet","admin","report","docs","community","learn","messages","about","purchases"];
+const VIEWS = ["home","campaigns","dima","market","brands","pricing","faq","join","cabinet","admin","report","docs","community","learn","messages","about","purchases"];
 /* opened as a Telegram mini app (bot menu button): full height, dark header, clean URL */
 if(/tgWebApp/.test(location.hash+location.search)){
   const tg=document.createElement("script"); tg.src="js/telegram-web-app.js";
@@ -2317,6 +2444,7 @@ function route(){
   document.querySelectorAll(".view").forEach(el=>el.classList.toggle("on", el.id==="v-"+v));
   document.querySelectorAll("[data-nav]").forEach(a=>{const on=a.dataset.nav===v; a.classList.toggle("active",on); on?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current");});
   if(v==="campaigns") renderCampaigns();
+  if(v==="dima") dimaCalc();
   if(v==="join") renderJoin();
   if(v==="cabinet") renderCabinet();
   if(v==="admin") loadAdmin();
@@ -2855,7 +2983,8 @@ addEventListener("hashchange",()=>{ if(S.scrollTo){ const t=$(S.scrollTo); S.scr
 
 /* ================= data wiring ================= */
 function rerender(){ renderShell(); renderTicker(); const v=(location.hash||"#home").slice(1);
-  if(v==="campaigns") renderCampaigns(); if(v==="cabinet") renderCabinet(); if(v==="admin") renderAdmin(); if(v==="join") renderJoin(); }
+  if(v==="campaigns") renderCampaigns();
+  if(v==="dima") dimaCalc(); if(v==="cabinet") renderCabinet(); if(v==="admin") renderAdmin(); if(v==="join") renderJoin(); }
 let cabTimer=null;
 function rerenderCabinetSoon(){ clearTimeout(cabTimer); cabTimer=setTimeout(()=>{ if((location.hash||"").slice(1)==="cabinet" && !document.activeElement?.closest?.("form")) renderCabinet(); renderShell(); },80); }
 
