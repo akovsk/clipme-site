@@ -948,7 +948,17 @@ h1,h2,h3,.h1,.h2,.h3{font-family:var(--font-display);letter-spacing:-.015em}
 .free .pcover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
 .free.paid-soon .tags .free-tag{background:transparent;color:var(--mint);border:1px solid var(--mint)}
 .free .tags .free-tag{background:var(--mint);color:var(--on-mint);border-color:transparent}
+.free .tags .free-tag.price-tag{background:#F5B800;color:#0A0A0A}
 .free .prod-body .btn{margin-top:auto}
+.ex-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:28px}
+.ex-card{margin:0;padding:10px;display:grid;gap:10px}
+.ex-card video{width:100%;height:auto;aspect-ratio:9/16;border-radius:12px;background:#000;display:block}
+.ex-card figcaption{display:grid;gap:4px;font-size:14px;text-align:left}
+.ex-card figcaption span{color:var(--text-3)}
+.ex-notes{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px;text-align:left}
+.ex-notes ul,.ex-notes ol{margin:10px 0 0;padding-left:20px;display:grid;gap:8px}
+.ex-src{margin-top:14px;font-size:13px}
+@media (max-width:900px){.ex-grid{grid-template-columns:repeat(2,1fr)}.ex-notes{grid-template-columns:1fr}}
 .news{display:grid;gap:14px;max-width:760px;margin:28px auto 0}
 .news article{display:grid;gap:6px;text-align:left}
 .news time{font-size:13px;color:var(--text-3);font-weight:700;letter-spacing:.04em}
@@ -1430,6 +1440,37 @@ h1,h2,h3,.h1,.h2,.h3{font-family:var(--font-display);letter-spacing:-.015em}
     </div>
   </section>
 
+  <section aria-labelledby="ex-title" id="examples">
+    <div class="sec-head"><p class="caption eyebrow">Примеры работ</p><h2 class="h2" id="ex-title">8 клипов с баннером CLIPME</h2><p class="lead">Нарезка — программа «CLIPME Нарезчик», баннер — «CLIPME Баннер 3D».</p></div>
+    <div class="ex-grid">
+      <figure class="panel ex-card"><video src="media/examples/clip-1.mp4" poster="media/examples/clip-1.jpg" controls playsinline preload="none" width="720" height="1280"></video><figcaption><b>1. Трое героев в кадре</b><span>Три героя на фоне города — зритель сразу видит, о ком история.</span></figcaption></figure>
+      <figure class="panel ex-card"><video src="media/examples/clip-2.mp4" poster="media/examples/clip-2.jpg" controls playsinline preload="none" width="720" height="1280"></video><figcaption><b>2. Шар и самолёты</b><span>Воздушный шар и самолёты в небе — картинка держит внимание без слов.</span></figcaption></figure>
+      <figure class="panel ex-card"><video src="media/examples/clip-3.mp4" poster="media/examples/clip-3.jpg" controls playsinline preload="none" width="720" height="1280"></video><figcaption><b>3. Подготовка → прыжок</b><span>Тренировка в ангаре, потом свободное падение — контраст в одном клипе.</span></figcaption></figure>
+      <figure class="panel ex-card"><video src="media/examples/clip-4.mp4" poster="media/examples/clip-4.jpg" controls playsinline preload="none" width="720" height="1280"></video><figcaption><b>4. Вид сверху</b><span>Город с высоты — необычный ракурс останавливает пролистывание.</span></figcaption></figure>
+      <figure class="panel ex-card"><video src="media/examples/clip-5.mp4" poster="media/examples/clip-5.jpg" controls playsinline preload="none" width="720" height="1280"></video><figcaption><b>5. Разговор у вокзала</b><span>Герой говорит на ходу — живая речь и движение в кадре.</span></figcaption></figure>
+      <figure class="panel ex-card"><video src="media/examples/clip-6.mp4" poster="media/examples/clip-6.jpg" controls playsinline preload="none" width="720" height="1280"></video><figcaption><b>6. Диалог с прохожим</b><span>Эмоции собеседника крупно — на них и держится клип.</span></figcaption></figure>
+      <figure class="panel ex-card"><video src="media/examples/clip-7.mp4" poster="media/examples/clip-7.jpg" controls playsinline preload="none" width="720" height="1280"></video><figcaption><b>7. За кулисами арены</b><span>Коридор арены, кубок, игрок — закулисье, которое обычно не показывают.</span></figcaption></figure>
+      <figure class="panel ex-card"><video src="media/examples/clip-8.mp4" poster="media/examples/clip-8.jpg" controls playsinline preload="none" width="720" height="1280"></video><figcaption><b>8. Лёд и игра</b><span>Хоккейная площадка и игроки — движение с первых секунд.</span></figcaption></figure>
+    </div>
+    <div class="ex-notes">
+      <div class="panel"><h3>Что сделано в каждом клипе</h3><ul>
+        <li><b>Формат 9:16, 1080×1920.</b> Горизонтальный кадр по центру, сверху и снизу — его размытая копия. Ничего не обрезано.</li>
+        <li><b>16 секунд.</b> Один законченный момент из длинного видео.</li>
+        <li><b>3D-баннер под кадром.</b> «CLIPME — выплаты за просмотры» стоит на размытом поле и не закрывает лица и действие.</li>
+        <li><b>Звук оригинала</b> сохранён.</li></ul></div>
+      <div class="panel"><h3>Как продвигать такой ролик</h3><ol>
+        <li>Первый кадр — самый сильный. Его же ставьте обложкой.</li>
+        <li>Подпись — вопрос или интрига в 1–2 строки и 3–5 хештегов по теме.</li>
+        <li>Один клип — во все площадки: VK Клипы, Shorts, Reels, TikTok.</li>
+        <li>Клипы одного видео выкладывайте серией: «часть 1, 2, 3».</li>
+        <li>Закрепите первый комментарий с вопросом к зрителям.</li>
+        <li>Субтитры — для тех, кто смотрит без звука.</li>
+        <li>Для задания бренда добавьте строку маркировки «Реклама · erid» — она есть в Баннере 3D.</li>
+        <li>Через 1–2 дня сравните удержание и повторяйте то, что смотрят дольше.</li></ol></div>
+    </div>
+    <p class="muted ex-src">Исходник — видео «У меня не раскрылся парашют. Самый опасный рекорд в моей жизни», используется с разрешения правообладателя.</p>
+  </section>
+
   <section aria-labelledby="news-title" id="news">
     <div class="sec-head"><p class="caption eyebrow">Новости</p><h2 class="h2" id="news-title">Что нового в CLIPME</h2></div>
     <div class="news" id="newsList"></div>
@@ -1461,7 +1502,7 @@ h1,h2,h3,.h1,.h2,.h3{font-family:var(--font-display);letter-spacing:-.015em}
   <div class="page-head"><p class="caption eyebrow v">Маркетплейс</p><h1 class="h1">Цифровые продукты</h1><p class="lead">Курсы, шаблоны и звуки для креаторов — превью.</p></div>
   <div class="cta" style="margin-top:14px"><a class="btn secondary" href="#join" data-role="creator">Продавать свои товары</a></div>
   <section class="free" aria-labelledby="free-title" style="margin-top:28px">
-    <div class="free-head"><h2 class="h3" id="free-title">Бесплатно от CLIPME</h2><p class="muted">Гайды, шаблоны и программа для старта. Забирайте в Telegram-боте.</p></div>
+    <div class="free-head"><h2 class="h3" id="free-title">Продукты CLIPME</h2><p class="muted">Гайды и шаблоны — бесплатно за подписку на канал CLIPME. Программы для нарезчиков — 1 299 ₽. Всё выдаёт Telegram-бот.</p></div>
     <div class="grid g3" id="freeGrid"></div>
   </section>
   <section class="free paid-soon" aria-labelledby="soon-title" style="margin-top:28px">
@@ -2070,16 +2111,16 @@ const FREE = [
   {code:"hooks", name:"100 хуков для коротких видео", desc:"Первые фразы для 10 ниш — с типом и примером.", fmt:"PDF + таблица"},
   {code:"tracker", name:"Трекер роликов и выплат", desc:"Вносите просмотры — начисления считаются сами.", fmt:"Excel + Google Таблицы"},
   {code:"plan", name:"Контент-план нарезчика на 30 дней", desc:"Что резать каждый день: от 1–2 до 4–5 клипов.", fmt:"Excel + Google Таблицы"},
-  {code:"cutter", name:"Программа «CLIPME Нарезчик»", desc:"Длинное видео → клипы 9:16 с размытым фоном.", fmt:"Windows / Mac"},
-  {code:"banner", name:"Программа «CLIPME Баннер 3D»", desc:"Объёмный баннер с анимацией поверх видео: призыв, промокод, логотип, маркировка.", fmt:"Windows / Mac"},
+  {code:"cutter", name:"Программа «CLIPME Нарезчик»", desc:"Длинное видео → клипы 9:16 с размытым фоном.", fmt:"Windows / Mac", price:"1 299 ₽"},
+  {code:"banner", name:"Программа «CLIPME Баннер 3D»", desc:"Объёмный баннер с анимацией поверх видео: призыв, промокод, логотип, маркировка.", fmt:"Windows / Mac", price:"1 299 ₽"},
   {code:"brands", name:"Гайд для брендов", desc:"Как запустить рекламу в коротких видео и не слить бюджет.", fmt:"PDF · 9 стр"}
 ];
 const BOT_LINK = code => "https://t.me/clipmepost_bot?start=" + code;
 function renderFree(){ const g=$("freeGrid"); if(!g||g.dataset.done) return; g.dataset.done="1";
   g.innerHTML=FREE.map(p=>`<article class="panel card prod">
     <div class="pcover"><img src="img/free/${p.code}.jpg" alt="" loading="lazy" width="1200" height="630"></div>
-    <div class="prod-body"><span class="tags"><span class="free-tag">Бесплатно</span></span><h3>${esc(p.name)}</h3><p>${esc(p.desc)}</p><div class="seller">${esc(p.fmt)}</div>
-    <a class="btn primary sm" href="${BOT_LINK(p.code)}" target="_blank" rel="noopener">Получить в Telegram</a></div></article>`).join(""); }
+    <div class="prod-body"><span class="tags">${p.price?`<span class="free-tag price-tag">${p.price}</span>`:`<span class="free-tag">Бесплатно</span>`}</span><h3>${esc(p.name)}</h3><p>${esc(p.desc)}</p><div class="seller">${esc(p.fmt)}</div>
+    <a class="btn primary sm" href="${BOT_LINK(p.code)}" target="_blank" rel="noopener">${p.price?"Купить в Telegram":"Получить в Telegram"}</a></div></article>`).join(""); }
 const SOON = [
   {code:"audit", name:"Аудит аккаунта коротких видео", desc:"30 критериев в 6 блоках: профиль, хуки, монтаж, регулярность, вовлечённость, монетизация. Общий балл и что исправить первым.", fmt:"Excel · Google Таблицы"},
   {code:"funnel", name:"Автоворонка лид-магнитов в Telegram", desc:"Бот выдаёт файлы по ссылке, проверяет подписку на канал, собирает заявки и ведёт лог. Работает на GitHub Actions, без сервера.", fmt:"Шаблон · инструкция"},
@@ -2093,12 +2134,15 @@ function renderSoon(){ const g=$("soonGrid"); if(!g||g.dataset.done) return; g.d
     <a class="btn secondary sm" href="${BOT_LINK("buy_"+p.code)}" target="_blank" rel="noopener">В лист ожидания</a></div></article>`).join(""); }
 /* News: every CLIPME release is announced here and in the Telegram channel. Newest first. */
 const NEWS = [
-  {date:"2026-12-09", title:"Нарезчик и Баннер 3D — готовые программы для Windows", text:"Обе бесплатные программы CLIPME теперь есть в виде .exe: без Python и команд. Распакуйте архив, положите рядом бесплатный FFmpeg (ffmpeg.exe и ffprobe.exe, инструкция в README) и запустите программу. Для Mac — исходники и инструкция во втором архиве.", link:"https://t.me/clipmepost_bot?start=free", linkText:"Забрать в боте"},
-  {date:"2026-12-09", title:"Новая бесплатная программа: CLIPME Баннер 3D", text:"Накладывает на ваше видео объёмный баннер с анимацией: «Ссылка в профиле», промокод, логотип. 5 стилей, выезд, 3D-разворот, покачивание и пульс, превью кадра и строка маркировки «Реклама · рекламодатель · erid». Работает офлайн на Windows и Mac. А «CLIPME Нарезчик» обновился до 1.0.1: авторежим снова находит громкие моменты с новыми версиями FFmpeg.", link:"https://t.me/clipmepost_bot?start=banner", linkText:"Забрать в боте"},
+  {date:"2026-12-09", title:"Примеры работ: 8 клипов с баннером CLIPME", text:"На сайте и в канале — 8 вертикальных клипов: формат 9:16 с размытым фоном, 16 секунд, 3D-баннер CLIPME под кадром. К каждому — что в нём сделано и как продвигать такой ролик.", link:"#examples", linkText:"Смотреть примеры"},
+  {date:"2026-12-09", title:"Программы CLIPME — 1 299 ₽", text:"«CLIPME Нарезчик» и «CLIPME Баннер 3D» теперь платные: 1 299 ₽ за каждую. Нажмите «Купить в Telegram» — команда CLIPME напишет в боте, как оплатить, и после оплаты пришлёт программу. Гайды, 100 хуков, трекер выплат и контент-план остаются бесплатными за подписку на канал.", link:"#market", linkText:"Смотреть продукты"},
+  {date:"2026-12-09", title:"Бот CLIPME: приветствие и подсказки по командам", text:"@clipmepost_bot теперь сразу рассказывает, как работает CLIPME, какие есть команды (/free, /tasks, /channel, /site, /help) и что можно получить бесплатно. Бесплатные материалы бот выдаёт подписчикам канала CLIPME: подпишитесь, нажмите /free и выберите файл.", link:"https://t.me/clipmepost_bot?start=free", linkText:"Открыть бота"},
+  {date:"2026-12-09", title:"Нарезчик и Баннер 3D — готовые программы для Windows", text:"Обе программы CLIPME теперь есть в виде .exe: без Python и команд. Распакуйте архив, положите рядом бесплатный FFmpeg (ffmpeg.exe и ffprobe.exe, инструкция в README) и запустите программу. Для Mac — исходники и инструкция во втором архиве.", link:"https://t.me/clipmepost_bot?start=cutter", linkText:"Купить в боте"},
+  {date:"2026-12-09", title:"Новая программа: CLIPME Баннер 3D", text:"Накладывает на ваше видео объёмный баннер с анимацией: «Ссылка в профиле», промокод, логотип. 5 стилей, выезд, 3D-разворот, покачивание и пульс, превью кадра и строка маркировки «Реклама · рекламодатель · erid». Работает офлайн на Windows и Mac. А «CLIPME Нарезчик» обновился до 1.0.1: авторежим снова находит громкие моменты с новыми версиями FFmpeg.", link:"https://t.me/clipmepost_bot?start=banner", linkText:"Купить в боте"},
   {date:"2026-12-09", title:"Январь в канале CLIPME: 25 постов в день", text:"С 1 по 31 января Telegram-канал CLIPME выходит 25 раз в день, с 07:00 до 23:30 по Москве: хуки и формулы, квизы «угадай тип хука», приёмы монтажа, частые ошибки, словарь клипера, задания дня и расчёты по ставкам — для авторов и для брендов.", link:"https://t.me/ClipMe3", linkText:"Открыть канал"},
   {date:"2026-12-09", title:"Скоро: платные продукты CLIPME", text:"Аудит аккаунта, автоворонка в Telegram без сервера, медиаплан для брендов и генератор хуков. Запишитесь в лист ожидания — напишем первыми, когда откроем продажи.", link:"#market", linkText:"Смотреть"},
-  {date:"2026-12-09", title:"Бот CLIPME: каталог бесплатных материалов", text:"В @clipmepost_bot появилась команда /free — все бесплатные гайды, шаблоны и программа «CLIPME Нарезчик» в одном меню. А ещё /tasks, /site и /channel. Вопросы и заявки по-прежнему можно писать боту прямо в чат.", link:"https://t.me/clipmepost_bot?start=free", linkText:"Открыть бота"},
-  {date:"2026-12-09", title:"Бесплатные продукты для креаторов и брендов", text:"Гайд «От нуля до первого вывода», 100 хуков, трекер выплат, контент-план на 30 дней, программа «CLIPME Нарезчик» и гайд для брендов. Забирайте в Telegram-боте.", link:"#market", linkText:"В маркетплейс"}
+  {date:"2026-12-09", title:"Бот CLIPME: каталог бесплатных материалов", text:"В @clipmepost_bot появилась команда /free — все бесплатные гайды и шаблоны в одном меню. А ещё /tasks, /site и /channel. Вопросы и заявки по-прежнему можно писать боту прямо в чат.", link:"https://t.me/clipmepost_bot?start=free", linkText:"Открыть бота"},
+  {date:"2026-12-09", title:"Бесплатные продукты для креаторов и брендов", text:"Гайд «От нуля до первого вывода», 100 хуков, трекер выплат, контент-план на 30 дней и гайд для брендов. Забирайте в Telegram-боте.", link:"#market", linkText:"В маркетплейс"}
 ];
 function renderNews(){ const n=$("newsList"); if(!n) return;
   n.innerHTML=NEWS.map(x=>`<article class="panel"><time datetime="${x.date}">${new Date(x.date+"T12:00:00").toLocaleDateString("ru-RU",{day:"numeric",month:"long",year:"numeric"})}</time><h3>${esc(x.title)}</h3><p class="muted">${esc(x.text)}</p>${x.link?`<a class="link" href="${x.link}">${esc(x.linkText||"Подробнее")}</a>`:""}</article>`).join(""); }
@@ -2275,6 +2319,9 @@ function route(){
   if(!menuAuto) setMenu(false);
 }
 addEventListener("hashchange",route);
+/* in-page anchors on the home view (e.g. #examples, #news) */
+function anchorScroll(){ const id=location.hash.slice(1); if(!id||VIEWS.includes(id)) return; const t=document.getElementById(id); if(t&&t.closest("#v-home")) setTimeout(()=>t.scrollIntoView({behavior:"smooth"}),120); }
+addEventListener("hashchange",anchorScroll); addEventListener("load",anchorScroll);
 document.addEventListener("click",e=>{
   const r=e.target.closest("[data-role]"); if(r){ S.presetRole=r.dataset.role; }
 });
