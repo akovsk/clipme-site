@@ -946,6 +946,7 @@ h1,h2,h3,.h1,.h2,.h3{font-family:var(--font-display);letter-spacing:-.015em}
 .free .prod{cursor:default}
 .free .pcover{aspect-ratio:1200/630}
 .free .pcover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
+.free.paid-soon .tags .free-tag{background:transparent;color:var(--mint);border:1px solid var(--mint)}
 .free .tags .free-tag{background:var(--mint);color:var(--on-mint);border-color:transparent}
 .free .prod-body .btn{margin-top:auto}
 .news{display:grid;gap:14px;max-width:760px;margin:28px auto 0}
@@ -1462,6 +1463,10 @@ h1,h2,h3,.h1,.h2,.h3{font-family:var(--font-display);letter-spacing:-.015em}
   <section class="free" aria-labelledby="free-title" style="margin-top:28px">
     <div class="free-head"><h2 class="h3" id="free-title">Бесплатно от CLIPME</h2><p class="muted">Гайды, шаблоны и программа для старта. Забирайте в Telegram-боте.</p></div>
     <div class="grid g3" id="freeGrid"></div>
+  </section>
+  <section class="free paid-soon" aria-labelledby="soon-title" style="margin-top:28px">
+    <div class="free-head"><h2 class="h3" id="soon-title">Продукты CLIPME · скоро</h2><p class="muted">Готовим к продаже. Запишитесь в лист ожидания в Telegram — напишем первыми, когда откроем продажи. Оплату бот не принимает.</p></div>
+    <div class="grid g4" id="soonGrid"></div>
   </section>
   <div class="filters" id="mFilters" role="group" aria-label="Категории" style="margin-top:18px"></div>
   <div class="grid g4" id="prodGrid" style="margin-top:18px"></div>
@@ -2074,8 +2079,20 @@ function renderFree(){ const g=$("freeGrid"); if(!g||g.dataset.done) return; g.d
     <div class="pcover"><img src="img/free/${p.code}.jpg" alt="" loading="lazy" width="1200" height="630"></div>
     <div class="prod-body"><span class="tags"><span class="free-tag">Бесплатно</span></span><h3>${esc(p.name)}</h3><p>${esc(p.desc)}</p><div class="seller">${esc(p.fmt)}</div>
     <a class="btn primary sm" href="${BOT_LINK(p.code)}" target="_blank" rel="noopener">Получить в Telegram</a></div></article>`).join(""); }
+const SOON = [
+  {code:"audit", name:"Аудит аккаунта коротких видео", desc:"30 критериев в 6 блоках: профиль, хуки, монтаж, регулярность, вовлечённость, монетизация. Общий балл и что исправить первым.", fmt:"Excel · Google Таблицы"},
+  {code:"funnel", name:"Автоворонка лид-магнитов в Telegram", desc:"Бот выдаёт файлы по ссылке, проверяет подписку на канал, собирает заявки и ведёт лог. Работает на GitHub Actions, без сервера.", fmt:"Шаблон · инструкция"},
+  {code:"mediaplan", name:"Медиаплан кампании на просмотрах", desc:"Для брендов: бюджет, ставка за 1 000 просмотров, комиссия, оплачиваемые просмотры и сценарии по нишам.", fmt:"Excel · Google Таблицы"},
+  {code:"hookgen", name:"Генератор хуков", desc:"Впишите тему — получите первые фразы для ролика. 48 формул, библиотека из 100 хуков, избранное. Работает без интернета.", fmt:"HTML · офлайн"},
+];
+function renderSoon(){ const g=$("soonGrid"); if(!g||g.dataset.done) return; g.dataset.done="1";
+  g.innerHTML=SOON.map(p=>`<article class="panel card prod">
+    <div class="pcover"><img src="img/paid/${p.code}.jpg" alt="" loading="lazy" width="1200" height="630"></div>
+    <div class="prod-body"><span class="tags"><span class="free-tag">Скоро</span></span><h3>${esc(p.name)}</h3><p>${esc(p.desc)}</p><div class="seller">${esc(p.fmt)}</div>
+    <a class="btn secondary sm" href="${BOT_LINK("buy_"+p.code)}" target="_blank" rel="noopener">В лист ожидания</a></div></article>`).join(""); }
 /* News: every CLIPME release is announced here and in the Telegram channel. Newest first. */
 const NEWS = [
+  {date:"2026-12-09", title:"Скоро: платные продукты CLIPME", text:"Аудит аккаунта, автоворонка в Telegram без сервера, медиаплан для брендов и генератор хуков. Запишитесь в лист ожидания — напишем первыми, когда откроем продажи.", link:"#market", linkText:"Смотреть"},
   {date:"2026-12-09", title:"Бот CLIPME: каталог бесплатных материалов", text:"В @clipmepost_bot появилась команда /free — все бесплатные гайды, шаблоны и программа «CLIPME Нарезчик» в одном меню. А ещё /tasks, /site и /channel. Вопросы и заявки по-прежнему можно писать боту прямо в чат.", link:"https://t.me/clipmepost_bot?start=free", linkText:"Открыть бота"},
   {date:"2026-12-09", title:"Бесплатные продукты для креаторов и брендов", text:"Гайд «От нуля до первого вывода», 100 хуков, трекер выплат, контент-план на 30 дней, программа «CLIPME Нарезчик» и гайд для брендов. Забирайте в Telegram-боте.", link:"#market", linkText:"В маркетплейс"}
 ];
@@ -2085,6 +2102,7 @@ document.addEventListener("DOMContentLoaded", renderNews);
 const MCATS=["Все",...new Set(PRODUCTS.map(p=>p.cat))]; let mcat="Все";
 function renderMarket(){
   renderFree();
+  renderSoon();
   $("mFilters").innerHTML=MCATS.map(c=>`<button class="${c===mcat?"on":""}" data-cat="${esc(c)}" aria-pressed="${c===mcat}">${esc(c)}</button>`).join("");
   $("prodGrid").innerHTML=PRODUCTS.map((p,n)=>({p,n})).filter(x=>mcat==="Все"||x.p.cat===mcat).map(({p,n})=>`<article class="panel card prod" data-prod="${n}" tabindex="0" role="button" aria-label="${esc(p.name)}">
     <div class="pcover" style="--c:${p.color}"><span class="pflag">Пример</span>${coverArt(p)}</div>
