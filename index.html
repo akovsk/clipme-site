@@ -1272,7 +1272,7 @@ h1,h2,h3,.h1,.h2,.h3{font-family:var(--font-display);letter-spacing:-.015em}
   </nav>
   <div class="side-bottom">
     <a class="me" href="#cabinet" id="sideMe" hidden><span class="av" id="meAv">C</span><div><b id="meName">—</b><small id="meSub">Заявка на проверке</small></div></a>
-    <a class="btn primary" href="#join" id="sideJoin"><svg class="i"><use href="#i-userplus"/></svg>Начать зарабатывать</a>
+    <a class="btn primary" href="#campaigns" id="sideJoin"><svg class="i"><use href="#i-userplus"/></svg>Смотреть задания</a>
     <p class="conn" id="conn"><i></i><span>Подключаемся…</span></p>
   </div>
 </aside>
@@ -1299,19 +1299,12 @@ h1,h2,h3,.h1,.h2,.h3{font-family:var(--font-display);letter-spacing:-.015em}
     <div class="hero-float hf1" aria-hidden="true"><span class="ic">₽</span><div><small>Ставка за 1 000 просмотров</small><b>от 50 ₽</b></div></div>
     <div class="hero-copy">
       <p class="badge"><b>БЕТА</b>TikTok · Shorts · Reels · VK</p>
-      <div class="logo3d hero-logo" aria-hidden="true">
-        <span class="mark-wrap" aria-hidden="true">
-          <span class="cash"><i style="--i:0">$</i><i style="--i:1">$</i><i style="--i:2">$</i><i style="--i:3">$</i><i style="--i:4">$</i><i style="--i:5">$</i></span>
-          <svg><use href="#logo"/></svg>
-        </span>
-        <span class="word">CLIPME</span>
-      </div>
-      <h1 id="hero-title" class="hero-h1">Платим за просмотры ваших клипов</h1>
-      <p class="hero-rate">От 50 ₽ за 1&nbsp;000 просмотров</p>
+      <h1 id="hero-title" class="hero-h1">Нарезайте клипы по заданиям брендов</h1>
+      <p class="hero-rate">Оплата за подтверждённые просмотры по ставке задания</p>
     </div>
     <div class="cta hero-cta">
-      <a class="btn cm-y" href="#brands" data-scroll="brief">Создать кампанию<svg class="i"><use href="#i-arrow"/></svg></a>
-      <a class="btn cm-d" href="#market">В маркетплейс<svg class="i"><use href="#i-arrow"/></svg></a>
+      <a class="btn cm-y" href="#campaigns">Смотреть задания<svg class="i"><use href="#i-arrow"/></svg></a>
+      <a class="btn cm-d" href="#brands">Обсудить кампанию<svg class="i"><use href="#i-arrow"/></svg></a>
     </div>
     
       
@@ -1378,7 +1371,7 @@ h1,h2,h3,.h1,.h2,.h3{font-family:var(--font-display);letter-spacing:-.015em}
 
   <ul class="stats" aria-label="Условия беты">
     <li><span class="ic"><svg class="i"><use href="#i-play"/></svg></span><div><b>до 10 роликов</b><span id="statSubs">в сутки на креатора</span></div></li>
-    <li><span class="ic"><svg class="i"><use href="#i-hour"/></svg></span><div><b class="js-hold">7 дней</b><span>холд перед выводом</span></div></li>
+    <li><span class="ic"><svg class="i"><use href="#i-hour"/></svg></span><div><b class="js-hold">7 дней</b><span>период проверки</span></div></li>
     <li><span class="ic"><svg class="i"><use href="#i-wallet"/></svg></span><div><b class="js-minpay">500 ₽</b><span>минимальный вывод</span></div></li>
     <li><span class="ic"><svg class="i"><use href="#i-clap"/></svg></span><div><b>4 платформы</b><span>TikTok, Shorts, Reels, VK</span></div></li>
   </ul>
@@ -1393,9 +1386,9 @@ h1,h2,h3,.h1,.h2,.h3{font-family:var(--font-display);letter-spacing:-.015em}
         <a class="link" href="https://t.me/clipmepost_bot?start=guide1" target="_blank" rel="noopener">Бесплатный гайд для старта →</a>
       </article>
       <article class="panel lg way">
-        <p class="caption eyebrow" style="display:flex;gap:8px;align-items:center;justify-content:center"><svg class="i"><use href="#i-shield"/></svg>Гарантия оплаты</p>
-        <h2 class="h3">Ролик принят — просмотры оплатим</h2>
-        <p class="muted">Даже если бюджет кампании закончится.</p>
+        <p class="caption eyebrow" style="display:flex;gap:8px;align-items:center;justify-content:center"><svg class="i"><use href="#i-shield"/></svg>Условия задания</p>
+        <h2 class="h3">Проверьте условия до монтажа</h2>
+        <p class="muted">Уточните ставку, срок подачи и требования к исходнику.</p>
       </article>
     </div>
   </section>
@@ -1453,7 +1446,7 @@ h1,h2,h3,.h1,.h2,.h3{font-family:var(--font-display);letter-spacing:-.015em}
         <div style="display:grid;gap:16px;justify-items:center;max-width:720px">
           <p class="caption eyebrow">Брендам</p>
           <h2 class="h2" id="brands-home">Платите только за проверенные просмотры</h2>
-          <p class="muted">Просмотры считаем через официальные API платформ.</p>
+          <p class="muted">В брифе согласуем, какие просмотры засчитываются и как их подтвердить.</p>
           <div class="cta"><a class="btn cm-y" href="#brands" data-scroll="brief">Создать кампанию<svg class="i"><use href="#i-arrow"/></svg></a><a class="btn cm-d" href="#market">В маркетплейс<svg class="i"><use href="#i-arrow"/></svg></a></div>
         </div>
         <ul class="grid g4" id="featList" style="width:100%"></ul>
@@ -1515,13 +1508,12 @@ h1,h2,h3,.h1,.h2,.h3{font-family:var(--font-display);letter-spacing:-.015em}
 
 <!-- ================= CAMPAIGNS ================= -->
 <div class="view" id="v-campaigns">
-  <div class="page-head"><p class="caption eyebrow">Для креаторов и нарезчиков</p><h1 class="h1">Задания</h1><p class="lead">Открытые кампании брендов. Выберите подходящую, снимите или нарежьте ролик и отправьте ссылку из личного кабинета.</p></div>
-  <div class="note" style="margin-top:16px"><svg class="i"><use href="#i-shield"/></svg><span><b style="color:var(--text)">Гарантия оплаты:</b> ролик принят — просмотры оплатим, даже если бюджет закончится.</span></div>
+  <div class="page-head"><p class="caption eyebrow">Для креаторов и нарезчиков</p><h1 class="h1">Задания</h1><p class="lead">Здесь появляются кампании брендов. Проверьте статус набора, ставку и требования к ролику.</p></div>
   <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;margin-top:20px">
     <div class="filters" id="pfFilters" role="group" aria-label="Фильтр по платформе"></div>
     <span class="dim" id="campMeta" style="font-size:14px"></span>
   </div>
-  <a class="panel dm-feat" href="#dima"><img src="img/camp/dima.jpg?v=2" alt="" width="1200" height="630" loading="lazy"><div><span class="dm-chip mint">Открытое задание</span><h3 class="h3">Дима Масленников — нарезки видео</h3><p class="muted">TikTok · $1.00 за 1 000 просмотров · $5–$100 за видео</p><span class="btn cm-y">Открыть задание<svg class="i"><use href="#i-arrow"/></svg></span></div></a>
+  <a class="panel dm-feat" href="#dima"><img src="img/camp/dima.jpg?v=2" alt="" width="1200" height="630" loading="lazy"><div><span class="dm-chip mint">Разбор задания</span><h3 class="h3">Дима Масленников — нарезки видео</h3><p class="muted">TikTok · $1.00 за 1 000 просмотров · $5–$100 за видео</p><span class="btn cm-y">Смотреть разбор<svg class="i"><use href="#i-arrow"/></svg></span></div></a>
   <div id="campNote" style="margin-top:16px"></div>
   <div class="grid g3" id="campGrid" style="margin-top:22px"></div>
 </div>
@@ -1532,7 +1524,7 @@ h1,h2,h3,.h1,.h2,.h3{font-family:var(--font-display);letter-spacing:-.015em}
   <div class="dm-head">
     <div class="dm-ava" aria-hidden="true">ДМ</div>
     <div class="dm-who"><h1 class="h2">Дима Масленников</h1><p class="muted">Нарезки видео!</p></div>
-    <div class="dm-stats"><span class="dm-chip mint">Новое задание</span><span class="dm-chip">TikTok</span><span class="dm-chip">С 09.12.2026</span></div>
+    <div class="dm-stats"><span class="dm-chip mint">Разбор задания</span><span class="dm-chip">TikTok</span><span class="dm-chip">С 09.12.2026</span></div>
   </div>
   <div class="dm-tabs" role="tablist">
     <button role="tab" class="on" data-dm="rewards" aria-selected="true">Награды за контент</button>
@@ -1543,7 +1535,7 @@ h1,h2,h3,.h1,.h2,.h3{font-family:var(--font-display);letter-spacing:-.015em}
     <div class="dm-grid">
       <div class="panel dm-terms">
         <h2 class="h3">Нарезки видео Димы Масленникова</h2>
-        <p class="muted">Нарежьте яркие моменты из видео Димы Масленникова, опубликуйте клип в TikTok и получайте оплату за просмотры.</p>
+        <p class="muted">Пример задания на нарезку для TikTok. Условия и калькулятор показывают механику кампании. Актуальность набора уточняйте в канале.</p>
         <div class="dm-kv">
           <div><span>Модель оплаты</span><b>CPV — за просмотры</b></div>
           <div><span>Ставка</span><b class="y">$1.00 за 1 000 просмотров</b></div>
@@ -1560,12 +1552,10 @@ h1,h2,h3,.h1,.h2,.h3{font-family:var(--font-display);letter-spacing:-.015em}
         </ol>
       </div>
       <div class="panel dm-send">
-        <h3 class="h4">Отправить видео</h3>
-        <label class="dm-lab" for="dmLink">Ссылка на видео в TikTok</label>
-        <input id="dmLink" class="input" type="url" inputmode="url" placeholder="https://www.tiktok.com/@…/video/…" autocomplete="off">
-        <p class="dm-err" id="dmErr" hidden>Нужна ссылка на видео в TikTok.</p>
-        <a class="btn cm-y" id="dmSend" href="#" role="button">Отправить<svg class="i"><use href="#i-arrow"/></svg></a>
-        <p class="muted dm-small">Ссылка уйдёт в Telegram-бот CLIPME вместе с названием задания — останется нажать «Отправить». Скриншот аналитики и запись экрана пришлите в тот же чат.</p>
+      <div class="panel dm-send">
+        <h3 class="h4">Следующий набор</h3>
+        <p class="muted">Актуальные задания и даты набора публикуем в канале.</p>
+        <a class="btn cm-y" href="https://t.me/clipme3" target="_blank" rel="noopener">Следить за набором<svg class="i"><use href="#i-arrow"/></svg></a>
         <h3 class="h4" style="margin-top:18px">Калькулятор</h3>
         <label class="dm-lab" for="dmViews">Просмотров у клипа</label>
         <input id="dmViews" class="input" type="number" min="0" step="1000" value="50000">
@@ -1626,7 +1616,7 @@ h1,h2,h3,.h1,.h2,.h3{font-family:var(--font-display);letter-spacing:-.015em}
 
 <!-- ================= MARKET ================= -->
 <div class="view" id="v-market">
-  <div class="page-head"><p class="caption eyebrow v">Маркетплейс</p><h1 class="h1">Цифровые продукты</h1><p class="lead">Курсы, шаблоны и звуки для креаторов — превью.</p></div>
+  <div class="page-head"><p class="caption eyebrow v">Маркетплейс</p><h1 class="h1">Материалы и программы CLIPME</h1><p class="lead">Гайды, шаблоны и программы для клиппинга. Ниже — превью будущего маркетплейса.</p></div>
   <div class="cta" style="margin-top:14px"><a class="btn secondary" href="#join" data-role="creator">Продавать свои товары</a></div>
   <section class="free" aria-labelledby="free-title" style="margin-top:28px">
     <div class="free-head"><h2 class="h3" id="free-title">Продукты CLIPME</h2><p class="muted">Гайды и шаблоны — бесплатно за подписку на канал CLIPME. Программы для нарезчиков — две отдельные, по 1 299 ₽ каждая. Всё выдаёт Telegram-бот.</p></div>
@@ -1722,7 +1712,7 @@ h1,h2,h3,.h1,.h2,.h3{font-family:var(--font-display);letter-spacing:-.015em}
   </section>
 
   <section aria-labelledby="brief-title" id="brief">
-    <div class="sec-head"><p class="caption eyebrow">Бриф</p><h2 class="h2" id="brief-title">Бриф кампании за 2 минуты</h2><p class="lead">Заполните поля, и сайт соберёт готовый бриф. Отправьте его нам, и мы вернёмся с расчётом и сроками запуска.</p></div>
+    <div class="sec-head"><p class="caption eyebrow">Бриф</p><h2 class="h2" id="brief-title">Бриф кампании за 2 минуты</h2><p class="lead">Укажите цель, бюджет и исходные материалы. Сайт подготовит бриф, который можно отправить команде CLIPME в Telegram.</p></div>
     <form class="panel form" id="briefForm" novalidate style="margin:30px auto 0;max-width:820px;text-align:left">
       <div class="row2">
         <div class="fld"><label for="bfCompany">Компания или бренд</label><input class="inp" id="bfCompany" maxlength="80" placeholder="ООО «Пример» или название бренда"><p class="err"></p></div>
@@ -1744,7 +1734,7 @@ h1,h2,h3,.h1,.h2,.h3{font-family:var(--font-display);letter-spacing:-.015em}
       </div>
       <div class="fld"><label for="bfReq">Требования к роликам</label><textarea class="inp" id="bfReq" maxlength="800" placeholder="Что показать, ключевые сообщения, промокод, чего избегать"></textarea></div>
       <div class="note" id="bfCalc" aria-live="polite"></div>
-      <button class="btn primary" type="submit">Собрать бриф</button>
+      <button class="btn primary" type="submit">Подготовить бриф для Telegram</button>
       <div id="briefOut" hidden style="display:grid;gap:12px">
         <label for="bfText" class="lbl" style="font-weight:700">Готовый бриф</label>
         <textarea class="inp" id="bfText" readonly style="min-height:240px;font-size:14px"></textarea>
@@ -1839,7 +1829,7 @@ h1,h2,h3,.h1,.h2,.h3{font-family:var(--font-display);letter-spacing:-.015em}
       </div>
       <div class="join-done" id="joinDone" hidden>
         <span class="big-ic"><svg class="i"><use href="#i-check"/></svg></span>
-        <h2 class="h2" id="joinDoneTitle">Заявка принята</h2>
+        <h2 class="h2" id="joinDoneTitle">Анкета готова</h2>
         <p class="muted" id="joinDoneText">Мы проверим анкету и откроем доступ. Статус заявки виден в личном кабинете.</p>
         <button class="btn primary" type="button" id="joinTg" hidden>Отправить в Telegram</button>
         <a class="btn primary" href="#home">На главную<svg class="i"><use href="#i-arrow"/></svg></a>
@@ -1971,7 +1961,7 @@ h1,h2,h3,.h1,.h2,.h3{font-family:var(--font-display);letter-spacing:-.015em}
     <h3>Ролик принимается, если</h3><ol><li>Он выполнен по требованиям кампании и опубликован с подтверждённого аккаунта.</li><li>В нём есть пометка «Реклама», название рекламодателя и erid.</li><li>Ролик остаётся в открытом доступе до конца кампании.</li></ol>
     <h3>Не засчитывается</h3><ol><li>Накрутка просмотров, покупка трафика, ботофермы.</li><li>Чужой контент и нарушение авторских прав.</li><li>Запрещённые законом темы и реклама без маркировки.</li></ol>
     <h3>Как растёт выплата</h3><ol id="docPayRules"></ol>
-    <h3>Выплаты</h3><ol><li>Начисление 7 дней находится в холде для проверки. Досрочный вывод — по правилам выше.</li><li>Минимальная сумма вывода — 500 ₽, лимит в бете — 15 000 ₽ в сутки.</li><li>Выплаты физическим лицам — как самозанятым или по договору ГПХ [уточнить схему].</li></ol>
+    <h3>Выплаты</h3><ol><li>Начисление 7 дней находится в холде для проверки. Условия досрочного вывода уточняйте перед участием.</li><li>Минимальная сумма вывода — 500 ₽, лимит в бете — 15 000 ₽ в сутки.</li><li>Выплаты физическим лицам — как самозанятым или по договору ГПХ [уточнить схему].</li></ol>
   </article>
   <article class="doc-pane" id="doc-labeling">
     <h2 class="h3">Как маркируется реклама в роликах</h2>
@@ -2035,7 +2025,7 @@ h1,h2,h3,.h1,.h2,.h3{font-family:var(--font-display);letter-spacing:-.015em}
   <div class="page-head"><p class="caption eyebrow">О нас</p><h1 class="h1">CLIPME — оплата за просмотры коротких видео</h1><p class="lead">Мы соединяем креаторов и рекламодателей: бренды платят только за проверенные просмотры, креаторы получают деньги за свои ролики.</p></div>
   <div class="grid g3" style="margin-top:24px">
     <div class="panel feat"><span class="ic"><svg class="i"><use href="#i-shield"/></svg></span><h3>Честные цифры</h3><p>Никаких выдуманных выплат и счётчиков. Показываем только реальные данные.</p></div>
-    <div class="panel feat"><span class="ic"><svg class="i"><use href="#i-badge"/></svg></span><h3>Проверка просмотров</h3><p>Через официальные API платформ и ручную модерацию в бете.</p></div>
+    <div class="panel feat"><span class="ic"><svg class="i"><use href="#i-badge"/></svg></span><h3>Проверка просмотров</h3><p>Метод проверки согласуем в условиях кампании.</p></div>
     <div class="panel feat"><span class="ic"><svg class="i"><use href="#i-receipt"/></svg></span><h3>По закону</h3><p>Маркировка рекламы, договор-оферта и закрывающие документы.</p></div>
   </div>
   <div class="cta" style="margin-top:24px"><a class="btn secondary" href="#pricing">Тарифы и комиссии</a><a class="btn secondary" href="#brands">Брендам</a><a class="btn secondary" href="#docs">Документы</a></div>
@@ -2120,7 +2110,7 @@ function coverArt(p){ const a=p.art;
     : `<span class="cv-sw"><i style="background:#ff4fd8"></i><i style="background:#4da3ff"></i><i style="background:#ffb020"></i><i style="background:#7ee0ff"></i><i style="background:#a891ff"></i></span>`;
   return `<span class="cv-ui"><span class="cv-bar"><i></i><i></i><i></i><em>${esc(a.t)}</em></span>${viz}</span>`; }
 const FEATURES = [
-  ["i-badge","Проверенные просмотры","Данные из официальных API платформ"],
+  ["i-badge","Проверенные просмотры","Источник проверки указывается в условиях кампании"],
   ["i-wallet","Бюджет под защитой","Списываем только за засчитанные просмотры"],
   ["i-shield","Модерация","Каждый ролик проверяет человек"],
   ["i-chart","Аналитика","Просмотры и расход по каждому ролику"]
@@ -2149,7 +2139,7 @@ const FAQ = [
   ["Сколько дней растёт выплата?",`${holdDaysWord()} после публикации считаем просмотры ролика. Если он залетел позже, эти просмотры тоже засчитаем. Начисленное не уменьшается.`],
   ["Можно вывести деньги раньше?", SETTINGS.earlyPayout ? `Да. Как только на балансе ${rub(SETTINGS.minPayout)}, нажмите «Вывести досрочно» в кабинете — ждать ${holdText} не нужно.` : `Нет, после ${holdText} холда.`],
   ["Что нужно для выплаты?",`Ссылка на ролик в течение ${SETTINGS.submitWindowMin} минут после публикации, скрин аналитики и запись экрана со статистикой. Так мы отсекаем накрутки и старые ролики.`],
-  ["Как получить деньги?",`${INFO.payoutMethods || "Способ вывода объявим до запуска беты"}. ${INFO.selfEmployed ? INFO.selfEmployed+". " : ""}Каждое начисление ${holdText} в холде, вывод от ${rub(SETTINGS.minPayout)}. Если ролик принят, просмотры оплатим, даже если бюджет кампании закончится.`],
+  ["Как получить деньги?",`${INFO.payoutMethods || "Способ вывода объявим до запуска беты"}. ${INFO.selfEmployed ? INFO.selfEmployed+". " : ""}Каждое начисление ${holdText} в холде, вывод от ${rub(SETTINGS.minPayout)}. Условия начисления и лимит выплаты указаны в задании.`],
   ["Можно ли нарезать чужой контент?","Да, если это исходник из задания: на него у бренда есть права. Сам по себе перезалив чужих роликов не засчитывается."],
   ["Можно ли отправить один ролик в несколько кампаний?","Нет. Одно видео засчитывается в одной кампании. Система узнаёт ролик по его идентификатору на платформе, даже если ссылки отличаются."],
   ["Как платформа защищает бюджет от накрутки?","Проверяем источники трафика и динамику просмотров. Подозрительные просмотры не оплачиваются, а бюджет за них остаётся у бренда."],
@@ -2263,15 +2253,11 @@ function renderSoon(){ const g=$("soonGrid"); if(!g||g.dataset.done) return; g.d
 function dimaCalc(){ const el=$("dmCalc"); if(!el) return; const v=Math.max(0,Number($("dmViews").value)||0); const usd=v/1000;
   el.innerHTML = usd<5 ? `${v.toLocaleString("ru-RU")} просмотров → $${usd.toFixed(2)} — ниже минимальной выплаты $5. Нужно от 5 000 просмотров.`
     : `${v.toLocaleString("ru-RU")} просмотров → <b>$${Math.min(100,usd).toFixed(2)}</b>${usd>100?" — максимум за видео":""}`; }
-document.addEventListener("input",e=>{ if(e.target.id==="dmViews") dimaCalc(); if(e.target.id==="dmLink") $("dmErr").hidden=true; });
+document.addEventListener("input",e=>{ if(e.target.id==="dmViews") dimaCalc(); });
 document.addEventListener("click",e=>{
   const t=e.target.closest("[data-dm]");
   if(t){ document.querySelectorAll("[data-dm]").forEach(b=>{const on=b===t; b.classList.toggle("on",on); b.setAttribute("aria-selected",on);});
     document.querySelectorAll(".dm-pane").forEach(p=>{const on=p.id==="dm-"+t.dataset.dm; p.classList.toggle("on",on); p.hidden=!on;}); return; }
-  if(e.target.closest("#dmSend")){ e.preventDefault(); const link=($("dmLink").value||"").trim();
-    if(!/^https?:\/\/([a-z0-9-]+\.)*tiktok\.com\//i.test(link)){ $("dmErr").hidden=false; $("dmLink").focus(); return; }
-    const text="🎬 Задание «Дима Масленников — нарезки видео»\nСсылка на видео: "+link+"\nОтправлено: "+new Date().toLocaleString("ru-RU")+"\n\nСкриншот аналитики и запись экрана пришлю следующим сообщением.";
-    window.open("https://t.me/clipmepost_bot?text="+encodeURIComponent(text),"_blank","noopener"); }
 });
 /* News: every CLIPME release is announced here and in the Telegram channel. Newest first. */
 const NEWS = [
@@ -2395,7 +2381,7 @@ function campCover(c, example, pct){
   }[c.art] || `<span class="vc-play"></span><i class="cv-cap">${esc((c.title||"").split(" ").slice(0,2).join(" ").toUpperCase())}</i>`;
   const pf = (c.platforms||[]).map(p=>PF_BADGE[p]).filter(Boolean).map(([t,bg,fg])=>`<b style="background:${bg};color:${fg}">${t}</b>`).join("");
   return `<div class="pcover camp" style="--c:${color}">${example?'<span class="pflag">Пример</span>':""}
-    ${(()=>{const ended=c.deadline&&new Date(c.deadline+"T23:59:59")<new Date();const off=pct>=100||ended;return `<span class="cv-live${off?" off":""}"><i></i>${pct>=100?"Бюджет набран":ended?"Набор завершён":"Набор открыт"}</span>`;})()}
+    ${example ? "" : (()=>{const ended=c.deadline&&new Date(c.deadline+"T23:59:59")<new Date();const off=pct>=100||ended;return `<span class="cv-live${off?" off":""}"><i></i>${pct>=100?"Бюджет набран":ended?"Набор завершён":"Набор открыт"}</span>`;})()}
     <span class="cv-phone vc"><span class="vc-scr">${scene}</span><span class="vc-side"><i></i><i></i><i></i></span><span class="vc-views">${kfmt(views)} просм.</span></span>
     <span class="cv-rate"><b>${rub(c.rate)}</b><small>за 1 000<br>просмотров</small><span class="pfrow">${pf}</span></span>
   </div>`;
@@ -2435,7 +2421,7 @@ function renderCampaigns(){
   $("pfFilters").innerHTML = pfs.map(p=>`<button class="${S.pf===p?"on":""}" data-pf="${p}" aria-pressed="${S.pf===p}">${p==="all"?"Все платформы":PF[p].label}</button>`).join("");
   const shown = list.filter(c=>S.pf==="all"||(c.platforms||[]).includes(S.pf));
   if(!S.campLoaded && S.db){ $("campGrid").innerHTML = `<div class="empty" style="grid-column:1/-1"><span class="ic">${icon("i-clock")}</span>Загружаем задания…</div>`; $("campNote").innerHTML=""; $("campMeta").textContent=""; return; }
-  $("campNote").innerHTML = useEx ? `<div class="note warn">${icon("i-info")}<span>Открытых кампаний пока нет. Ниже примеры, чтобы было видно, как выглядит задание. Реальные кампании появятся здесь, как только бренды запустят их после модерации.</span></div>` : "";
+  $("campNote").innerHTML = useEx ? `<div class="note warn">${icon("i-info")}<span>Сейчас на сайте доступны примеры заданий. О новом наборе сообщим в канале.</span><a class="btn secondary sm" href="https://t.me/clipme3" target="_blank" rel="noopener">Узнать о наборе</a></div>` : "";
   $("campMeta").textContent = useEx ? "" : `${real.length} ${plural(real.length,["кампания","кампании","кампаний"])}`;
   $("campGrid").innerHTML = shown.length ? shown.map(c=>campCard(c,useEx)).join("") : `<div class="empty" style="grid-column:1/-1"><span class="ic">${icon("i-clap")}</span>На этой платформе сейчас нет кампаний.</div>`;
   const nc=$("navCampCount"); nc.hidden = !real.length; nc.textContent = real.length;
@@ -2688,7 +2674,7 @@ function renderCabinet(){
       <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><span class="st hold">${brand?"Бренд":"Креатор"}</span>${chip(st,stText)}${pfBadges(m.platforms)}</div>
       ${rv.note?`<div class="note">${icon("i-info")}<span><b style="color:var(--text)">Комментарий модератора:</b> ${esc(rv.note)}</span></div>`:""}
     ${st==="pending"?`<div class="note">${icon("i-clock")}<span>Мы проверяем анкету. Обычно это занимает до двух рабочих дней. ${brand?"Описать кампанию можно уже сейчас.":"Отправка роликов откроется после одобрения."}</span></div>`:""}
-      ${S.local?`<div class="note">${icon("i-info")}<span>Анкета отправлена в Telegram-бот. Ответ придёт туда же. Профиль хранится только в этом браузере.</span></div>`:""}
+      ${S.local?`<div class="note">${icon("i-info")}<span>Профиль сохранён в этом браузере. Чтобы подать заявку, отправьте подготовленное сообщение боту CLIPME. Ответ придёт в Telegram.</span></div>`:""}
     </div>`;
     let html="";
     const bal=balance();
