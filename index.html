@@ -26,6 +26,26 @@
 <meta name="twitter:image" content="https://akovsk.github.io/clipme-site/og.png">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <link rel="stylesheet" href="fonts/fonts.css">
+<style>
+.market-tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.market-tool{padding:0;min-width:0;overflow:hidden}
+.market-tool-head{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;cursor:pointer;list-style:none;padding:14px}
+.market-tool-head::-webkit-details-marker{display:none}
+.market-tool-head img{width:88px;height:auto;aspect-ratio:1200/630;object-fit:cover;border-radius:8px}
+.market-tool-name{min-width:0;display:grid;justify-items:start;gap:5px}
+.market-tool-name h3{margin:0;font-size:1rem}
+.market-tool-more,.market-tool-videos small{font-size:.85rem}
+.market-tool-chevron{font-size:1.35rem}
+.market-tool[open] .market-tool-chevron{transform:rotate(180deg)}
+.market-tool-body{display:grid;justify-items:start;gap:10px;padding:0 14px 14px}
+.market-tool-body p,.market-tool-body h4{margin:0}
+.market-tool-videos{display:grid;gap:8px;width:100%;margin:0;padding:0;list-style:none}
+.market-tool-videos a{display:grid;grid-template-columns:28px minmax(0,1fr);column-gap:6px;align-items:center;padding:9px 10px;border:1px solid var(--line,#444);border-radius:8px;text-decoration:none}
+.market-tool-videos small{grid-column:2;color:var(--muted,#aaa)}
+.market-tool-head:focus-visible,.market-tool-videos a:focus-visible{outline:2px solid currentColor;outline-offset:-2px}
+@media(max-width:720px){.market-tools{grid-template-columns:1fr}}
+@media(max-width:360px){.market-tool-head{gap:9px}.market-tool-head img{width:62px}}
+</style>
 </head>
 <body>
 <title>CLIPME</title>
@@ -1618,9 +1638,9 @@ h1,h2,h3,.h1,.h2,.h3{font-family:var(--font-display);letter-spacing:-.015em}
 <div class="view" id="v-market">
   <div class="page-head"><p class="caption eyebrow v">Маркетплейс</p><h1 class="h1">Материалы и программы CLIPME</h1><p class="lead">Гайды, шаблоны и программы для клиппинга. Ниже — превью будущего маркетплейса.</p></div>
   <div class="cta" style="margin-top:14px"><a class="btn secondary" href="#join" data-role="creator">Продавать свои товары</a></div>
-  <section class="free" aria-labelledby="free-title" style="margin-top:28px">
-    <div class="free-head"><h2 class="h3" id="free-title">Продукты CLIPME</h2><p class="muted">Гайды и шаблоны — бесплатно за подписку на канал CLIPME. Программы для нарезчиков — две отдельные, по 1 299 ₽ каждая. Всё выдаёт Telegram-бот.</p></div>
-    <div class="grid g3" id="freeGrid"></div>
+  <section class="free" aria-labelledby="paid-title" style="margin-top:28px">
+    <div class="free-head"><h2 class="h3" id="paid-title">Платные программы CLIPME</h2><p class="muted">Две отдельные программы по 1 299 ₽. Покупка через Telegram-бота.</p></div>
+    <div class="market-tools" id="paidGrid"></div>
   </section>
   <section class="free paid-soon" aria-labelledby="soon-title" style="margin-top:28px">
     <div class="free-head"><h2 class="h3" id="soon-title">Продукты CLIPME · скоро</h2><p class="muted">Готовим к продаже. Запишитесь в лист ожидания в Telegram — напишем первыми, когда откроем продажи. Оплату бот не принимает.</p></div>
@@ -1629,6 +1649,10 @@ h1,h2,h3,.h1,.h2,.h3{font-family:var(--font-display);letter-spacing:-.015em}
   <div class="filters" id="mFilters" role="group" aria-label="Категории" style="margin-top:18px"></div>
   <div class="grid g4" id="prodGrid" style="margin-top:18px"></div>
   <div class="sheet" id="prodSheet" hidden><div class="sheet-box" role="dialog" aria-modal="true" aria-label="Товар"><button class="sheet-x" id="psClose" aria-label="Закрыть"><svg class="i"><use href="#i-x"/></svg></button><div id="psBody" style="display:grid;gap:12px;text-align:center"></div></div></div>
+  <section class="free" aria-labelledby="free-title" style="margin-top:28px">
+    <div class="free-head"><h2 class="h3" id="free-title">Бесплатные гайды и шаблоны</h2><p class="muted">Бесплатно за подписку на канал CLIPME. Всё выдаёт Telegram-бот.</p></div>
+    <div class="grid g3" id="freeGrid"></div>
+  </section>
   <section style="margin-top:72px">
     <div class="grid g3">
       <div class="panel feat"><span class="ic"><svg class="i"><use href="#i-receipt"/></svg></span><h3>До трёх тарифов на товар</h3><p>Например, «Базовый», «Расширенный» и «С разбором». Покупатель видит разницу до оплаты.</p></div>
@@ -2233,8 +2257,44 @@ const FREE = [
   {code:"brands", name:"Гайд для брендов", desc:"Как запустить рекламу в коротких видео и не слить бюджет.", fmt:"PDF · 9 стр"}
 ];
 const BOT_LINK = code => "https://t.me/clipmepost_bot?start=" + code;
+const SOFTWARE_VIDEOS = {
+  cutter: [
+    [187,"Из длинного видео — короткий клип"],
+    [186,"IShowSpeed: вертикальная нарезка с брендингом"],
+    [188,"Миша Big Boy: нарезка фрагмента про Дубай"],
+    [190,"Анар Абдуллаев: пример нарезки"],
+    [192,"IShowSpeed: ещё один пример монтажа"]
+  ],
+  banner: [
+    [185,"Один баннер на серию роликов"],
+    [189,"Два ролика с общим оформлением"],
+    [184,"Пример интеграции для бренда"],
+    [191,"Пример рекламного брифа"],
+    [186,"IShowSpeed: анимированный баннер в клипе"],
+    [188,"Миша Big Boy: брендирование вертикального видео"],
+    [190,"Анар Абдуллаев: пример наложения баннера"],
+    [192,"IShowSpeed: другой вариант оформления"]
+  ]
+};
+function renderPaid(){
+  const g=$("paidGrid"); if(!g||g.dataset.done) return; g.dataset.done="1";
+  g.innerHTML=FREE.filter(p=>p.price).map(p=>`<details class="panel market-tool">
+    <summary class="market-tool-head">
+      <img src="img/free/${p.code}.jpg" alt="" loading="lazy" width="1200" height="630">
+      <div class="market-tool-name"><h3>${esc(p.name)}</h3><span class="free-tag price-tag">${esc(p.price)}</span>
+      <span class="muted market-tool-more">Описание и видео</span></div>
+      <span class="market-tool-chevron" aria-hidden="true">⌄</span>
+    </summary>
+    <div class="market-tool-body">
+      <p>${esc(p.desc)}</p><p class="muted">${esc(p.fmt)}</p>
+      <a class="btn primary sm" href="${BOT_LINK(p.code)}" target="_blank" rel="noopener">Купить в Telegram</a>
+      <h4>Примеры видео</h4>
+      <p class="muted">Ролики откроются в канале CLIPME. Примеры показывают монтаж и оформление без указания на партнёрство с авторами.</p>
+      <ul class="market-tool-videos">${SOFTWARE_VIDEOS[p.code].map(([id,title])=>`<li><a href="https://t.me/clipme3/${id}" target="_blank" rel="noopener"><span aria-hidden="true">▶</span><strong>${esc(title)}</strong><small>Смотреть в Telegram ↗</small></a></li>`).join("")}</ul>
+    </div></details>`).join("");
+}
 function renderFree(){ const g=$("freeGrid"); if(!g||g.dataset.done) return; g.dataset.done="1";
-  g.innerHTML=FREE.map(p=>`<article class="panel card prod">
+  g.innerHTML=FREE.filter(p=>!p.price).map(p=>`<article class="panel card prod">
     <div class="pcover"><img src="img/free/${p.code}.jpg" alt="" loading="lazy" width="1200" height="630"></div>
     <div class="prod-body"><span class="tags">${p.price?`<span class="free-tag price-tag">${p.price}</span>`:`<span class="free-tag">Бесплатно</span>`}</span><h3>${esc(p.name)}</h3><p>${esc(p.desc)}</p><div class="seller">${esc(p.fmt)}</div>
     <a class="btn primary sm" href="${BOT_LINK(p.code)}" target="_blank" rel="noopener">${p.price?"Купить в Telegram":"Получить в Telegram"}</a></div></article>`).join(""); }
@@ -2284,6 +2344,7 @@ function renderNews(){ const n=$("newsList"); if(!n) return;
 document.addEventListener("DOMContentLoaded", renderNews);
 const MCATS=["Все",...new Set(PRODUCTS.map(p=>p.cat))]; let mcat="Все";
 function renderMarket(){
+  renderPaid();
   renderFree();
   renderSoon();
   $("mFilters").innerHTML=MCATS.map(c=>`<button class="${c===mcat?"on":""}" data-cat="${esc(c)}" aria-pressed="${c===mcat}">${esc(c)}</button>`).join("");
